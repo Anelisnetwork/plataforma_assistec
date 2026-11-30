@@ -1,0 +1,83 @@
+{
+  "_comment": "!!! THIS IS AN AUTOMATICALLY GENERATED FILE - DO NOT EDIT !!!",
+  "advanced": {
+    "animation": "module.decoration.animation",
+    "background": "module.decoration.background",
+    "disabled_on": "module.decoration.disabledOn",
+    "module": "module.advanced.htmlAttributes",
+    "overflow": "module.decoration.overflow",
+    "position_fields": "module.decoration.position",
+    "scroll": "module.decoration.scroll",
+    "sticky": "module.decoration.sticky",
+    "text": "module.advanced.text",
+    "transform": "module.decoration.transform",
+    "transition": "module.decoration.transition",
+    "z_index": "module.decoration.zIndex",
+    "margin_padding": "module.decoration.spacing",
+    "max_width": "module.decoration.sizing",
+    "height": "module.decoration.sizing",
+    "link_options": "module.advanced.link",
+    "text_shadow": {
+      "default": "module.advanced.text.textShadow"
+    },
+    "box_shadow": {
+      "default": "module.decoration.boxShadow",
+      "product": "product.decoration.boxShadow"
+    },
+    "fonts": {
+      "title": "title.decoration.font",
+      "header": "title.decoration.font"
+    },
+    "button": {},
+    "borders": {
+      "default": "module.decoration.border"
+    },
+    "filters": {
+      "default": "module.decoration.filters"
+    }
+  },
+  "css": {
+    "before": "css.*.before",
+    "main_element": "css.*.mainElement",
+    "after": "css.*.after",
+    "free_form": "css.*.freeForm",
+    "text_shadow_style": "css.*.mainElement"
+  },
+  "module": {
+    "admin_label": "module.meta.adminLabel.*",
+    "title_tag": "title.advanced.tag.*",
+    "link_product": "title.advanced.linkPost.*",
+    "new_tab": "title.advanced.newTab.*",
+    "get_title_options": "title.advanced.titleFrom.*"
+  },
+  "deprecatedMap": [
+    "_unique_id",
+    "_builder_version",
+    "_module_preset",
+    "theme_builder_area",
+    "hover_enabled",
+    "sticky_enabled",
+    "fb_built",
+    "global_colors_info",
+    "vb_posttype",
+    "vb_posttype_tablet",
+    "vb_posttype_phone",
+    "vb_posttype_last_edited",
+    "__getposttitle",
+    "title_tag_tablet",
+    "title_tag_phone",
+    "title_tag_last_edited",
+    "link_product_tablet",
+    "link_product_phone",
+    "link_product_last_edited",
+    "new_tab_tablet",
+    "new_tab_phone",
+    "new_tab_last_edited",
+    "get_title_options_tablet",
+    "get_title_options_phone",
+    "get_title_options_last_edited"
+  ],
+  "valueExpansionFunctionMap": {
+    "margin_padding": "convertSpacing"
+  }
+}

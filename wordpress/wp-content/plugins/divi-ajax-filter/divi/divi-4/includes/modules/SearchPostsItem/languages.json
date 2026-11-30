@@ -1,0 +1,417 @@
+{
+    "af": {
+      "applyLabel": "Anwend",
+      "cancelLabel": "Kanselleer",
+      "days": ["So", "Ma", "Di", "Wo", "Do", "Vr", "Sa"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"]
+    },
+    "sq": {
+      "applyLabel": "Zbato",
+      "cancelLabel": "Anulo",
+      "days": ["Die", "Hën", "Mar", "Mër", "Enj", "Pre", "Sht"],
+      "months": ["Jan", "Shk", "Mar", "Pri", "Maj", "Qer", "Kor", "Gus", "Sht", "Tet", "Nën", "Dhj"]
+    },
+    "ar": {
+      "applyLabel": "تطبيق",
+      "cancelLabel": "إلغاء",
+      "days": ["أح", "إث", "ثل", "أر", "خم", "جم", "سب"],
+      "months": ["ينا", "فبر", "مار", "أبر", "ماي", "يون", "يول", "أغس", "سبت", "أكت", "نوف", "ديس"]
+    },
+    "hy": {
+      "applyLabel": "Կիրառել",
+      "cancelLabel": "Չեղարկել",
+      "days": ["Կիր", "Երկ", "Երք", "Չոր", "Հնգ", "Ուր", "Շբթ"],
+      "months": ["Հուն", "Փետ", "Մար", "Ապր", "Մայ", "Հուն", "Հուլ", "Օգս", "Սեպ", "Հոկ", "Նոյ", "Դեկ"]
+    },
+    "az": {
+      "applyLabel": "Tətbiq et",
+      "cancelLabel": "Ləğv et",
+      "days": ["Bz", "Bş", "Çş", "Çər", "Cüm", "Cş", "Şn"],
+      "months": ["Yan", "Fev", "Mar", "Apr", "May", "İyn", "İyl", "Avq", "Sen", "Okt", "Noy", "Dek"]
+    },
+    "eu": {
+      "applyLabel": "Aplikatu",
+      "cancelLabel": "Ezeztatu",
+      "days": ["Ig", "Al", "Ar", "Az", "Og", "Ol", "Lr"],
+      "months": ["Urt", "Ots", "Mar", "Api", "Mai", "Eka", "Uzt", "Abu", "Ira", "Urr", "Aza", "Abe"]
+    },
+    "be": {
+      "applyLabel": "Прымяніць",
+      "cancelLabel": "Адмяніць",
+      "days": ["Нд", "Пн", "Аў", "Ср", "Чц", "Пт", "Сб"],
+      "months": ["Студ", "Лют", "Сак", "Крас", "Май", "Чэрв", "Ліп", "Жнів", "Вер", "Кас", "Ліст", "Снеж"]
+    },
+    "bs": {
+      "applyLabel": "Primijeni",
+      "cancelLabel": "Otkaži",
+      "days": ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "bg": {
+      "applyLabel": "Приложи",
+      "cancelLabel": "Откажи",
+      "days": ["Нед", "Пон", "Вто", "Сря", "Чет", "Пет", "Съб"],
+      "months": ["Яну", "Фев", "Мар", "Апр", "Май", "Юни", "Юли", "Авг", "Сеп", "Окт", "Ное", "Дек"]
+    },
+    "ca": {
+      "applyLabel": "Aplica",
+      "cancelLabel": "Cancel·la",
+      "days": ["Dg", "Dl", "Dt", "Dc", "Dj", "Dv", "Ds"],
+      "months": ["Gen", "Feb", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Des"]
+    },
+    "zh-HK": {
+      "applyLabel": "應用",
+      "cancelLabel": "取消",
+      "days": ["日", "一", "二", "三", "四", "五", "六"],
+      "months": ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
+    },
+    "zh-CN": {
+      "applyLabel": "应用",
+      "cancelLabel": "取消",
+      "days": ["日", "一", "二", "三", "四", "五", "六"],
+      "months": ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
+    },
+    "zh-TW": {
+      "applyLabel": "應用",
+      "cancelLabel": "取消",
+      "days": ["日", "一", "二", "三", "四", "五", "六"],
+      "months": ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
+    },
+    "hr": {
+      "applyLabel": "Primijeni",
+      "cancelLabel": "Otkaži",
+      "days": ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"],
+      "months": ["Sij", "Velj", "Ožu", "Tra", "Svi", "Lip", "Srp", "Kol", "Ruj", "Lis", "Stu", "Pro"]
+    },
+    "cs": {
+      "applyLabel": "Použít",
+      "cancelLabel": "Zrušit",
+      "days": ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"],
+      "months": ["Led", "Úno", "Bře", "Dub", "Kvě", "Čvn", "Čvc", "Srp", "Zář", "Říj", "Lis", "Pro"]
+    },
+    "da": {
+      "applyLabel": "Anvend",
+      "cancelLabel": "Annuller",
+      "days": ["Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "nl": {
+      "applyLabel": "Toepassen",
+      "cancelLabel": "Annuleren",
+      "days": ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"],
+      "months": ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "en-AU": {
+      "applyLabel": "Apply",
+      "cancelLabel": "Cancel",
+      "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "en-NZ": {
+      "applyLabel": "Apply",
+      "cancelLabel": "Cancel",
+      "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "en-GB": {
+      "applyLabel": "Apply",
+      "cancelLabel": "Cancel",
+      "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "eo": {
+      "applyLabel": "Apliki",
+      "cancelLabel": "Nuligi",
+      "days": ["Dim", "Lun", "Mar", "Mer", "Ĵaŭ", "Ven", "Sab"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aŭg", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "et": {
+      "applyLabel": "Kohalda",
+      "cancelLabel": "Tühista",
+      "days": ["P", "E", "T", "K", "N", "R", "L"],
+      "months": ["Jaan", "Veebr", "Märts", "Apr", "Mai", "Juuni", "Juuli", "Aug", "Sept", "Okt", "Nov", "Dets"]
+    },
+    "fo": {
+      "applyLabel": "At nýta",
+      "cancelLabel": "Annullera",
+      "days": ["Sun", "Mán", "Týs", "Mik", "Hós", "Frí", "Ley"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"]
+    },
+    "fi": {
+      "applyLabel": "Käytä",
+      "cancelLabel": "Peruuta",
+      "days": ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"],
+      "months": ["Tammi", "Helmi", "Maalis", "Huhti", "Touko", "Kesä", "Heinä", "Elo", "Syys", "Loka", "Marras", "Joulu"]
+    },
+    "fr": {
+      "applyLabel": "Appliquer",
+      "cancelLabel": "Annuler",
+      "days": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+      "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
+    },
+    "fr-CA": {
+      "applyLabel": "Appliquer",
+      "cancelLabel": "Annuler",
+      "days": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+      "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
+    },
+    "fr-CH": {
+      "applyLabel": "Appliquer",
+      "cancelLabel": "Annuler",
+      "days": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+      "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
+    },
+    "gl": {
+      "applyLabel": "Aplicar",
+      "cancelLabel": "Cancelar",
+      "days": ["Dom", "Lun", "Mar", "Mer", "Xov", "Ven", "Sáb"],
+      "months": ["Xan", "Feb", "Mar", "Abr", "Mai", "Xuñ", "Xul", "Ago", "Set", "Out", "Nov", "Dec"]
+    },
+    "ka": {
+      "applyLabel": "გამოყენება",
+      "cancelLabel": "გაუქმება",
+      "days": ["კვ", "ორშ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"],
+      "months": ["იან", "თებ", "მარ", "აპრ", "მაი", "ივნ", "ივლ", "აგვ", "სექ", "ოქტ", "ნოე", "დეკ"]
+    },
+    "de": {
+      "applyLabel": "Anwenden",
+      "cancelLabel": "Abbrechen",
+      "days": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+      "months": ["Jan", "Feb", "März", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+    },
+    "de-AT": {
+      "applyLabel": "Anwenden",
+      "cancelLabel": "Abbrechen",
+      "days": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+      "months": ["Jan", "Feb", "März", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+    },
+    "el": {
+      "applyLabel": "Εφαρμογή",
+      "cancelLabel": "Ακύρωση",
+      "days": ["Κυρ", "Δευ", "Τρ", "Τετ", "Πεμ", "Παρ", "Σαβ"],
+      "months": ["Ιαν", "Φεβ", "Μάρ", "Απρ", "Μάι", "Ιούν", "Ιούλ", "Αύγ", "Σεπ", "Οκτ", "Νοέ", "Δεκ"]
+    },
+    "he": {
+      "applyLabel": "אישור",
+      "cancelLabel": "ביטול",
+      "days": ["א", "ב", "ג", "ד", "ה", "ו", "ש"],
+      "months": ["ינו", "פבר", "מרץ", "אפר", "מאי", "יונ", "יול", "אוג", "ספט", "אוק", "נוב", "דצמ"]
+    },
+    "hi": {
+      "applyLabel": "लागू करें",
+      "cancelLabel": "रद्द करें",
+      "days": ["र", "सो", "मं", "बु", "गु", "शु", "श"],
+      "months": ["जन", "फर", "मार्च", "अप्र", "मई", "जून", "जुल", "अग", "सित", "अक्तू", "नव", "दिस"]
+    },
+    "hu": {
+      "applyLabel": "Alkalmaz",
+      "cancelLabel": "Mégse",
+      "days": ["Vas", "Hét", "Ked", "Sze", "Csü", "Pén", "Szo"],
+      "months": ["Jan", "Feb", "Már", "Ápr", "Máj", "Jún", "Júl", "Aug", "Szep", "Okt", "Nov", "Dec"]
+    },
+    "is": {
+      "applyLabel": "Gilda",
+      "cancelLabel": "Hætta við",
+      "days": ["Sun", "Mán", "Þri", "Mið", "Fim", "Fös", "Lau"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maí", "Jún", "Júl", "Ágú", "Sep", "Okt", "Nóv", "Des"]
+    },
+    "id": {
+      "applyLabel": "Terapkan",
+      "cancelLabel": "Batal",
+      "days": ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+    },
+    "it": {
+      "applyLabel": "Applica",
+      "cancelLabel": "Annulla",
+      "days": ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"],
+      "months": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"]
+    },
+    "it-CH": {
+      "applyLabel": "Applica",
+      "cancelLabel": "Annulla",
+      "days": ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"],
+      "months": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"]
+    },
+    "ja": {
+      "applyLabel": "適用する",
+      "cancelLabel": "キャンセル",
+      "days": ["日", "月", "火", "水", "木", "金", "土"],
+      "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+    },
+    "kk": {
+      "applyLabel": "Қолдану",
+      "cancelLabel": "Бас тарту",
+      "days": ["Жс", "Дс", "Сс", "Ср", "Бс", "Жм", "Сб"],
+      "months": ["Қаң", "Ақп", "Нау", "Сәу", "Мам", "Мау", "Шіл", "Там", "Қыр", "Қаз", "Қар", "Жел"]
+    },
+    "km": {
+      "applyLabel": "អនុវត្ត",
+      "cancelLabel": "បោះបង់",
+      "days": ["អា", "ច", "អ", "ព", "ព្រហ", "សុ", "ស"],
+      "months": ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"]
+    },
+    "ko": {
+      "applyLabel": "적용",
+      "cancelLabel": "취소",
+      "days": ["일", "월", "화", "수", "목", "금", "토"],
+      "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"]
+    },
+    "ky": {
+      "applyLabel": "Колдонуу",
+      "cancelLabel": "Жокко чыгаруу",
+      "days": ["Жк", "Дш", "Шш", "Шр", "Бш", "Жм", "Иш"],
+      "months": ["Янв", "Фев", "Март", "Апр", "Май", "Июн", "Июл", "Авг", "Сент", "Окт", "Нояб", "Дек"]
+    },
+    "lv": {
+      "applyLabel": "Piemērot",
+      "cancelLabel": "Atcelt",
+      "days": ["Sv", "P", "O", "T", "C", "Pk", "S"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mai", "Jūn", "Jūl", "Aug", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "lt": {
+      "applyLabel": "Taikyti",
+      "cancelLabel": "Atšaukti",
+      "days": ["Sek", "Pir", "Ant", "Tre", "Ket", "Pen", "Šeš"],
+      "months": ["Sau", "Vas", "Kov", "Bal", "Geg", "Bir", "Lie", "Rgp", "Rgs", "Spa", "Lap", "Grd"]
+    },
+    "mk": {
+      "applyLabel": "Примени",
+      "cancelLabel": "Откажи",
+      "days": ["Нед", "Пон", "Вто", "Сре", "Чет", "Пет", "Саб"],
+      "months": ["Јан", "Фев", "Мар", "Апр", "Мај", "Јун", "Јул", "Авг", "Сеп", "Окт", "Ное", "Дек"]
+    },
+    "ms": {
+      "applyLabel": "Guna",
+      "cancelLabel": "Batal",
+      "days": ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"],
+      "months": ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"]
+    },
+    "ml": {
+      "applyLabel": "പ്രയോഗിക്കുക",
+      "cancelLabel": "റദ്ദാക്കുക",
+      "days": ["ഞാ", "തി", "ചൊ", "ബു", "വ്യാ", "വെ", "ശ"],
+      "months": ["ജന", "ഫെ", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"]
+    },
+    "no": {
+      "applyLabel": "Bruk",
+      "cancelLabel": "Avbryt",
+      "days": ["Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"]
+    },
+    "nb": {
+      "applyLabel": "Bruk",
+      "cancelLabel": "Avbryt",
+      "days": ["Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"]
+    },
+    "nn": {
+      "applyLabel": "Bruk",
+      "cancelLabel": "Avbryt",
+      "days": ["Søn", "Mån", "Tys", "Ons", "Tor", "Fre", "Laur"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"]
+    },
+    "fa": {
+      "applyLabel": "اعمال",
+      "cancelLabel": "لغو",
+      "days": ["یک", "دو", "سه", "چه", "پن", "جم", "شن"],
+      "months": ["ژان", "فور", "مار", "آور", "مه", "ژوئن", "ژوی", "اوت", "سپت", "اکت", "نوام", "دسام"]
+    },
+    "pl": {
+      "applyLabel": "Zastosuj",
+      "cancelLabel": "Anuluj",
+      "days": ["Nd", "Pn", "Wt", "Śr", "Czw", "Pt", "Sb"],
+      "months": ["Sty", "Lut", "Mar", "Kwi", "Maj", "Cze", "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"]
+    },
+    "pt": {
+      "applyLabel": "Aplicar",
+      "cancelLabel": "Cancelar",
+      "days": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+      "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+    },
+    "pt-BR": {
+      "applyLabel": "Aplicar",
+      "cancelLabel": "Cancelar",
+      "days": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+      "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+    },
+    "ro": {
+      "applyLabel": "Aplică",
+      "cancelLabel": "Anulează",
+      "days": ["Dum", "Lun", "Mar", "Mie", "Joi", "Vin", "Sâm"],
+      "months": ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "rm": {
+      "applyLabel": "Applitgar",
+      "cancelLabel": "Annuler",
+      "days": ["Du", "Gl", "Ma", "Me", "Gie", "Ve", "So"],
+      "months": ["Schan", "Favr", "Marz", "Avr", "Matg", "Zer", "Fan", "Avust", "Settem", "Oct", "Nov", "Dec"]
+    },
+    "ru": {
+      "applyLabel": "Применить",
+      "cancelLabel": "Отмена",
+      "days": ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "months": ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"]
+    },
+    "sr": {
+      "applyLabel": "Примени",
+      "cancelLabel": "Откажи",
+      "days": ["Нед", "Пон", "Уто", "Сре", "Чет", "Пет", "Суб"],
+      "months": ["Јан", "Феб", "Мар", "Апр", "Мај", "Јун", "Јул", "Авг", "Сеп", "Окт", "Нов", "Дек"]
+    },
+    "sk": {
+      "applyLabel": "Použiť",
+      "cancelLabel": "Zrušiť",
+      "days": ["Ne", "Po", "Ut", "St", "Št", "Pi", "So"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Máj", "Jún", "Júl", "Aug", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "sl": {
+      "applyLabel": "Uporabi",
+      "cancelLabel": "Prekliči",
+      "days": ["Ned", "Pon", "Tor", "Sre", "Čet", "Pet", "Sob"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "es": {
+      "applyLabel": "Aplicar",
+      "cancelLabel": "Cancelar",
+      "days": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+      "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+    },
+    "sv": {
+      "applyLabel": "Använd",
+      "cancelLabel": "Avbryt",
+      "days": ["Sön", "Mån", "Tis", "Ons", "Tor", "Fre", "Lör"],
+      "months": ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"]
+    },
+    "ta": {
+      "applyLabel": "விண்ணப்பிக்கவும்",
+      "cancelLabel": "ரத்து செய்",
+      "days": ["ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"],
+      "months": ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"]
+    },
+    "th": {
+      "applyLabel": "ยืนยัน",
+      "cancelLabel": "ยกเลิก",
+      "days": ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"],
+      "months": ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+    },
+    "tr": {
+      "applyLabel": "Uygula",
+      "cancelLabel": "İptal",
+      "days": ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cts"],
+      "months": ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+    },
+    "uk": {
+      "applyLabel": "Застосувати",
+      "cancelLabel": "Скасувати",
+      "days": ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "months": ["Січ", "Лют", "Бер", "Кві", "Тра", "Чер", "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"]
+    },
+    "vi": {
+      "applyLabel": "Áp dụng",
+      "cancelLabel": "Hủy",
+      "days": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+      "months": ["Th1", "Th2", "Th3", "Th4", "Th5", "Th6", "Th7", "Th8", "Th9", "Th10", "Th11", "Th12"]
+    }
+  }
+  

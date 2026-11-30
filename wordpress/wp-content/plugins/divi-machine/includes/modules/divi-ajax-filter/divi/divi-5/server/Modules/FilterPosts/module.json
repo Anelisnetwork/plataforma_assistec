@@ -1,0 +1,581 @@
+{
+  "name": "de-ajax-filter/filter-posts",
+  "d4Shortcode": "et_pb_de_mach_filter_posts",
+  "title": "Filter Posts",
+  "titles": "Filter Posts",
+  "category": "module",
+  "folder": "ajax-filter-test",
+  "moduleIcon": "ajax-filter-test/default-icon",
+  "childModuleName": "de-ajax-filter/filter-posts-item",
+  "childModuleTitle": "Filter Posts Item",
+  "childrenName": ["de-ajax-filter/filter-posts-item"],
+  "attributes": {
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "default": {
+        "advanced":{
+           "text": {
+            "desktop": {
+              "value": {
+                "color": "dark"
+              }
+            }
+          }
+        },
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Filter Posts Label"
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "postType": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "targetLoopSelector": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        }
+      }
+    },
+    "filter": {
+      "type": "object",
+      "selector": "{{selector}} .custom_class",
+      "default": {
+        "advanced": {
+          "updateType": {
+            "desktop": {
+              "value": "update_button"
+            }
+          },
+          "scroll": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "scrollDevice": {
+            "desktop": {
+              "value": "all"
+            }
+          },
+          "scrollSection": {
+            "desktop": {
+              "value": "main-archive-loop"
+            }
+          },
+          "scrollFineTune": {
+            "desktop": {
+              "value": "0px"
+            }
+          },
+          "buttonText": {
+            "desktop": {
+              "value": "Search"
+            }
+          },
+          "inlineButtons": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "resetText": {
+            "desktop": {
+              "value": "Reset"
+            }
+          },
+          "select2": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "updateCount": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "initiallyLoadedPosts": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "synchronize": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "filterItemTop": {
+            "desktop": {
+              "value": "10px"
+            }
+          },
+          "filterItemBottom": {
+            "desktop": {
+              "value": "10px"
+            }
+          },
+          "itemBackgroundColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "itemPadding": {
+            "desktop": {
+              "value": {
+                "padding": {},
+                "margin": {}
+              }
+            }
+          },
+          "toggleIcon": {
+            "desktop": {
+              "value": "&#x33;||divi||400"
+            }
+          },
+          "toggleCloseIcon": {
+            "desktop": {
+              "value": "&#x32;||divi||400"
+            }
+          },
+          "labelPaddingTop": {
+            "desktop": {
+              "value": "16px"
+            }
+          },
+          "fieldBackgroundColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldTextColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldFocusBackgroundColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldFocusTextColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldSpacing": {
+            "desktop": {
+              "value": {
+                "padding": {},
+                "margin": {}
+              }
+            }
+          },
+          "targetLoopSelector": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        },
+        "decoration": {
+          "font": {},
+          "sizing": {},
+          "spacing": {}
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "selector": "{{selector}} .custom_class",
+      "default": {
+        "advanced": {
+          "location": {
+            "desktop": {
+              "value": "side"
+            }
+          },
+          "columns": {
+            "desktop": {
+              "value": "auto"
+            },
+            "tablet": {
+              "value": "auto"
+            },
+            "phone": {
+              "value": "1"
+            }
+          },
+          "columnMinWidth": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "columnGap": {
+            "desktop": {
+              "value": "20"
+            }
+          },
+          "appearance": {
+            "desktop": {
+              "value": "normal"
+            }
+          },
+          "hideReset": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "alignReset": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "showResetOnUpdate": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "toggleSlideElementID": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "toggleSlideCloseText": {
+            "desktop": {
+              "value": "Hide Filter"
+            }
+          },
+          "filterParamContainer": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "toggleStartState": {
+            "desktop": {
+              "value": "first_open"
+            }
+          },
+          "stockVisibilityMode": {
+            "desktop": {
+              "value": "inherit"
+            }
+          }
+        }
+      }
+    },
+    "mobile": {
+      "type": "object",
+      "selector": "{{selector}} .custom_class",
+      "default": {
+        "advanced": {
+          "toggle": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "toggleIncludeTablet": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "toggleStyle": {
+            "desktop": {
+              "value": "button"
+            }
+          },
+          "toggleAutoClose": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "toggleText": {
+            "desktop": {
+              "value": "Show Filter"
+            }
+          },
+          "toggleCloseText": {
+            "desktop": {
+              "value": "Hide Filter"
+            }
+          },
+          "toggleIndividualItems": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "toggleIcon": {
+            "phone": {
+              "value": ""
+            }
+          },
+          "toggleIconColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "toggleStickyPosition": {
+            "desktop": {
+              "value": "left"
+            }
+          }
+        }
+      }
+    },
+    "filterAllButtons": {
+      "type": "object",
+      "selector": "{{selector}} #divi_filter .button_container .et_pb_button",
+      "styleProps": {
+        "background": {
+          "important": true
+        },
+        "border": {
+          "important": true
+        },
+        "boxShadow": {
+          "important": true
+        },
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true,
+                  "font-size": true,
+                  "letter-spacing": true,
+                  "line-height": true
+                }
+              }
+            },
+            "textShadow": true
+          }
+        },
+        "spacing": {
+          "important": true
+        }
+      }
+    },
+    "filterSearchButton": {
+      "type": "object",
+      "selector": "{{selector}} #divi_filter .button_container #divi_filter_button.et_pb_button",
+      "styleProps": {
+        "background": {
+          "important": true
+        },
+        "border": {
+          "important": true
+        },
+        "boxShadow": {
+          "important": true
+        },
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true,
+                  "font-size": true,
+                  "letter-spacing": true,
+                  "line-height": true
+                }
+              }
+            },
+            "textShadow": true
+          }
+        },
+        "spacing": {
+          "important": true
+        }
+      }
+    },
+    "filterResetButton": {
+      "type": "object",
+      "selector": "{{selector}} #divi_filter .button_container a.reset-filters.et_pb_button",
+      "styleProps": {
+        "background": {
+          "important": true
+        },
+        "border": {
+          "important": true
+        },
+        "boxShadow": {
+          "important": true
+        },
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true,
+                  "font-size": true,
+                  "letter-spacing": true,
+                  "line-height": true
+                }
+              }
+            },
+            "textShadow": true
+          }
+        },
+        "spacing": {
+          "important": true
+        }
+      }
+    },
+    "filterParam": {
+      "type": "object",
+      "selector": "{{selector}} #divi_filter .filter-param-tags p.filter-param-item",
+      "decoration": {
+          "border": {
+            "desktop": {
+              "value": {
+                "styles": {
+                  "all": {
+                    "color": "#000000"
+                  }  
+                }
+              }
+            }
+          }
+      },
+      "styleProps": {
+        "background": {
+          "important": true
+        },
+        "border": {
+          "important": true
+        },
+        "boxShadow": {
+          "important": true
+        },
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true,
+                  "font-size": true,
+                  "letter-spacing": true,
+                  "line-height": true
+                }
+              }
+            },
+            "textShadow": true
+          }
+        },
+        "spacing": {
+          "important": true
+        }
+      }
+    },
+    "mobileToggleButton": {
+      "type": "object",
+      "selector": "{{selector}} #divi_filter #divi_filter_mobile_trigger.mobile_toggle_trigger.et_pb_button, {{selector}} #divi_filter .mobile_toggle_trigger.et_pb_button",
+      "styleProps": {
+        "background": {
+          "important": true
+        },
+        "border": {
+          "important": true
+        },
+        "boxShadow": {
+          "important": true
+        },
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true,
+                  "font-size": true,
+                  "letter-spacing": true,
+                  "line-height": true
+                }
+              }
+            },
+            "textShadow": true
+          }
+        },
+        "spacing": {
+          "important": true
+        }
+      }
+    },
+    "itemFont": {
+      "type": "object",
+      "selector": "{{selector}} .de_ajax_filter_filter_posts_item",
+      "default": {},
+      "styleProps": {
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "filterHeadingFont": {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_contact_field_options_title",
+      "default": {},
+      "styleProps": {
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldFont": {
+      "type": "object",
+      "selector": "{{selector}} .de_ajax_filter_filter_posts_item .divi-filter-item",
+      "default": {},
+      "styleProps": {
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "itemBoxShadow": {
+      "type": "object",
+      "selector": "{{selector}} .de_ajax_filter_filter_posts_item",
+      "decoration": {
+        "boxShadow": {
+          "selector": "{{selector}} .de_ajax_filter_filter_posts_item"
+        },
+        "filters": {
+          "selector": "{{selector}} .de_ajax_filter_filter_posts_item"
+        }
+      }
+    }
+  },
+  "conversionCallback": "./conversionCallback.js",
+  "style": ["divi-ajax-filter-module-style"]
+}

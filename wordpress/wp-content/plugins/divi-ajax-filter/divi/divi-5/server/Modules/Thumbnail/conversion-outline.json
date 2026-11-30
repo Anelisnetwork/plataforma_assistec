@@ -1,0 +1,105 @@
+{
+  "_comment": "!!! THIS IS AN AUTOMATICALLY GENERATED FILE - DO NOT EDIT !!!",
+  "advanced": {
+    "animation": "animation",
+    "box_shadow": {
+      "default": "boxShadow",
+      "thumbnail_image": "thumbnail.decoration.boxShadow"
+    },
+    "disabled_on": "disabledOn",
+    "module": "module",
+    "overflow": "overflow",
+    "position_fields": "position",
+    "scroll": "scroll",
+    "sticky": "sticky",
+    "text_shadow": {
+      "default": "text.textShadow"
+    },
+    "transform": "transform",
+    "transition": "transition",
+    "z_index": "zIndex",
+    "fonts": {
+      "title": "titleFont",
+      "header": "titleFont"
+    },
+    "background": "background",
+    "button": {},
+    "margin_padding": "spacing",
+    "borders": {
+      "default": "thumbnail.decoration.border"
+    },
+    "text": "text",
+    "max_width": "sizing",
+    "height": "sizing",
+    "filters": {
+      "default": "thumbnail.decoration.filter"
+    },
+    "link_options": "link"
+  },
+  "css": {
+    "before": "css.*.before",
+    "main_element": "css.*.mainElement",
+    "after": "css.*.after",
+    "free_form": "css.*.freeForm"
+  },
+  "module": {
+    "thumb_image_size": "thumbnail.advanced.size.*",
+    "link_product": "thumbnail.advanced.linkImage.*",
+    "new_tab": "thumbnail.advanced.newTab.*",
+    "enable_placeholder_image": "thumbnail.advanced.enablePlaceholder.*",
+    "placeholder_image": "thumbnail.advanced.placeholderImage.*",
+    "placeholder_alt": "thumbnail.advanced.placeholderAltText.*",
+    "placeholder_title_text": "thumbnail.advanced.placeholderTitleText.*",
+    "change_on_variation": "thumbnail.advanced.variationImageChange.*",
+    "enable_title": "thumbnail.advanced.enableTitleTag.*",
+    "image_style": "thumbnail.advanced.imageStyle.*",
+    "acf_name": "thumbnail.advanced.fliipImageACFTag.*",
+    "align": "thumbnail.advanced.align.*",
+    "force_fullwidth": "thumbnail.advanced.fullwidth.*",
+    "always_center_on_mobile": "thumbnail.advanced.centerMobile.*",
+    "hover_icon": "overlay.advanced.icon.*",
+    "icon_hover_color": "overlay.advanced.iconColor.*",
+    "hover_overlay_color": "overlay.advanced.backgroundColor.*"
+  },
+  "deprecatedMap": [
+    "_builder_version",
+    "_module_preset",
+    "theme_builder_area",
+    "hover_enabled",
+    "sticky_enabled",
+    "fb_built",
+    "fullwidth_columns_tablet",
+    "fullwidth_columns_mobile",
+    "fullwidth_columns_last_edited",
+    "filter_item_padding_tablet",
+    "filter_item_padding_phone",
+    "filter_item_padding_last_edited",
+    "filter_item_margin_tablet",
+    "filter_item_margin_phone",
+    "filter_item_margin_last_edited",
+    "filter_item_label_padding_tablet",
+    "filter_item_label_padding_phone",
+    "filter_item_label_padding_last_edited",
+    "filter_item_label_margin_tablet",
+    "filter_item_label_margin_phone",
+    "filter_item_label_margin_last_edited",
+    "label_spacing_tablet",
+    "label_spacing_phone",
+    "label_spacing_last_edited",
+    "toggle_icon_tablet",
+    "toggle_icon_phone",
+    "toggle_icon_last_edited",
+    "toggle_icon_close_tablet",
+    "toggle_icon_close_phone",
+    "toggle_icon_close_last_edited",
+    "toggle_dropdown_padding_tablet",
+    "toggle_dropdown_padding_phone",
+    "toggle_dropdown_padding_last_edited",
+    "initially_loaded_posts_tablet",
+    "initially_loaded_posts_phone",
+    "initially_loaded_posts_last_edited",
+    "auto_close_tablet",
+    "auto_close_phone",
+    "auto_close_last_edited"
+  ]
+}

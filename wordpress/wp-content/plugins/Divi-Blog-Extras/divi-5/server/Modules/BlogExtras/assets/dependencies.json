@@ -1,0 +1,8 @@
+{
+	"script": [
+		"jquery",
+		"isotope",
+		"imagesloaded",
+		"swiper"
+	]
+}

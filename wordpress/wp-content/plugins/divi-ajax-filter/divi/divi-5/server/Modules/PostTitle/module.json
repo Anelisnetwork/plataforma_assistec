@@ -1,0 +1,60 @@
+{
+  "name": "de-ajax-filter/post-title",
+  "d4Shortcode": "et_pb_df_title",
+  "title": "Post Title",
+  "titles": "Post Titles",
+  "category": "module",
+  "folder": "ajax-filter-test",
+  "moduleIcon": "ajax-filter-test/default-icon",
+  "attributes": {
+
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "default": {
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Post Title Module"
+            }
+          }
+        }
+      }
+    },
+    "title": {
+      "type": "object",
+      "selector": "{{selector}} .de_title_module",
+      "default": {
+        "advanced": {
+          "tag": {
+            "desktop": {
+              "value" : "h1"
+            }
+          },
+          "linkPost": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "newTab": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "titleFrom": {
+            "desktop": {
+              "value": "post"
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+          }
+        }
+      }
+    }
+
+  },
+  "style": ["divi-ajax-filter-module-style"]
+  
+}

@@ -1,0 +1,25 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-query-payment-status.schema.json",
+    "title": "query_payment_status input",
+    "description": "Inputs accepted by the query_payment_status A2A skill. Exactly one of payment_id (A2A task UUID) or wc_order_id (WooCommerce order id) must be supplied.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "payment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The A2A task UUID returned by a previous create_payment call."
+        },
+        "wc_order_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "WooCommerce order id."
+        }
+    },
+    "anyOf": [
+        { "required": ["payment_id"] },
+        { "required": ["wc_order_id"] }
+    ]
+}

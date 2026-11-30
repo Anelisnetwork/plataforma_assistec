@@ -1,0 +1,46 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-list-payments.schema.json",
+    "title": "list_payments input",
+    "description": "Inputs accepted by the list_payments A2A skill. Returns a cursor-paginated list of the calling client's payment tasks, newest first. All fields are optional.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "from": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Inclusive lower bound on task creation time (ISO-8601, UTC)."
+        },
+        "to": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Inclusive upper bound on task creation time (ISO-8601, UTC)."
+        },
+        "state": {
+            "type": "string",
+            "enum": ["submitted", "working", "input-required", "completed", "failed", "canceled"],
+            "description": "Filter to tasks in this A2A state."
+        },
+        "min_amount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Only payments whose amount is at least this many cents."
+        },
+        "max_amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only payments whose amount is at most this many cents."
+        },
+        "cursor": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Opaque signed cursor returned by a previous call. Omit for the first page."
+        },
+        "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum number of payments to return. Hard-capped at 100."
+        }
+    }
+}

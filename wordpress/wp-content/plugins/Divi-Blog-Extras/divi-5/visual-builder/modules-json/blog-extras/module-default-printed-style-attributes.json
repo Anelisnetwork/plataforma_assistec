@@ -1,0 +1,64 @@
+{    
+    "pagination": {
+        "decoration": {
+            "font": {
+                "font": {
+                    "desktop": {
+                        "value": {
+                            "size": "14px",
+                            "lineHeight": "1"
+                        }
+                    }
+                }
+            },
+            "border": {
+                "desktop": {
+                    "value": {
+                        "styles": {
+                            "all": {
+                                "width": "1px",
+                                "style": "solid",
+                                "color": "#ddd"
+                            }
+                        },
+                        "radius": {
+                            "all": "2px"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "filterableCategory": {
+        "decoration": {
+            "font": {
+                "font": {
+                    "desktop": {
+                        "value": {
+                            "size": "16px",
+                            "lineHeight": "1.5"
+                        }
+                    }
+                }
+            },
+            "spacing": {
+                "desktop" : {
+                    "value": {
+                        "padding" : {
+                            "top"    : "10px",
+                            "left"   : "10px",
+                            "right"  : "10px",
+                            "bottom" : "10px"
+                        },
+                        "margin": {
+                            "top"    : "",
+                            "left"   : "",
+                            "right"  : "15px",
+                            "bottom" : "15px"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

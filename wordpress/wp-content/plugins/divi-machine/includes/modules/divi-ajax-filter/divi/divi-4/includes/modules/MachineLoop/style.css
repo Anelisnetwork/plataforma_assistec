@@ -1,0 +1,39 @@
+.show_in_same_row_mobile .dm_content{
+	display: none;
+}
+
+.show_in_same_row_mobile .dm_content.open{
+	display: block;
+}
+
+.align-speciality_rows .et_section_specialty .et_pb_column,
+.align-single_row .grid_list .et_pb_column,
+.align-multiple_rows .grid_list .et_pb_column  {
+    height: initial !important;
+}
+.divi-filter-archive-loop > .divi-filter-loop-container {
+    display: block !important;
+}
+
+.load_more_infinite .infinite-loading .filtered-posts-loading .ajax-loading {
+    display: none !important;
+}
+
+.groupping-term-title,
+.groupping-term-title + div,
+.groupping-term-title + li {
+    grid-column-start: 1;
+}
+
+.et-db #et-boc .et-l .et_pb_map_container div[role=dialog] .et_pb_module.et_pb_de_mach_thumbnail img {
+    max-width: 100%;
+}
+
+.loop-grid .grid-item {
+	border-style: solid;
+	border-width: 0px;
+}
+
+.divi-filter-archive-loop style.dmach_ajax_marker_styles {
+    display: none;
+}

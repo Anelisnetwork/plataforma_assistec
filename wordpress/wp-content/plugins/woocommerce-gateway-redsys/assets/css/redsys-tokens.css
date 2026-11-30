@@ -1,0 +1,184 @@
+/*
+General styles for the Redsys tokens management page
+----------------------------------------------------
+*/
+
+/* Tokens caducados */
+.log-error-row {
+    background-color: #fdecea !important;
+}
+
+.log-error-row td:first-child {
+    border-left: 5px solid red !important;
+}
+
+/* Tokens cerca de caducar */
+.log-warning-row {
+    background-color: #fff4e5 !important;
+}
+
+.log-warning-row td:first-child {
+    border-left: 5px solid orange !important;
+}
+
+/* Ajustes de estilo para las columnas */
+.column-username,
+.column-name,
+.column-email,
+.column-last4,
+.column-token_type,
+.column-expiration_date,
+.column-actions {
+    width: 10%;
+    /* Ajustar el ancho según sea necesario */
+    min-width: 100px;
+}
+
+.column-token {
+    width: 20%;
+    /* Ajustar el ancho según sea necesario */
+    min-width: 200px;
+}
+
+.widefat .check-column {
+    padding: 5px 0 10px 5px;
+}
+
+/* Alineación del checkbox de la cabecera */
+.check-column input[type="checkbox"] {
+    margin: 0 auto;
+    /* Centra el checkbox dentro de la columna */
+    display: block;
+    /* Asegura que se alinee correctamente */
+}
+
+.column-token {
+    width: 20%;
+    /* Más espacio para los tokens */
+    min-width: 200px;
+}
+
+/* Opcional: Ajustar texto dentro de las celdas */
+.table-fixed td {
+    word-wrap: break-word;
+    /* Permite que el texto largo se ajuste */
+    white-space: normal;
+    /* Evita el truncamiento */
+}
+
+.pagination {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination .current-page {
+    width: 60px;
+    text-align: center;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.pagination a {
+    text-decoration: none;
+    color: #0073aa;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+
+/* Ajustar el espaciado del mensaje de descripción */
+p.description {
+    margin-bottom: 5px;
+    /* Reduce el espacio debajo del mensaje */
+}
+
+/* Ajustar el espaciado del submenú */
+ul.subsubsub {
+    margin-top: 0;
+    /* Reduce el espacio superior */
+    margin-bottom: 20px;
+    /* Aumenta el espacio debajo */
+}
+
+/* Ajustar el espaciado de la tabla */
+table.widefat {
+    margin-top: 20px;
+    /* Aumenta el espacio entre el submenú y la tabla */
+}
+
+.widefat td,
+.widefat th {
+    padding: 8px 10px;
+}
+
+.actions-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 60px;
+    margin-bottom: 20px;
+}
+
+.actions-container .search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actions-container .search-field {
+    width: 300px;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+/* Ocultar acciones debajo del username por defecto */
+.action-links {
+    display: none;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* Mostrar acciones al pasar el ratón sobre la fila */
+tr:hover .action-links {
+    display: block;
+}
+
+/* Enlace de acción: estilos básicos */
+.action-links a {
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.action-links a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos específicos para enlaces */
+.action-links .delete-token-link {
+    color: red;
+}
+
+.action-links .delete-token-link:hover {
+    color: darkred;
+}
+
+.action-links a:not(.delete-token-link) {
+    color: blue;
+}
+
+.action-links a:not(.delete-token-link):hover {
+    color: darkblue;
+}
+
+/* Ajustar el espaciado del submenú */
+ul.subsubsub {
+    margin-top: 20px; /* Aumenta el espacio superior para separarlo del título */
+    margin-bottom: 4px; /* Mantén el espacio debajo si es necesario */
+    font-size: 14px; /* Opcional: Ajustar el tamaño de fuente */
+    color: #555; /* Opcional: Color del texto para mejor visibilidad */
+}

@@ -1,0 +1,75 @@
+<?php 
+
+// if accessed directly, exit
+if ( ! defined( 'ABSPATH' ) ) {
+  exit;
+}
+
+function include_category_query($post_type_choose, $cpt_taxonomies, $include_cats, $use_and_logic = false) {
+
+    if (is_array($include_cats)) {
+        $include_cats_arr = array_filter($include_cats, static function($value) {
+            return '' !== trim($value);
+        });
+    } else {
+        $include_cats_arr = array_filter(array_map('trim', explode(',', $include_cats)));
+    }
+
+    if (empty($include_cats_arr)) {
+        return [];
+    }
+
+    $relation = $use_and_logic ? 'AND' : 'OR';
+    $tax_query = array( 'relation' => $relation );
+    $target_taxonomies = array();
+
+    foreach ((array) $post_type_choose as $post_type) {
+        if (in_array($post_type, array('product', 'product_variation'), true)) {
+            $target_taxonomies[] = 'product_cat';
+            continue;
+        }
+
+        if ('post' === $post_type) {
+            $target_taxonomies[] = 'category';
+            continue;
+        }
+
+        $cat_key = $post_type . '_category';
+        if ('product_category' === $cat_key) {
+            $cat_key = 'product_cat';
+        }
+
+        if ( ! empty( $cpt_taxonomies ) && in_array( $cat_key, $cpt_taxonomies, true ) ) {
+            $target_taxonomies[] = $cat_key;
+        } elseif (taxonomy_exists($cat_key)) {
+            $target_taxonomies[] = $cat_key;
+        } elseif ( ! empty( $cpt_taxonomies ) && in_array( 'category', $cpt_taxonomies, true ) ) {
+            $target_taxonomies[] = 'category';
+        }
+    }
+
+    $target_taxonomies = array_unique($target_taxonomies);
+
+    foreach ($target_taxonomies as $taxonomy) {
+        if ($use_and_logic) {
+            foreach ($include_cats_arr as $single_term) {
+                $tax_query[] = array(
+                    'taxonomy' => $taxonomy,
+                    'field'    => 'slug',
+                    'terms'    => array( $single_term ),
+                    'operator' => 'IN',
+                );
+            }
+        } else {
+            $tax_query[] = array(
+                'taxonomy'  => $taxonomy,
+                'field'     => 'slug',
+                'terms'     => $include_cats_arr,
+                'operator'  => 'IN',
+            );
+        }
+    }
+
+    return $tax_query;
+
+}

@@ -1,0 +1,476 @@
+/**
+ * Redsys Conditional Rules - Admin Styles
+ *
+ * @package WooCommerce Redsys Gateway
+ * @since 25.0.0
+ */
+
+/* =========================================================================
+   Container & Header
+   ========================================================================= */
+
+.redsys-rules-full-width {
+	padding: 0 !important;
+}
+
+#redsys-conditional-rules-app {
+	max-width: 100%;
+	margin: 0;
+}
+
+.redsys-rules-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 20px;
+	padding: 0;
+}
+
+.redsys-rules-header-left h3 {
+	margin: 0 0 4px;
+	font-size: 1.1em;
+	color: #1d2327;
+}
+
+.redsys-rules-description {
+	margin: 0;
+	color: #646970;
+	font-size: 13px;
+	font-style: italic;
+}
+
+/* =========================================================================
+   Empty State
+   ========================================================================= */
+
+.redsys-rules-empty {
+	background: #f9f9f9;
+	border: 2px dashed #ddd;
+	border-radius: 6px;
+	padding: 40px;
+	text-align: center;
+	color: #646970;
+}
+
+.redsys-rules-empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* =========================================================================
+   Rules List
+   ========================================================================= */
+
+.redsys-rules-list {
+	margin: 0;
+}
+
+/* =========================================================================
+   Single Rule Card
+   ========================================================================= */
+
+.redsys-rule {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	margin-bottom: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.redsys-rule:hover {
+	border-color: #c3c4c7;
+}
+
+.redsys-rule.ui-sortable-helper {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	border-color: #2271b1;
+}
+
+.redsys-rule.ui-sortable-placeholder {
+	visibility: visible !important;
+	background: #f0f6fc;
+	border: 2px dashed #2271b1;
+	border-radius: 6px;
+}
+
+.redsys-rule.redsys-rule-disabled {
+	opacity: 0.55;
+}
+
+.redsys-rule.redsys-rule-disabled .redsys-rule-header {
+	background: #f5f5f5;
+}
+
+/* =========================================================================
+   Rule Header
+   ========================================================================= */
+
+.redsys-rule-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	background: #f8f9fa;
+	border-bottom: 1px solid #eee;
+	border-radius: 6px 6px 0 0;
+	cursor: grab;
+}
+
+.redsys-rule.collapsed .redsys-rule-header {
+	border-bottom: none;
+	border-radius: 6px;
+}
+
+.redsys-rule-drag-handle {
+	cursor: grab;
+	color: #a7aaad;
+	font-size: 18px;
+	flex-shrink: 0;
+}
+
+.redsys-rule-drag-handle:hover {
+	color: #646970;
+}
+
+.redsys-rule-name {
+	flex: 1;
+	border: 1px solid transparent;
+	background: transparent;
+	padding: 4px 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	border-radius: 3px;
+	transition: border-color 0.2s;
+}
+
+.redsys-rule-name:hover {
+	border-color: #c3c4c7;
+	background: #fff;
+}
+
+.redsys-rule-name:focus {
+	border-color: #2271b1;
+	background: #fff;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.redsys-rule-toggle {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #646970;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.redsys-rule-toggle input[type="checkbox"] {
+	margin: 0;
+}
+
+.redsys-rule-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
+}
+
+.redsys-rule-collapse {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	color: #646970;
+	font-size: 16px;
+	line-height: 1;
+	border-radius: 3px;
+}
+
+.redsys-rule-collapse:hover {
+	color: #1d2327;
+	background: #e0e0e0;
+}
+
+.redsys-rule-delete {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px 8px;
+	color: #b32d2e;
+	font-size: 12px;
+	line-height: 1;
+	border-radius: 3px;
+	text-decoration: none;
+}
+
+.redsys-rule-delete:hover {
+	color: #fff;
+	background: #b32d2e;
+}
+
+/* =========================================================================
+   Rule Body
+   ========================================================================= */
+
+.redsys-rule-body {
+	padding: 20px;
+}
+
+.redsys-rule.collapsed .redsys-rule-body {
+	display: none;
+}
+
+/* =========================================================================
+   Rule Sections
+   ========================================================================= */
+
+.redsys-rule-section {
+	margin-bottom: 24px;
+}
+
+.redsys-rule-section:last-child {
+	margin-bottom: 0;
+}
+
+.redsys-rule-section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+.redsys-rule-section-title .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: #2271b1;
+}
+
+/* =========================================================================
+   Payment Methods Selector
+   ========================================================================= */
+
+.redsys-rule-payment-methods {
+	width: 100%;
+	max-width: 600px;
+}
+
+.redsys-rule-payment-methods-help {
+	margin: 6px 0 0;
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+}
+
+/* =========================================================================
+   Conditions
+   ========================================================================= */
+
+.redsys-conditions-list {
+	margin-bottom: 10px;
+}
+
+.redsys-condition-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	padding: 10px 12px;
+	background: #f8f9fa;
+	border: 1px solid #eee;
+	border-radius: 4px;
+	flex-wrap: wrap;
+}
+
+.redsys-condition-row:hover {
+	border-color: #c3c4c7;
+}
+
+.redsys-condition-type {
+	min-width: 160px;
+	max-width: 180px;
+}
+
+.redsys-condition-operator {
+	min-width: 130px;
+	max-width: 160px;
+}
+
+.redsys-condition-value {
+	flex: 1;
+	min-width: 200px;
+}
+
+.redsys-condition-value input[type="number"],
+.redsys-condition-value input[type="text"] {
+	width: 100%;
+}
+
+.redsys-condition-value select {
+	width: 100%;
+}
+
+.redsys-condition-value-between {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.redsys-condition-value-between input {
+	flex: 1;
+}
+
+.redsys-condition-value-between .redsys-between-separator {
+	color: #646970;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.redsys-remove-condition {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	color: #b32d2e;
+	font-size: 16px;
+	line-height: 1;
+	border-radius: 3px;
+	flex-shrink: 0;
+}
+
+.redsys-remove-condition:hover {
+	color: #fff;
+	background: #b32d2e;
+}
+
+.redsys-no-conditions {
+	padding: 12px;
+	background: #fcf9e8;
+	border: 1px solid #dba617;
+	border-radius: 4px;
+	color: #6e4e00;
+	font-size: 13px;
+	margin-bottom: 10px;
+}
+
+button.redsys-add-condition {
+	margin-top: 4px;
+}
+
+/* =========================================================================
+   Actions Table
+   ========================================================================= */
+
+.redsys-actions-table {
+	width: 100%;
+	max-width: 600px;
+	border-collapse: collapse;
+}
+
+.redsys-actions-table tr {
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.redsys-actions-table tr:last-child {
+	border-bottom: none;
+}
+
+.redsys-actions-table td {
+	padding: 8px 10px;
+	vertical-align: middle;
+}
+
+.redsys-actions-table td:first-child {
+	width: 180px;
+	white-space: nowrap;
+}
+
+.redsys-actions-table td:first-child label {
+	font-weight: 600;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.redsys-actions-table td:last-child {
+	width: auto;
+}
+
+.redsys-actions-table input[type="text"],
+.redsys-actions-table input[type="password"],
+.redsys-actions-table select {
+	width: 100%;
+	max-width: 350px;
+}
+
+/* =========================================================================
+   Select2 Overrides
+   ========================================================================= */
+
+.redsys-rule .select2-container {
+	min-width: 200px;
+}
+
+.redsys-condition-value .select2-container {
+	width: 100% !important;
+}
+
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+
+@media screen and (max-width: 782px) {
+	.redsys-rules-header {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.redsys-rule-header {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.redsys-rule-name {
+		min-width: 0;
+		width: auto;
+	}
+
+	.redsys-condition-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.redsys-condition-type,
+	.redsys-condition-operator {
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.redsys-condition-value {
+		min-width: 0;
+	}
+
+	.redsys-actions-table td:first-child {
+		width: auto;
+		display: block;
+		padding-bottom: 4px;
+	}
+
+	.redsys-actions-table td:last-child {
+		display: block;
+		padding-top: 0;
+	}
+
+	.redsys-actions-table input[type="text"],
+	.redsys-actions-table input[type="password"],
+	.redsys-actions-table select {
+		max-width: 100%;
+	}
+}

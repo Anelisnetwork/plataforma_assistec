@@ -1,0 +1,44 @@
+{
+  "name": "de-ajax-filter/old-filter-loop",
+  "d4Shortcode": "et_pb_db_filter_loop1",
+  "title": "AF: Loop (Depreciated)",
+  "titles": "AF: Loop (Depreciated)",
+  "folder": "ajax-filter-test",
+  "moduleIcon": "ajax-filter-test/default-icon",
+  "category": "module",
+  "attributes": {
+
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "default": {
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Loop (Depreciated)"
+            }
+          }
+        }
+      }
+    },
+    "newSettingElement": {
+      "type": "object",
+      "selector": "{{selector}} .custom_class",
+      "default": {
+        "advanced": {
+          "newSettingTag": {
+            "desktop": {
+              "value": "h1"
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+          }
+        }
+      }
+    }
+
+  },
+  "style": ["divi-ajax-filter-module-style"]
+}

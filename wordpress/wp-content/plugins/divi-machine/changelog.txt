@@ -1,0 +1,2213 @@
+/* CHANGELOG */
+VERSION 6.5.9 - 04/05/26
+AJAX FILTER UPDATE
+        * NEW - Filter Posts: use the same compact filter bar on tablets and phones (turn it on under Mobile Settings).
+        * FIX - Map pages no longer act up when the map redraws pins after visitors change their filter choices.
+        * FIX - Tick boxes and multi-choice lists now match what visitors actually picked, even on long pages with several filters in play.
+        * FIX - Custom field filters work the same with or without Divi Machine installed.
+        * FIX - On filtered category and tag pages, going to the next page or using load more keeps the right results, keeps your layout looking right, and Divi Machine text inside the list stays correct when people filter again.
+        * FIX - Filter Posts multi-choice lists show the text you set for an empty list, load smoothly, and can open upward when there is little space below.
+        * FIX - Search Posts lists match your other inputs, and multi-choice boxes are no longer cut off at a short height.
+        * FIX - Divi 5: if a loop is sorted by a custom field or a date, the settings to pick that field show again in the builder when Divi Ajax Filter is on.
+        * FIX - Archive Loop: the space between rows and columns on the live site now matches what you set in the builder.
+        * FIX - Divi 5 Filter Posts: labels for the mobile show/hide switch stay under Mobile Settings like Divi 4, instead of only showing when the preview is squeezed to phone size.
+        * FIX - After filtering categories or tags, page two and onward no longer show the wrong posts.
+        
+VERSION 6.5.8 - 28/04/26
+* MOD - Post Carousel now follows Ajax Filter Layout Rendering Mode when available, so you can use faster standard rendering or switch to compatibility mode if layouts render incorrectly.
+* MOD - ACF Item custom loop layouts now follow Ajax Filter Layout Rendering Mode when available, so speed and compatibility behavior stays consistent.
+AJAX FILTER UPDATE
+        * NEW - Multilingual sites: Dynamic Strings can be translated.
+        * MOD - Added a new Layout Rendering Mode: keep Standard mode for the fastest results, or switch to Compatibility mode if you have rendering issues.
+        * MOD - Added tags visibility settings for Divi Shop Style Loop Template.
+        * MOD - Filter Posts now includes an out-of-stock visibility setting so you can inherit WooCommerce behavior, always hide out-of-stock products, or always show them in filtered results.
+        * MOD - Divi 4: the out-of-stock filtered-results setting is now available in Main Content options for easier access.
+        * MOD - ACF field setup now runs with fewer repeated background lookups on busy loop pages.
+        * FIX - Divi Loop Builder Ajax Filter, interactions working now (hover etc)
+        * FIX - Variable product filters now hide sizes and options that are out of stock when you set out-of-stock visibility to always hide.
+        * FIX - Archive Loop (Divi 4 → 5): Column counts and the ACF field used for “linked posts” now carry over when you migrate a layout to Divi 5.
+
+VERSION 6.5.7 - 22/04/26
+* NEW - Added a dedicated Debug settings area so support tools are easier to find and enable.
+* NEW - Added an optional speed timing mode to help you spot slow loop rendering.
+* MOD - Gallery & ACF Item now include more detailed timing breakdowns to make performance bottlenecks easier to identify.
+* MOD - Post Carousel custom loop layouts now render faster by avoiding redundant output sanitization work.
+* MOD - Custom field setup now loads with fewer background database lookups on pages that use filter and ACF field modules.
+* FIX - Missing or deleted custom field groups no longer trigger repeated database lookups on every page load.
+* FIX - Missing custom field references now avoid duplicate background lookups across filter and field modules on the same page.
+AJAX FILTER UPDATE
+        * NEW - Filter Posts (Divi 5 Loop Builder): Target loop container (main options) lets you aim the filter at one loop when several are on the page; leave it blank and the plugin picks the archive area when present, then matches Filter post type when possible, then the first suitable loop.
+        * NEW - Multilingual sites: you can now translate custom filter text across Divi 5 modules, Divi 4 modules, and block editor modules using WPML String Translation.
+        * MOD - Filtered archive links now load correctly from common `?filter=` URL values, not only one exact value.
+        * MOD - Numbered archive pages now work when the page number comes from the URL path.
+        * FIX - Filter Posts buttons in Divi 5 now keep their intended button styles instead of being overridden by Theme Customizer button colors.
+        * FIX - Divi 5 custom loop layouts now keep consistent styling and global colors across filtered and loaded content.
+        * FIX - Loop Builder custom meta text now stays visible after Ajax filtering.
+        * FIX - Filter parameter tags now stay hidden when disabled and now clear translated dropdown filters correctly.
+        * FIX - Hover and interaction effects continue working on loop items after filtering.
+        * FIX - Divi 4 to Divi 5 Archive Loop migration now keeps column counts and linked-post field settings more reliably.
+        * FIX - Divi 4 to Divi 5 Archive Loop migration now avoids missing style and admin label settings during conversion.
+        * FIX - Numbered pagination and Load More no longer repeat posts across pages.
+
+VERSION 6.5.6 - 16/04/26
+AJAX FILTER UPDATE
+        * MOD - Loop Builder filter no longer fills the browser console with extra diagnostic messages during normal browsing.
+        * FIX - Thumbnail modules upgraded from Divi 4 to Divi 5 now open as real modules instead of leftover shortcode text, including older saves that used extra builder placeholders.
+        * FIX - Post Title modules upgraded from Divi 4 to Divi 5 now convert cleanly instead of showing as raw shortcode on the page.
+        * FIX - Archive Loop (Divi 4 → 5): Layouts with product grids, load more, and multi-column settings convert more reliably when you move from Divi 4 to Divi 5.
+        * FIX - Custom loop layouts in Divi 5 now show theme and global colors correctly when the loop is the main content on the page.
+        * FIX - Category, tag, and taxonomy filter options stay available in the builder and on the live site when a taxonomy is missing or invalid, instead of causing an error.
+        * FIX - Archive Loop custom layout preview in the builder now matches the front-end column layout without an extra wrapper around the grid.
+        * FIX - Load more uses the same layout styling as filtering when you use a custom loop layout, so newly loaded items match the rest of the grid.
+        * FIX - Taxonomy filters on category and tag archive pages no longer apply the same condition twice.
+        * FIX - WooCommerce Wholesale Prices: Wholesale pricing stays correct after you filter or sort the shop.
+        * FIX - Archive loops that mix more than one content type now return the right posts when you filter by a taxonomy that applies to those types.
+        * FIX - Custom loop layouts keep their styling when you open the same page again, instead of sometimes looking unstyled until the style cache refreshes.
+        
+VERSION 6.5.5 - 14/04/26
+* NEW - You can import and export Divi Machine settings from the Import / Export sidebar (Backup & restore), using the same backup files as the legacy Machine Settings screen.
+AJAX FILTER UPDATE
+        * NEW - (Divi 5) Filter Posts: Target loop container (main options) lets you aim the filter at one loop when several are on the page; leave it blank to auto-detect.
+        * NEW - (Divi Machine D5) Filter Posts Item with Divi Machine: Custom-field filtering in the Visual Builder and on live pages now works with Meta Box, Pods, Toolset, ACPT, and similar field setups when one of those is your active source; with Ajax Filter only, behaviour stays the same as before for Advanced Custom Fields and Secure Custom Fields.
+        * MOD - (Divi 5 & Divi Machine D5) Archive Loop: Map and cluster added for divi machine plugin.
+        * MOD - (Divi Machine D5) Filter Posts Item (Visual Builder): The field picker under custom fields now says "Custom field" when you are not using ACF or Secure Custom Fields, so the wording matches the main filter type option.
+        * MOD - Divi 5 Visual Builder loads all module scripts from the main builder file again instead of separate script files.
+        * FIX - Archive Loop (Divi 5): Layouts converted from Divi 4 that set a custom loop layout but did not save a loop style no longer lose the selected layout in the builder; migration and Visual Builder sync now treat that case as custom layout mode.
+        * FIX - Date range filters no longer show a type error for simple date field types that are not named "date picker" or "date time picker."
+        * FIX - Divi Engine license REST routes no longer trigger a fatal error when two active plugins each load their own copy of the shared license settings file.
+        * FIX - Loop Builder filter (Divi 5): Hover and visibility interactions on filtered loop items use Divi’s own interaction setup and correct loop scoping, so they behave like the page before filtering.
+        * FIX - Filter Posts Item (Divi 5): Product price filters now show range content and design options in the builder when the filter type is a dropdown, matching how the price control appears on the page.
+
+VERSION 6.5.4 - 04/04/26
+* MOD - Settings sidebar shows an icon for each area and can be collapsed to give more room; your choice is remembered.
+* FIX - After importing settings, the page reloads immediately so what you see matches the imported options.
+* FIX - Divi Machine and Divi Membership settings now load correctly together on the same site.
+AJAX FILTER UPDATE
+        * MOD - Settings sidebar shows section icons and can be collapsed to give more room for options; your choice is remembered.
+        * MOD - Divi 5 Thumbnail module now works in the loop builder context.
+        * FIX - Divi Engine license REST routes no longer trigger a fatal error when two active plugins.
+        * MOD - Divi 5 modules would not load some times when slower network.
+        * FIX - Pages with several post loops now keep pagination and filtering on the intended main loop instead of updating a different loop on the page.
+        * FIX - Custom loop layouts used inside Archive Loop now keep theme and preset text and button colors on the live page instead of looking unset.
+        * FIX - Posts loaded with Load More now keep the same column and gutter layout as the first page instead of shifting to different column styling.
+        * FIX - Load More responses now always rename section and row classes in bundled CSS even when the page index is missing from the request, so global Divi selectors are not injected into the page.
+        * FIX - Pages with more than one Load More module no longer share the same injected layout styles, so visibility rules from one loop no longer hide items in another loop.
+        * FIX - Number custom fields in loop Text modules no longer show a wrong January 1970 date after filtering when the layout still has date formatting options enabled.
+        * FIX - URL system parameters (like preview and page ID) no longer get treated as filters, preventing first-click filter requests from showing no results.
+
+VERSION 6.5.3 - 26/03/26
+* FIX - Divi Machine now keeps the legacy Divi Engine settings screen when Divi Mega Menu is active.
+* FIX - Plugin update checks now register correctly so new versions show up under Plugins when available.
+AJAX FILTER UPDATE
+        * FIX - Load More no longer fails with a browser console error when other plugins load a second copy of jQuery.
+        * FIX - Ajax Filter now keeps the correct settings mode when BodyCommerce, Mobile, Nitro, or Protect is active.
+        * FIX - Theme Builder header and footer now display correctly on product category pages when Divi 5 Archive Loop is used.
+        * FIX - Divi 5 Archive Loop now loads normally on pages without a Filter module and no longer runs into timeout errors.
+        * FIX - Custom loop layouts that use shortcodes or embeds with inline scripts (such as flip-book viewers) no longer break those scripts after filtering or loading more posts.
+        * FIX - Divi 5 button-style radio and checkbox filters now hide the default icon so only the button labels are shown.
+        * FIX - Plugin update checks now register correctly so new versions show up under Plugins when available.
+        * FIX - Pagination on filtered search (e.g. page 2) now keeps category and URL-based filters.
+
+VERSION 6.5.2 - 19/03/26
+* FIX - Divi 4: CSS rendering as plain text in the visual builder. We have removed this now so the visual builder wont look exactly the same as the frontend but was causing issues and is only in the visual builder for Divi 4.
+AJAX FILTER UPDATE 
+        * FIX - Divi 5 Loop Builder now removes any incorrect zero sale amount from filtered non-sale products while keeping valid prices visible.
+        * FIX - Archive Loop no longer triggers PHP warnings on shop and archive pages, preventing high CPU usage from error logging.
+        * FIX - Load More no longer shows duplicate posts on the second click after filtering, especially for custom post types.
+        * FIX - Divi Machine Loop and Divi 5 Archive Loop now include REST nonce data for AJAX requests, helping logged-in membership content stay in sync during filter and load more actions.
+
+VERSION 6.5.1 - 17/03/26
+* FIX - Map popup content now loads correctly even when the popup text includes special quote characters.
+* FIX - Search Override working properly & with textarea ACF fields
+AJAX FILTER UPDATE 
+        * FIX - ACF filters now apply correctly on the initial page load for WPML-translated sites with localized URL parameters.
+        * NEW - Filter Posts "Update filter count" setting now has three options: update all counts, do not update the selected filter group, or do not update any counts.
+        * FIX - Divi 4 Ajax Filter - On Sale filter no longer causes errors when WooCommerce or sale-booster plugins are not active.
+        * FIX - Improved Divi 5 style loading so Ajax Filter keeps required form styles without affecting Divi caching across the whole site.
+        * FIX - Divi Loop Builder - CSS priority was being overwritten so styles were messed up after filter
+        * FIX - Divi 5 Archive Loop now shows posts on initial page load instead of an empty grid.
+        * FIX - Load More and Infinite Scroll now keep the correct custom post type on archive loops instead of switching to regular posts.
+        * FIX - Hyphenated values now stay correct across acf, category, select, and radio filters while date ranges continue to normalize correctly.
+        * FIX - Divi Machine - Text search terms in filter URLs now stay active during AJAX filtering, so keyword searches can return matching ACF field results.
+        * FIX - Divi Machine - ACF keyword search now stays attached during AJAX filter requests, preventing empty results when matching posts exist.
+        * FIX - Load More now keeps loading all available custom post type results instead of stopping early on long lists.
+        * FIX - Divi Machine map pins now stay in sync after Load More and Reset, so the map matches the posts shown in the loop.
+        * FIX - Load More after Reset now stays within the current category or taxonomy archive instead of showing items from all categories.
+
+VERSION 6.5.0 - 12/03/26
+* NEW - New modern react based settings framework
+* FIX - Clicking Divi Engine in the WordPress admin now opens the Dashboard tab by default.
+AJAX FILTER UPDATE
+        * MOD - On brand-new pages with WooCommerce active, Archive Loop now starts with Product post type and Shop template by default while keeping existing saved module choices unchanged.
+        * FIX - Applying a filter after using Load More no longer shows "no results"; the first page of filtered results now displays correctly.
+        * FIX - Load More no longer shows duplicate posts when clicking multiple times.
+        * FIX - Sorting now correctly re-sorts all products after using Load More, instead of only showing a partial page of results.
+        * FIX - Show More / Show Less for limited filter lists now works on all sites, even when other scripts intercept clicks.
+        * FIX - Archive Loop now keeps your saved loop template selection after reload, so custom templates no longer switch back to Blog or Shop views.
+        * FIX - Opening Main Settings in Divi 5 Visual Builder no longer resets the saved loop template back to default choices.
+
+VERSION 6.4.3 - 05/03/26
+AJAX FILTER UPDATE 
+        * MOD - Divi 4 Archive Loop now includes custom text settings for single, all, and paginated result counts, and Load More uses those custom labels.
+        * MOD - On hosts without Redis, the plugin now does a one-time fast check and remembers the result for 24 hours, so filter and load more stay fast with no multi-second delay.
+        * FIX - Date range filter in the Loop Builder now correctly finds matching posts for all ACF date field types; date values in the URL stay valid for all formats.
+        * FIX - Result count now displays correctly after resetting filters, loading more, and on paginated loops (archives, posts, custom post types, and WooCommerce products).
+        * FIX - Filters on category and taxonomy archive pages now correctly restrict results to the current category or taxonomy.
+        * FIX - Out-of-stock products now display consistently during filtering when Stock Status is set to show all; stock status filter no longer hides other filters.
+        * FIX - Pagination and Search Posts filters now show the correct filtered results across all pages; category, tag, and custom field filters apply correctly.
+        * FIX - Divi 5 Loop Builder dates keep the same display format after AJAX filtering, including custom date fields.
+        * FIX - Divi 5 sites no longer crash when both Divi Loop Extender and Divi Ajax Filter are active together.
+        * FIX - Divi 5 Filter Posts no longer breaks page layout when Toggle appearance is used without a saved toggle start setting.
+        * FIX - WooCommerce result count keeps the site's language and left-aligned layout after AJAX filtering and Load More; translated result count text is preserved.
+        * FIX - Child category selections in collapsible checkbox filters now show the selected filter tag correctly.
+        * FIX - Search button clicks now reliably trigger filtering in button-click update mode.
+        * FIX - Checkbox filters now correctly support "Multiple Select Relation = AND" so selecting multiple taxonomy options matches products that meet all selected terms.
+        * FIX - Divi 5 Limit Height now works correctly for checkbox and radio filter lists; Show More/Show Less expands and collapses as expected.
+        * FIX - Divi 5 Load More now works reliably: button no longer duplicates or disappears incorrectly, filters stay applied when loading more, and visibility stays in sync after reset.
+        * FIX - Product price range filters now always use a valid min and max from your store, so the slider no longer gets stuck at one value.
+        
+VERSION 6.4.2 - 27/02/26
+AJAX FILTER UPDATE 
+        * NEW - Divi 5: Horizontal and vertical spacing settings for radio/checkbox when Inline is enabled, so you can control spacing between options and between rows.
+        * FIX - After resetting filters, the text search term is now cleared so the loop shows all posts again instead of staying filtered by the previous keyword.
+        * FIX - Category and other checkbox/radio filter options now add URL parameters correctly when the option label or value uses different capitalization; filter state also restores correctly when loading a page with capitalized values in the URL.
+        * FIX - Divi 5: Inline radio/checkbox spacing now uses margin so it works correctly with inline-block layout.
+        * FIX - Load More now correctly tracks already shown items on more loop layouts, so repeated clicks no longer re-show the same posts.
+        * FIX - Select filters now apply immediately when the chosen option includes special characters, and no longer wait for another filter click to update results.
+        * FIX - Taxonomy filters now treat uppercase and lowercase term values the same when applying filters
+        * FIX - [Loop Builder] Filter Paramaters would not show capitalized terms 
+        * FIX - Date range filters now correct malformed year values in URL parameters (for example `03/04/262026` now becomes `03/04/2026`) so date filtering works reliably.
+        * FIX - Loop Builder datepicker filters now use the correct date filter handler (instead of range slider handling), so selected date ranges are applied properly.
+        * FIX - Loop Builder ACF date range filters now apply the selected start/end period correctly (date ranges now use a proper between match instead of exact match).
+        * FIX - Date range filters set to update on change now wait for both dates before filtering, so results no longer update after selecting only the first date.
+        * FIX - Product titles now stay correct after AJAX filtering when other access-control plugins are active.
+        LOOP EXTENDER UPDATE
+                * MOD - Added support for the Exclude Current Post setting in Divi 5 loop queries.
+                * NEW - Support for nested loops: Related products/related posts now work correctly when a loop is nested inside another loop. The nested loop will now use the post ID from the parent loop to show related content.
+VERSION 6.4.1 - 24/02/26
+* FIX - ACF Item: Email fields now correctly display link text from another ACF field when placed in Repeater Loop layouts.
+AJAX FILTER UPDATE
+        * ENHANCEMENT - Divi 5 Visual Builder: Module scripts now load in separate chunks for faster initial load; modules still appear correctly when opening the builder or navigating without a hard refresh.
+        * MOD - Security and marketplace compliance: legacy settings and AJAX handlers now sanitize form and request input as required by the Elegant Themes PHPCS ruleset.
+        * MOD - Divi 5 Loop Builder: Date range filter input now shows a human-readable date range (e.g. "18 Feb 2026 – 25 Feb 2026") instead of the raw numeric format (YYYYMMDD - YYYYMMDD); the value sent to the server is unchanged.
+        * FIX - When ordering by price (or other sort option), product loop no longer shows out-of-stock items: filter and loadmore endpoints now always apply WooCommerce "hide out of stock" and exclude-from-catalog so sorted/filtered results match the shop catalog setting.
+        * MOD - Divi 5 Visual Builder: Module scripts now load in separate chunks for faster initial load; modules still appear correctly when opening the builder or navigating without a hard refresh.
+        * FIX - Related posts loops using an ACF Post Object field no longer crash on PHP 8 when the field is set to a single post type.
+        * FIX - Filter and load more results now respect role-based or user-specific pricing when caching is enabled; prices no longer revert to default after sorting or filtering.
+        * FIX - Text search on loops that show private (or other non-publish) posts now returns the correct results; the filter no longer forces "published" only when your loop is set to show private or custom statuses.
+        * FIX - Searching by title or keyword now works when a date-of-birth (or other date) filter is on the same form: the date is only sent when the user has actually selected a date. If the date field is empty (or only shows a placeholder), it is no longer added to the filter request, so search-only returns the correct results.
+        * FIX - Search results pages (e.g. from Search Posts module): the filter is no longer run via AJAX on page load, so the server-rendered results stay visible and the URL is not changed (e.g. the search parameter is no longer removed).
+        * FIX - Map radius filter now reads address and radius from the filter state (decoded query / data-filter-var) when not sent as top-level request params, so searching by place name (e.g. "Cagliari") correctly limits results to that area.
+        * FIX - Map radius filter now correctly limits results to posts within the chosen distance of the search address or centre point; previously all posts were shown regardless of radius.
+        * FIX - Divi 4: "map_radius is not defined" error when using the address/map radius filter is resolved; filter button and URL params now work correctly.
+        * FIX - Conditionally hidden filter items (e.g. range slider shown only when "Metros" or "PSI" is selected) now stay hidden on initial load instead of briefly reappearing after filter counts load.
+        * FIX - On product category (and other taxonomy) archive pages, filtering by a shared attribute (e.g. product tag) now limits results to the current category (and its subcategories) instead of showing products from other categories.
+        * FIX - Filter and load more no longer hang or run slowly on hosts without Redis. Cache now skips Redis/Memcached when disabled via wp-config and uses a short connection timeout so requests do not block.
+        * FIX - Divi 5 Loop Builder: Date range filters (datepicker) now filter correctly; the server now accepts both "min - max" and "min;max" range formats so date filters are applied to the loop query.
+        * FIX - Divi 5 Loop Builder: Date range display now clears after Reset and updates correctly when you pick new dates in the datepicker (previously the display could still show the old range).
+        * FIX - Divi 5 Loop Builder: Fixed page crash when choosing a date in the date range picker; removed observers that could interfere with the datepicker and debounced layout updates.
+        * FIX - Load More button no longer disappears after the first click when using BodyCommerce with Divi 4; the button now stays visible until all pages are loaded.
+
+VERSION 6.4.0 - 06/02/26
+AJAX FILTER UPDATE 
+        * NEW - New setting to disable "Enhanced Load More" - disable this if you are experiencing issues with load more to not use our enhanced code. We have merged our code with filter to enhance the compatiability and make sure results are consistent.
+        * MOD - Load More: Improved ACF field support and query handling for better consistency with filtering.
+        * FIX - Load More now uses the correct loop layout after changing from Custom Loop Layout to Loop Template (or vice versa).
+        * FIX - WooCommerce sort dropdown now correctly reorders products when changing sort order (e.g. price low to high).
+        * FIX - Changing sort order now keeps all loaded products when using Load More instead of resetting to the initial page count.
+        * FIX - Load More (Divi 4) no longer repeats the same posts; each click now loads the next page correctly. Fixes the loadmore script (divi-filter-loadmore.js) sending a valid page number and the REST endpoint reading page from the JSON body when needed.
+        * FIX - Load More (Divi 4): Duplicate products on "Load more" fixed by sending already-displayed post IDs with each request; the server returns the next batch that excludes those IDs so no product appears twice even when the first page shows more than the module's Post Number.
+*
+VERSION 6.3.18 - 29/01/26
+AJAX FILTER UPDATE
+        * FIX - Archive Loop masonry layout now reinitializes correctly after pagination & load more
+*
+VERSION 6.3.17 - 27/01/26
+AJAX FILTER UPDATE 
+        * FIX - WPML/Polylang Compatibility: Load more and infinite scroll now correctly show only posts in the current language instead of duplicating posts from all languages.
+        * FIX - Filter Posts module now hides properly when all items and buttons are hidden (no vertical space occupied).
+        * FIX - Third-party Divi modules (BodyCommerce, etc.) now render correctly after filtering or load more instead of showing as raw shortcodes.
+        * FIX - Divi 5 Loop Builder: Related posts display no longer causes a fatal error when post type is not set in query arguments.
+        * FIX - Post Object Relationship (Reverse Direction): Source ACF Field dropdown now shows all ACF fields from all post types when using "To this post" direction.
+*
+VERSION 6.3.16 - 22/01/26
+* NEW - ACF Item: Added oEmbed video width and height settings with responsive breakpoints (desktop/tablet/phone) and support for px, %, and vw/vh units
+* NEW - ACF Item: Added "Play Video with Sound" option for deferred videos (allows unmuted playback)
+* FIX - ACF Item: Fixed YouTube Shorts not loading when using "Defer Video" option - now properly detects /shorts/ URL format
+* FIX - License Deactivation: Fixed issue where customers with expired orders could not remove their license key locally. When the server rejects deactivation (e.g., "Order status not allowed"), the local license key is now still cleared so customers can re-enter a valid key.
+AJAX FILTER UPDATE 
+        * FIX - Divi 5 Loop Builder: Animations & interactions after AJAX filtering.
+        * FIX - Divi 5 Beta 7+ compatibility: ACF/custom fields in custom loop layouts not rendering after filtering.
+        * FIX - Toggle filter arrow icon now points upward when filter is open/expanded.
+        * FIX - SearchWP Compatibility: Infinite scroll/load more now returns correct posts when SearchWP plugin is active.
+        * FIX - Archive Loop Masonry: Multiple masonry loops on same page not initializing correctly - second Archive Loop was breaking.
+        * FIX - Divi 5 Loop Builder: WooCommerce modules (price, add to cart, title, rating, etc.) not rendering after AJAX filtering.
+        * FIX - Divi 5 Loop Builder: ACF array values displaying as JSON (e.g., `["Sound Snacks"]`) instead of readable text. Array values are now formatted as comma-separated strings.
+        * MOD - FOX/WOOCS Currency Switcher compatibility: Product prices now display in the correct currency after filtering and load more. Requires FOX Currency Switcher to be active.
+        * FIX - Multi-select OR filter returning no results when ACF filter present - Fixed incorrect delimiter when parsing filter values causing count mismatch between filter names and values.
+        * FIX - Filter Counts: Fixed counts showing 0 for ACF field filters - JSON parsing was failing due to malformed escaped quotes in filter values, and taxonomy filters were not being preserved for the count query.
+        * FIX - Hierarchical taxonomy filtering: Filtering by parent and child category together (e.g. Audi + A4) now correctly shows matching products instead of returning all products.
+        * FIX - URL Filter Parameters: Fixed issue where reloading page with URL filter parameters would not show correct filtered products.
+        * FIX - Infinite Scroll: Layout CSS breaking on 2nd+ scroll - Fixed styles for previously loaded products being removed when loading more posts. 
+        * FIX - Infinite Scroll: Price sorting not working - Products loaded via infinite scroll were not respecting the price sort order.
+        * FIX - Load More: Posts loading in wrong sort order - Fixed sorting not being applied for non-WooCommerce post types.
+        * FIX - Archive Loop: Button styling in Loop Templates not applied after AJAX filter.
+        * FIX - Divi 5 Loop Builder: WooCommerce products (and all posts) failing to render after AJAX filtering. 
+        * FIX - Divi 5 Loop Builder: Dynamic links not working after AJAX filtering.
+        * FIX - Link Whole Layout: Clicking on thumbnail module now correctly navigates to the post URL instead of opening the image URL. 
+        * FIX - Loop Builder Ajax Filter: ACF select field filters showing no results.
+        * FIX - Filter Counts: "All" count showing total posts instead of posts with values.
+*
+VERSION 6.3.15 - 13/01/26
+* FIX - Post Modal: Videos (YouTube, Vimeo, HTML5) now pause automatically when modal is closed, preventing videos from continuing to play in the background
+* FIX - Gallery Masonry: Multiple gallery modules with masonry grid on the same page now each initialize correctly - previously only the first gallery got proper masonry layout
+* FIX - Gallery Masonry: Settings (such as column count) from one gallery no longer bleed into other galleries on the same page
+* FIX - Category Loop: Fixed $de_categoryloop_term global variable not being available in Post Title module when using loop layout - now properly sets global variable (both $de_categoryloop_term and $GLOBALS['de_categoryloop_term']) before rendering loop layout content, and uses apply_filters('the_content', ...) instead of do_shortcode() for better context preservation
+* FIX - Orderby Module: Fixed orderby dropdown not triggering filter on 2nd change. Changed from direct event binding to event delegation so the change handler works even after AJAX content updates.
+AJAX FILTER UPDATE
+        * NEW - Divi 5 Custom Loop Layout: Full Dynamic Content support. Custom Divi Library layouts used as loop templates now fully support Divi dynamic data (ACF fields, post meta, post title, etc.)
+        * MOD - `divi_filter_completed` js trigger after Loop Builder Filter - same as archive loop filter.
+        * FIX - Duplicate get_count API calls causing incorrect filter counts - Fixed issue where both old and new loop builder systems were calling show_filter_counts() simultaneously.
+        * FIX - Missing query parameter in get_count API calls.
+        * FIX - Divi Loop Builder: CSS styles breaking after filtering. After filtering, element classes like `et_pb_text_4`, `et_pb_image_0` were getting duplicated across multiple elements, causing CSS conflicts
+        * FIX - Divi Loop Builder: Multiple filter modules on same page not working.
+        * FIX - Toggle filter style: First filter item could not be closed.
+        * FIX - Raw CSS was showing in Archive Loop sometimes.
+        * FIX - Divi 4: Post Title module showing post title instead of taxonomy title in Category Loo.
+        * FIX - PHP warning "Undefined variable $orderby_filter" when using offset with non-native sort fields.
+        * FIX - OrderBy module ACF field sorting not working - When using the OrderBy module with ACF fields, sorting was not applied because the code didn't recognize ACF field names as meta keys.
+        * FIX - Load More: Custom map marker icons reverting to default Google pins after load more, and marker labels (letters) appearing on old pins.
+        * FIX - Load More: Loop layout CSS styles not rendering correctly after load more.
+        * FIX - Divi 5: Map pins not updating on filter.
+        * FIX - Load More: "Hide Marker Label" setting not working.
+*
+VERSION 6.3.14 - 19/12/25
+AJAX FILTER UPDATE 
+        * FIX - Sorting & filtering not working when exclude categories were added in the archive loop
+        * FIX - Checkbox Divi Style click area was not over whole word
+*
+VERSION 6.3.13 - 19/12/25
+AJAX FILTER UPDATE 
+        * FIX - Divi Loop Builder Integration: Custom fields not returning on AJAX-filtered items properly
+        * FIX - Cache functions: Added class existence checks before instantiating Redis and Memcached classes to prevent fatal error.
+        * FIX - Post type detection priority: Fixed post_type detection to prioritize `data-posttype` attribute from `.main-loop` div (highest priority). The JavaScript now reads `data-posttype` from the archive loop module and sends it as `posttype` parameter. The REST endpoint checks this parameter FIRST before checking query args, query param, loop_var, etc. This fixes issues where filtering defaults to "post" instead of the correct custom post type (e.g., "listings") on regular pages. Detection order: data-posttype attr → query args (decoded) → query param (raw) → loop_var → initial_post_ids → fallback to "post".
+        * FIX - Infinite scroll not working: Fixed infinite scroll (load more on scroll) not working. The issue was that the loadmore REST endpoint was not using the `posttype` parameter to set `post_type` in the query args, causing it to default to "post" and return no results for custom post types. Now the endpoint properly sets `post_type` from the `posttype` parameter when it's not already in the decoded query. Also fixed infinite scroll handler re-initialization after filtering completes via the `divi_filter_completed` event, and improved container detection to properly find `.loop-grid` inside `.divi-filter-archive-loop` for appending new posts.
+        * FIX - MutationObserver error handling: Improved error handling for MutationObserver when observing range slider inputs to prevent "parameter 1 is not of type 'Node'" errors in console.
+        * FIX - Hide Rest Button was not being hidden
+        * FIX - Loop Builder Filter ACF fields was not working
+        * FIX - Divi Loop Builder: ACF checkbox field filters returning no results - ACF checkbox fields store values as serialized arrays in the database, so the meta query now uses LIKE comparison with quoted values instead of exact equals. This allows the filter to properly match checkbox field values stored in serialized format. Also supports comma-separated values for multiple checkbox selections.
+        * FIX - Divi Loop Builder: Column structure getting messed up after filtering returns no results - When filtering returns no results and then resetting, the column class structure (et_pb_column_2, et_pb_image_0, etc.) was being replaced with different class names (et_pb_df_ajax_filter_column_0_p234, etc.). Now captures the original structure on first load and restores it on subsequent renders, preserving the original class naming pattern and flex column classes even after filtering returns no results.
+*
+VERSION 6.3.12 - 17/12/25
+* FIX - ACF Item: Link field type - new tab was not working
+AJAX FILTER UPDATE 
+        * NEW - Performance Timing Debugging: Added comprehensive performance timing measurements for filter and get_count requests. Server-side timing tracks database queries, layout rendering, CSS generation, and response preparation. Client-side timing tracks network transfer and DOM update times. All timing data is displayed in browser console in human-readable format (e.g., "Filter Total: 1.68s, Database Query: 2ms, Loop Template: 1.66s"). Enable debug mode with ?daf_debug=1 (admin only) to view performance breakdowns.
+        * MOD - Security: Debug mode now requires admin privileges (manage_options capability) to prevent unauthorized access to debug information. Previously, any visitor could enable debug mode via URL parameter, cookie, or POST data, exposing internal query structure and processing details. Debug mode is now restricted to administrators only.
+        * MOD - Security: Added origin/referer validation to REST API endpoints (/filter and /get_count) to prevent cross-site request forgery (CSRF) attacks. Endpoints validate that requests originate from the same site domain. Note: These endpoints remain publicly accessible (no authentication required) as they are essential for frontend filtering functionality used by site visitors.
+        * FIX - Category archive filtering: When filtering by a taxonomy term on a category/taxonomy archive page (e.g., filtering by "shirts" on /category/clothing/), the default archive taxonomy term was being added back to the query, causing incorrect results (showing both the filtered term and the archive term). Now properly detects when a filter is applied for the same taxonomy as the archive and prevents adding back the default taxonomy/term, allowing the filter to replace it correctly.
+        * FIX - Cache key collision causing wrong post types and layouts - cache key was only using current_page and filter_item_val, causing different post types (e.g., "faqs" vs "blog") or different loop layouts to share the same cache. Now includes post_type, layoutid, and full query hash in cache key generation to ensure complete uniqueness per archive type and layout template
+*
+VERSION 6.3.11 - 16/12/25
+* NEW - Added Migration Tool tab in Machine Settings to standardize shortcode slugs for Divi 5 migration. In Divi 4, Ajax Filter modules used different slugs across Ajax Filter, Machine, and BodyCommerce plugins. The Divi 5 migrator cannot recognize or merge multiple legacy slugs, so this tool standardizes all Machine and BodyCommerce shortcode slugs to Ajax Filter equivalents before running the Divi 5 migrator. Migrates the following shortcodes across all pages and posts: [et_pb_de_mach_archive_loop] → [et_pb_db_filter_loop], [et_pb_de_mach_title] → [et_pb_df_title], [et_pb_db_product_title] → [et_pb_df_title], [et_pb_de_mach_thumbnail] → [et_pb_df_thumbnail], [et_pb_db_shop_thumbnail] → [et_pb_df_thumbnail], [et_pb_db_shop_loop] → [et_pb_db_filter_loop]. Both opening and closing tags are replaced, and all shortcode attributes are preserved.
+* FIX - Fixed some incorrect module file paths.
+AJAX FILTER UPDATE 
+        * FIX - Reset button: Reset button now correctly restores to the original base query when filters were initially applied via URL parameters (e.g., ?filter=true&category=illum). Previously, reset would use the filtered query from data-filter-var instead of the base query from data-loop-var, causing it to not properly restore to the original query.
+        * FIX - Archive Loop (Divi 4, Divi 5 & Blocks): Reset button on category/taxonomy archive pages now correctly restores to the archive's category/taxonomy instead of showing all posts. The plugin now automatically detects archive pages and sets onload values to preserve the archive context when filters are reset.
+        * FIX - Fixed an issue where animated elements inside loop layouts were disappearing upon filter or load more in archive pages.
+        * FIX - HTML structure inconsistency for products after filtering - products were using incorrect HTML structure after filter (div inside ul instead of li). Fixed across all modules (Divi 4 ArchiveLoop, Divi 5 Renderer, Blocks, REST API) to consistently use ul/li for products and div for other post types. Also fixed loop templates (minimal-list, divi-blog, image-background, custom-template) to use li for products instead of article tags when inside ul containers
+        * FIX - Category taxonomy filtering not working for custom post types using standard WordPress category taxonomy - when a CPT uses the standard 'category' taxonomy (instead of custom taxonomy like 'cpt_category'), filters were not being applied. Now properly detects and handles 'category' taxonomy for CPTs by checking if it exists in the post type's registered taxonomies
+        * FIX - Pagination and filtering returning 0 results when tax_query from decoded query conflicts with filter parameters - when filter parameters are present, now clears tax_query from decoded query args to rebuild it fresh from filter parameters, preventing conflicts that caused empty results
+        * FIX - Pagination parameter type issue - ensures paged parameter is always an integer (not string) for proper WP_Query execution
+        * FIX - Empty tax_query causing 0 results on pagination - empty tax_query arrays (containing only 'relation' key with no actual query items) now removed before query execution, as WordPress treats empty tax_queries as invalid and returns 0 results
+        * FIX - Filter counts showing incorrect values when filters are applied - counts were being calculated from unfiltered query instead of current filtered query. Now uses current filtered query so counts accurately reflect active filters (e.g., when "Bass Pickups" is selected, "hardware" shows 0 instead of 4, and "all" shows 8 instead of 206)
+        * FIX - Loop layout structure changing after filter - improved layout ID detection to try multiple sources (loop_var JSON, original items, container) to ensure the correct Custom Loop Layout is used when filtering, preventing structure changes
+        * FIX - Hide empty filter options not working after filter click - empty options were not being hidden when "Show empty filter options" setting was disabled. Now properly hides empty options (count = 0) after filters are applied, not just on page load. Also improved count comparison to handle both string "0" and number 0 values
+        * FIX - Divi 4: "Show Reset after filter" not working - reset button was hidden the whole time
+*
+VERSION 6.3.10 - 10/12/25
+* FIX - Category Loop was showing empty spaces instead of category name in List style is now fixed.
+* FIX - Gallery load more fatal error: array_slice() $length must be int (PHP type strictness)
+* MOD - Post Meta Item: Added Category Sort By option (Name, Slug, Term ID, Count, Term Order)
+* MOD - Post Meta Item: Added Category Sort Order option (Ascending, Descending)
+* FIX - View Post modal JS error when post contains a Divi Map module (Cannot set properties of undefined)
+* FIX - View Post modal now works correctly on single post templates (Theme Builder) - auto-detects post type
+* FIX - View Post modal timing issue - modal no longer closes and requires second click
+* FIX - View Post modal defer video (YouTube/Vimeo) now works - play icon shows and videos play correctly
+* FIX - Cannot redeclare dmach_parse_tax_query() fatal error when running Divi Machine alongside standalone Ajax Filter plugin
+* FIX - ACF Item: PHP 8+ fatal error "Cannot access offset of type string on string" when using link button with ACF field name option
+AJAX FILTER UPDATE
+        * MOD - divi-loop-filter.js: Added detailed logging for loop detection, filter processing, and API calls
+        * MOD - Filter Posts module in visual builder now conditionally shows filter-param-tags container only when Archive Loop is not available
+        * FIX - Price filter showing products below minimum price - fixed parsing logic where single price value (e.g., "Price min 30") was incorrectly treated as maximum price instead of minimum. Now correctly filters to show only products >= minimum price when only one value is provided
+        * FIX - Archive Loop (Divi 4 & 5): When applying filters while on page 2+, pagination parameter (post_page) is now removed from URL to reset to page 1 - prevents "no results" when reloading filtered pages that don't have enough results for the previous page number
+        * FIX - Filters: Single date values are only added when user actually selects a date, preventing default dates from appearing in URLs
+        * FIX - Filters: Selecting "All" option (empty value or option-all class) now properly removes filter parameters from URL and clears filter tags
+        * FIX - Filters: Date filters now support all backend-configured date formats (YYYYMMDD, MM/DD/YYYY, DD/MM/YYYY, etc.) with flexible validation
+        * FIX - Filters: Range sliders at default state (min equals max, or equals full range) are no longer added to URL or displayed as filter tags
+        * FIX - Filters: Default/unselected filter values (0, "all", empty) are now properly excluded from URL parameters and filter tags display
+        * FIX - Divi 5 Loop Builder: Filter counts showing only terms from current page when pagination is active - now strips pagination parameters (offset, paged, page) before requesting counts so all available terms are shown across all pages
+        * FIX - Divi 5 Loop Builder: Filter parameter tags (visible buttons) were not being removed when clicking reset filter - now properly clears all .filter-param-item elements including those in custom containers
+        * FIX - Divi 5 Loop Builder: Custom filter parameter container setting now properly cleared on reset - reads data-filter-param-container attribute and clears both the .filter-param-tags wrapper and any filter-param-item elements inside
+        * FIX - Divi 5 Loop Builder: Filtered items were missing dynamic content (images, titles, text empty) - now uses DynamicContentUtils and LoopUtils to properly resolve loop variables including custom meta fields
+        * FIX - Divi 5 Loop Builder: Custom meta fields (loop_post_meta_key_manual_custom_field) now render correctly after filtering
+        * FIX - Divi 5 Loop Builder: Dynamic values were not returning after ajax filter
+        * FIX - Divi 5 Loop Builder: Column classes (et_flex_column_8_24, etc.) were being removed after applying filters, causing items to display in one column instead of two. Column classes are now preserved from original items and applied to filtered results.
+        * FIX - Divi 5 Loop Builder: Removed et-last-child class from all loop items after filtering to prevent layout issues.
+        * FIX - Divi 5 Archive Loop: Excluded tags/categories were being auto-selected in filter dropdowns on page load - init_filter_params() was not checking for NOT IN operator in tax_query, causing excluded terms to be treated as selected filters
+        * FIX - Filter counts showing 0 when SearchWP or similar plugins active - third-party plugins were hijacking WP_Query results via WordPress filters (pre_get_posts, posts_pre_query, etc.). Now removes interfering filters during count queries.
+        * FIX - Conditional category filters (child categories) not loading
+        * FIX - Pagination returning wrong post types (showing 'post' instead of custom post type) - caused by WordPress filters (Advanced Post Cache, pre_get_posts hooks, etc.) hijacking WP_Query results. Now using fresh WP_Query with all filters removed.
+        * FIX - Toggle filter mode: First filter was not clickable on load (missing 'visible' class)
+        * FIX - Toggle filter mode: First filter could not be closed due to CSS forcing it open
+        * FIX - Filter values being duplicated on taxonomy archive pages (e.g. tax-1|tax-2 becoming tax-1|tax-2|tax-1|tax-2) - causing posts not to show
+        * FIX - Direct URL access with filter params (e.g. ?filter=true&degree_type=value) showing "no results" after brief loading - was triggering unnecessary AJAX request when server already filtered results
+        * FIX - Reset filter showing all post types instead of the configured CPT - now prioritizes data-loop-var (base query) over data-filter-var when determining original query
+        * FIX - Divi 5: Fatal error "StyleDeclarations::add() Argument #2 must be of type string, array given" when rendering Filter Posts module - added comprehensive validation to ensure all style values are strings before passing to divi/common component
+        * FIX - PHP Warning: Undefined array key "groupping_taxonomy" in ArchiveLoop REST.php when grouping taxonomy not set
+        * FIX - grouping_posts() function now checks if groupping_taxonomy is empty or 'none' before processing to prevent unnecessary database queries and filter hooks
+        * FIX - Filter parameter tags now prioritize Archive Loop module over Filter Posts module when both are present on the page
+        * FIX - Filter parameter tags duplicate prevention on page reload - tags are now removed before appending to prevent duplicates in Archive Loop
+        * FIX - Filter parameter container setting (filterParamContainer) now works correctly in Loop Builder context with improved fallback logic to read from multiple attribute sources
+        * FIX - Filter parameter tags visibility in visual builder - Archive Loop's filter-param-tags container is hidden when Archive Loop module is present, preventing duplicate tag display
+        * FIX - Divi Machine - Edit Post modal now works correctly on single post templates (Theme Builder) - auto-detects post type
+        * FIX - Divi Machine - Edit Post modal Divi modules (Post Title, Thumbnail, etc.) now render correctly with proper post context
+        * FIX - Divi Machine - Map Tooltip CSS was incomplete after filtering - class names were being double-transformed causing missing styles (e.g. icons not showing) - fixed in both REST API and AJAX load paths
+*
+VERSION 6.3.9 - 04/12/25
+* FIX - Error on search results page when getting our settings value
+AJAX FILTER UPDATE
+        * FIX - Taxonomy filter counts showing zero when posts have assigned terms (WP_Query posts_clauses custom fields not being applied to post objects)
+        * FIX - PHPCS compliance: use phpcs:disable/enable for multiline prepared SQL statement
+        * FIX - Fix duplicate title issue with Divi dynamic content on single theme builder templates
+*
+VERSION 6.3.8 - 04/12/25
+AJAX FILTER UPDATE
+        * FIX - Check if Memcache or Redis class exsists to avoid fatal error when users choose it and do not have it on the server
+*
+VERSION 6.3.7 - 04/12/25
+* FIX - Fatal error when using our search override and the value is not being stored as an array
+*
+VERSION 6.3.6 - 02/12/25
+* FIX - ACF map was not working properly when Divi BodyCommerce active the same time
+* FIX - Ajax Filter Settings not showing with the new settings framework - it will show in Divi Theme Options with Machine
+AJAX FILTER UPDATE
+        * FIX - Category Count showing after product filter (Product Loop Template) - Divi 4 module
+        * FIX - Filter count & paramaters not working on 2nd filter with Divi Machine D4 modules
+        * FIX - Divi "et_pb_image_container" css causing images in loop to be bigger than container (margin: -20px -20px 29px;)
+        * FIX - Divi Product Loop Template List view was not side by side
+*
+VERSION 6.3.5 - 21/11/25
+AJAX FILTER UPDATE
+        * MOD - When loading the page with filter in the url, we have added code to filter the posts using php and then the fallback to filter it using Rest on load
+        * MOD - Remove console logs in Loop Builder Ajax Filter script
+        * MOD/FIX - 4.0.0 introduced the content as excerpt as limit length was not enough (Loop Templates) - reverted back to just showing excerpt
+        * FIX - REST API was blocking other endpoints if not admin role 
+        * FIX - Load More Style missing
+*
+VERSION 6.3.4 - 20/11/25
+AJAX FILTER UPDATE
+        * FIX - Loop Layout + Load More would render shortcode instead of Divi Layout properly
+*
+VERSION 6.3.2 - 20/11/25
+AJAX FILTER UPDATE 
+        * MOD - Blog Loop Template, show excerpt was showing content
+        * FIX - Added show_title attribute to ArchiveLoop and filter JS for divi-4 filters.
+        * FIX - Image Background Show content as "none" not working
+        * FIX - Divi 4 load more & infinite scroll not working
+*
+VERSION 6.3.1 - 19/11/25
+* FIX - Fixed Fatal error of undefined constants when active other plugins.
+AJAX FILTER UPDATE
+        * FIX - Fixed taxonomy/term processing in REST filter callback to properly build tax_query and avoid duplicate filtering on category pages.
+        * FIX - When Woo was active, the post type would default to product in our settings when post was chosen before 
+        * FIX - When adding a filter item in the new way Divi Beta provided (in editor section) - it was crashing our settings
+        * FIX - Filter button hover issue where both reset and submit would expand together
+        * FIX - Fatal error with transient caching in some scenarios
+*
+VERSION 6.3.0 - 19/11/25
+* FIX - Events Calender Tags was not showing up in admin menu
+AJAX FILTER UPDATE
+        * NEW - Full Divi 5 support with Archive Loop, Filter Posts, Filter Posts Item, Post Title, and Thumbnail modules, including live Visual Builder preview
+        * NEW - Loop Builder AJAX filtering via REST API, integrated with Divi 5 Loop Builder for dynamic, no-reload updates
+        * NEW - Template Picker in Archive Loop: choose from Divi Library layouts, pre-built Loop Templates, or Shortcodes
+        * NEW - Minimal List loop template for clean, simple post/product displays
+        * NEW - React-based settings framework (Vite) with faster UI, searchable settings, and inline documentation accessible from WP Admin
+        * NEW - WooCommerce: Brand filter (product_brand taxonomy)
+        * NEW - WooCommerce: Product Type filter (simple, variable, grouped, external)
+        * NEW - WooCommerce: Featured Products Only toggle
+        * NEW - WooCommerce: On Sale toggle
+        * NEW - WooCommerce: Price Range filter (min/max price settings)
+        * NEW - WooCommerce: Recently Purchased products filter with configurable days
+        * NEW - Sorting: Published Date methods (today/past/future with custom day ranges)
+        * NEW - Sorting: Custom Field Sorting for non-ACF meta keys
+        * NEW - Author filter for Archive Loop to display posts by specific authors
+        * NEW - Sticky Posts Behavior: unified dropdown control with 4 modes (include normally, include without pinning, exclude completely, only sticky)
+        * NEW - Include/Exclude Terms AND/OR Logic: toggle settings for advanced term filtering with AND or OR logic
+        * NEW - Loop Builder: Filter parameter tags show active filters with one-click removal
+        * NEW - Divi 4 to Divi 5 module conversion support with automatic migration of settings
+        * MOD - Loop Extender compatibility: capture loop data after Loop Extender modifications to ensure correct filtering reset and pagination
+        * MOD - Loop Template enhancements: Excerpt Click Action (expand/link/nothing), Image Size Selector for featured images
+        * MOD - Expanded design controls: Archive Loop (results text, pagination borders), Filter Posts Item (filter counts text), Loop Templates (card border/box shadow, image/thumbnail styling)
+        * MOD - Migrated from admin-ajax to REST endpoints (filter, get_count, loadmore) with endpoint-level caching for faster, more reliable filtering
+        * MOD - Unified loop/query engine shared across Ajax Filter, Divi Machine, and BodyCommerce for better compatibility, performance, and maintainability
+        * MOD - Improved template rendering with scoped CSS and class conflict prevention to ensure consistent styles across dynamic loads and repeated layouts
+        * MOD - Improved dynamic CSS and selector scoping in Loop Builder to prevent style bleed between posts
+        * MOD - WooCommerce HPOS (High-Performance Order Storage) compatibility by using WooCommerce API in place of custom SQL queries
+        * MOD - Improved order-by controls and respect for URL-selected order on page reload
+        * MOD - Grid/List toggle reliability improvements with better state management
+        * MOD - Filter Swatch: new setting to define alignment of the swatch
+        * MOD - Add "Category Collapse Close Icon" setting for Collapsible category icon
+        * MOD - Add ability to click label to expand sub categories in Filter module
+        * MOD - Divi Machine: Archive Loop - allow to show posts by the user - Current Users Posts
+        * MOD - Divi Machine: Add "Random" option for Secondary Sortby in Archive Loop module
+        * MOD - Added setting "Query Filters". When set to Ignore, the module will bypass any query modifications from other plugins or custom code that might affect your chosen settings (e.g. incorrect sorting). Enable this option if your results don't appear as expected.
+        * MOD - Support for custom tables in ACF filters. When setting an ACF field as a filter item, you can now select a custom table as the data source.
+        * MOD - Enhanced template configuration with query options to speed up building archive designs
+        * FIX - Pagination/Load More: fixed duplicate posts when using Load More or Infinite Scroll
+        * FIX - Pagination/Load More: reset offset when filters are applied to show page 1 of filtered results
+        * FIX - Pagination/Load More: retain onload tags and categories across pages
+        * FIX - Masonry: reliably re-initialize after AJAX updates for WooCommerce modules and Divi Machine module
+        * FIX - Masonry: consistent same-height cards across grid layouts
+        * FIX - WooCommerce: variable product variations display correctly across paginated pages
+        * FIX - WooCommerce: product attribute filtering works correctly on product variations
+        * FIX - WooCommerce: sale badge and flip image display correctly
+        * FIX - WooCommerce: add parent product tags as classes for product variations (Product Variation as single product)
+        * FIX - Visual Builder: "Sorry, No Posts" issue resolved (removed double-encoding)
+        * FIX - Visual Builder: dynamic CSS scoping fixes for proper style application
+        * FIX - Visual Builder: Auto Detect post type now works correctly
+        * FIX - Filtering: accurate filter counts including Stock Status and "All" default selection
+        * FIX - Filtering: range filtering now works correctly for large numbers
+        * FIX - Filtering: reset filter issue from directly requested filter URL
+        * FIX - Filtering: FilterPost module can now filter by parent category item when conditional logic is enabled
+        * FIX - Filter Item: Meta Value order for Custom Meta Name in Filter Posts module
+        * FIX - Filter Item: Margin/Padding design options for Filter Item Label
+        * FIX - Filter Item: Stock Status issue on On-load and during filtering
+        * FIX - Filter Item: Filter Count issue for Stock Status filter item in Checkbox/Radio type
+        * FIX - Filter Item: Select "All" option when nothing is selected for Filter Item module
+        * FIX - Filter Item: Show More/Less style issue for Filter Toggle
+        * FIX - Swatch: Circle shape now displays correctly, all background images showing properly
+        * FIX - Lightbox: single image lightbox now works correctly after AJAX load
+        * FIX - UI: Filter loading animation positioning corrected (no longer hidden behind posts)
+        * FIX - UI: Mobile Toggle icons no longer show on desktop
+        * FIX - UI: Edit taxonomy term issue resolved
+        * FIX - PHP: issues in Thumbnail module resolved
+        * FIX - PHP: error with secondary sort by ACF String field (text) resolved
+        * FIX - PHP: Date Picker now renders correctly (PHP escaping issue fixed)
+        * FIX - License: deactivation now works correctly
+        * FIX - Divi Machine: Issue with filter by address resolved
+        * FIX - Divi Machine: Loadmore/Infinite scroll issue when Grouping by Taxonomy is enabled
+        * FIX - Divi Machine: Post Offset with Linked Posts
+        * FIX - Divi Machine: Thumbnail overflow issue in map marker tooltip layout
+        * FIX - Divi Machine: Map Marker tooltip layout style issue
+        * FIX - Divi Machine: Add rel properties to "Next/Prev" pagination buttons
+        * FIX - JavaScript: Fixed error caused by unescaped HTML in inline output
+        * FIX - Correct typo mistakes and update module icons
+*
+VERSION 6.2.13 - 13/10/25
+* FIX - Countdown Timer override was not working on some sites
+* FIX - On Post Carousel cards the cursor was set to pointer (links) even when linking each card to the post was disabled.
+* FIX - Toggles for our settings page was not rendering correctly because of Divi 5 code changes
+*
+VERSION 6.2.12 - 15/09/25
+* MOD - Carousel module: Moved tablet landscape above portrait settings (as larger -> smaller)
+* FIX - Carousel module: Tablet landscape breakpoint not working well - changed to be: Desktop (≥ 1200px), Tablet Landscape (981px - 1199px), Tablet Portrait (768px - 980px), mobile (≤ 767px)
+* FIX - Multiple callbacks to our site for license checks
+* FIX - Translation loading for domain was triggered too early php notice
+AJAX FILTER UPDATE
+        * MOD - Divi Machine: Added setting "Query Filters". When set to Ignore, the module will bypass any query modifications from other plugins or custom code that might affect your chosen settings (e.g. incorrect sorting). Enable this option if your results don’t appear as expected.
+        * FIX - Mobile Toggle icons showing on desktop as well
+        * FIX - Fatal error in ajax call with custom ACF tables in some scenarios
+        * FIX - Background color of Select typ Search/Filter Item was overriding by the module settings of Search/Filter Post Item. Now individual item settings background will take effect overriding the global.
+*
+VERSION 6.2.11 - 21/08/25
+* MOD - Divi 5 backwards compatibility 
+        - Setting pages
+        - ACF Item - fixed ACF select with Divi 5 UI
+* FIX - Orderby special characters displaying incorrectly
+* FIX - Gallery load more Image Title was not showing
+* FIX - On load terms from URL not filtering the products when BodyCommerce is active too
+* FIX - Equal Height Grid Cards for Blog Template not working
+* FIX - Gallery Masonry load more not working
+AJAX FILTER UPDATE 
+        * MOD - Added compatibility for Booster for WooCommerce Global Discount in Archive Loop
+        * FIX - PHP error with secondary sort by ACF String field (text)
+        * FIX - Date Picker not rendering because of PHP escaping
+        * FIX - Same height cards
+        * FIX - Filter loading animation was hidden behind posts
+        * FIX - Masonry not working with WooCommerce modules and Divi Machine module
+        * FIX - Secondary Sort Order when Numeric Primary was getting mixed up
+        * FIX - Duplicate posts in load more with sort as simple default values like ID, Date
+*
+VERSION 6.2.10 - 06/08/25
+* FIX - PHP error with secondary sort by ACF String field (text)
+*
+VERSION 6.2.9 - 01/08/25
+* FIX - ACF Item: html showing for multiple areas because of php escaping - removed for the meantime and will retest the edge cases we now know
+*
+VERSION 6.2.8 - 30/07/25
+* FIX - ACF Item: append & prepend html showing because of php escaping.
+*
+VERSION 6.2.7 - 30/07/25
+* MOD - Added an option to set fallback thumbnail image for oEmbed Video in ACF Item Module
+* MOD - Add new setting to toggle display of audio player(default/custom)
+* FIX - Resolved issue for gallery popup redirecting to the Image URL instead of opening it into the popup
+* FIX - Resolved the issue of vimeo video Not working when "Defer Video" is Enabled in ACF Item Module
+*
+VERSION 6.2.6  19/06/25
+* FIX - Resolved issue with carousel arrows showing on mobile and tablet despite being disabled.
+* FIX - Resolved video not displaying in the Gallery Module for slider
+* FIX - Resolved issues in the upload field and resolved conflict with the Divi Bodycommerce for the color palette field
+* FIX - Fixed various descriptions in module settings.
+AJAX FILTER UPDATE 
+        * MOD - Transient Caching Settings - choose type of cache, ip and port.
+        * MOD - PHPCS checks for security
+        * MOD - Added box shadow design settings to Loop Template items
+        * MOD - Added border design customization settings to Loop Template items
+        * FIX - ACF Filter Sort Problem
+        * FIX - Issue with searching text not working in some cases
+        * FIX - Resolved the issue of ACF custom database table mapping
+        * FIX - Masonry not working with loop templates
+        * FIX - Default hide button of validate button and rename db cache type
+        * FIX - Search not filtering by secondry sort
+        * FIX - In ArchiveLoop Module, Group by Category will show the Main Parent category assigned to the post and if there are multiple parent categories, it will show the category created first.
+*
+VERSION 6.2.5 - 23/05/25
+* MOD - Added option to link category to the detail page in Category Loop Module
+* FIX - Resolved the issue where images were not displaying in the Gallery/Slider when the Grid Style was set to Grid
+* FIX - Resolved the issue in Category Loop where all categories were displaying while "only parent category" is enabled
+* FIX - Post Content padding left for ol,ul default was 0px - set to 20px
+AJAX FILTER UPDATE
+        * FIX - Loop Templates, Show Excerpt and Show Feature Image setting option not working
+        * FIX - Disable ajax pagination not working in BodyCommerce
+        * FIX - can't register a new CPT with divi machine or ACF plugin
+        * FIX - SortBy ACF field not working
+*
+VERSION 6.2.3 - 12/05/25
+AJAX FILTER UPDATE
+        * FIX - Label not being hidden when want to
+        
+VERSION 6.2.2 - 08/05/25
+AJAX FILTER UPDATE
+        * FIX - Issue where Divi Theme Options would not load with certain servers using Redis Cache 
+*
+VERSION 6.2.1 - 07/05/25
+* FIX - License update loop bug - saying there is an update when it is updated
+*
+VERSION 6.2.0 - 06/05/25
+* NEW ADDITION/MOD - Added new Carousel Slider Library (Carousel Module ONLY) - Swiper JS. Carousel Module > Content > Carousel Settings > Slider Library. 
+* NEW/MOD - Added new Carousel Slider Library - Swiper JS. Carousel Module > Content > Carousel Settings > Slider Library. 
+* MOD - Changed our method for masonry calculation on the Gallery module, we use macy js now which is small lightweight file but more accurate
+* MOD - ACF Item: Self hosted video (mp4) setting to display controls
+* MOD - Gallery: Changed "Min height" for same height slider to be a range instead of text setting. Now you can define different values such as % or vh and on tablet and mobile too.
+* MOD - When using page builder with a CPT made by our plugin, we will use a custom template for the single post, so it will be fullwidth when you use the builder, no need to use the theme builder if you do not want to
+* FIX - ACF Video IOS not playing in some cases
+* FIX - ACF Item: True/False condition was firing on all cases, now it will only hide if it is true
+* FIX - ACF repeater, last alignment was not same level as others
+* FIX - Gallery was being effected if you have post modal and galleries in there are different number of images for example
+* FIX - Repeater Module php warning notice
+* FIX - Code showing in top of settings page
+* FIX - Custom taxonomy in Post Meta Item was showing first option selected by default but nothing was selected.
+* MOD - Added secure-custom-fields as a compatible plugin
+* FIX - Filter Posts - Resolved Map Radius Search Dropdown CSS Issue.
+* FIX - Added support to show featured image in Post Carousel Custom Loop Layout.
+* FIX - Divi Machine Post Content text design now behaves like the Divi's Post content. For example, a non specified element like a div will apply text color.
+* FIX - Eliminated various PHP warnings
+* FIX - Map Pins were not showing in some cases
+* FIX - Resolved the issue where the ACF Item Visibility option wasn’t applying correctly during filtering.
+* Fix - Fixed JavaScript error caused by unescaped HTML in inline output.
+* FIX - Resolved the defer youtube video wasn’t working with the ajax filter and load more.
+AJAX FILTER UPDATE
+        * NEW ADDITION - Transient Caching for Ajax Filter. Transient caching helps speed up your website by temporarily storing data, reducing the need for repeated database queries. This makes filtering and searching faster while keeping your site efficient.
+        * NEW ADDITION - You can now filter ACF Custom Tables - https://wordpress.org/plugins/acf-to-custom-database-tables/
+        * MOD - Filter Post: Filter Initially Loaded Posts Only, this will only include the posts that are loaded on the first load and not include any more posts in the filter
+        * MOD - Changed our method for masonry calculation, we use macy js now which is small lightweight file but more accurate
+        * MOD - Modified our filters that if you are on the single post/product page we send the ID too
+        * MOD - Date Picker - Added language selection
+        * MOD - Variation as Single Product - when using our post title module, it will display the product name and then the variation so its clear. For example it will be "Hoodie - Blue" or "Hoodie - Green"
+        * MOD - Adjusted our filters "db_archive_module_args" and "divi_archive_post_args" to have ID too - this will be the post ID or the archive post ID for you to use. EG: apply_filters('db_archive_module_args', $args, $post_id_args = null);
+        * MOD - Archive Loop module (Ajax Filter + BodyCommerce), new setting to display Related Products, Category Matching, include and exclude attributes
+        * MOD - Filter Price, Min & Max Price Setting - you can choose to show them based on the related products when using on a single product page
+        * MOD - WooCommerce active and product loop is on the product page, you can show the price being min and max of related products
+        * MOD - divi_filter_range_min, divi_filter_range_max, divi_filter_range_from, divi_filter_range_to filters added to ACF Filter Item. You can hook in and modify the min and max values. 
+        * MOD - New setting "Auto-Close Toggle on Filter" - when you have toggle, you can make the others close or stay open depending on the selection 
+        * MOD - New setting "Auto-Close Toggle on Filter" - when you have toggle, you can make the others close or stay open depending on the selection 
+        * FIX - Resolved an issue in the Archive Loop module where the filter ignored values from the "Exclude Terms" option in the Terms tab under Loop Options.
+        * MOD - Search Field - Date Range - Added underscore(_) as supported characters for ACF Field Name
+        * FIX - Eliminated various PHP warnings
+        * FIX - Changed anchor position into postTitle to support focus
+        * FIX - Added tabindex to the loadmore button to support focus
+        * FIX - Fixed issue with filtering in ACF relationship/posts object field using filter posts in the Posts Filter Module.
+        * FIX - Alignment of the radio buttons when inline was lower than the div, it is lined up right now
+        * FIX - Added support for the all type of category structure in the Divi Machine Archive Loop and Divi Machine Categiry Loop for "Include Categories" and "Exclude Categories" field
+        * FIX - In Archive Loop, added Sort by Relevance in the sorting after filter success
+        * FIX - Added a filter to trigger on the removal of focus from the input search field in the Filter Post module.
+        * FIX - Resolved the issue with the "Include" option being auto-selected in the Filter Posts Module.
+        * FIX - Resolved the styling issue for the pagination item hover for both archive and category loops, set it same as the active item.
+        * FIX - Resolved the styling issue for the global colors not applying properly for both archive and machine loops.
+        * FIX - Resolved an issue in the Archive Loop module where the filter ignored values from the "Exclude Terms" option in the Terms tab under Loop Options.
+        * FIX - Eliminated various PHP warnings
+        * FIX - Changed anchor position into postTitle to support focus
+        * FIX - Added tabindex to the loadmore button to support focus
+        * FIX - Fixed issue with filtering in ACF relationship/posts object field using filter posts in the Posts Filter Module.
+        * FIX - Alignment of the radio buttons when inline was lower than the div, it is lined up right now
+        * FIX - If using Machine and products, with pagination it would revert to WooCommcerce and the icons/styling would be a little different. Now we will check if its machine pagination and keep using that
+        * FIX - On Sale Product Only, if checked and no products on sale, it would show ALL products. Now will show no results
+        * FIX - Post Object when filtered by 2 taxonomies (in settings) - was not showing. Filter Item + Show Empty Options
+        * FIX - Variation as Single Product - ACF flip image was not working
+        * FIX - Machine Archive Loop: Fatal error when filtering products
+        * FIX - WPML translation of loop templates in ajax call
+        * FIX - Custom Meta Sorting in Filter 
+        * FIX - Reset checkbox when it is a select from paramater not working
+        * FIX - Stock Status woudl not check "all" by default if radio
+        * FIX - Hide or show filters based on screen size when the "Toggle Whole Filter" option is enabled on mobile.
+        * FIX - Filter Posts - Resolved Map Radius Search Dropdown CSS Issue.
+        * FIX - Stock Status would not check "all" by default if radio
+        * Fix - Fixed JavaScript error caused by unescaped HTML in inline output.
+*
+VERSION 6.1.8.9 - 11/10/24
+* MOD - Update to license validation
+*
+VERSION 6.1.8.8 - 10/10/24
+* MOD - ACF Item: If false text field is empty and true/false field - we will hide the module
+* FIX - Minor cases, fatal error when our server blocks the license check. Added code to avoid fatal error if the block happens and an empty response is returned
+*
+VERSION 6.1.8.7 - 10/10/24
+* MOD - Fatal error when BodyCommerce and Machine installed together with shared declared function
+*
+VERSION 6.1.8.6 - 09/10/24
+* FIX - ACF Item: Bullet or NUmber list aligned on right
+*
+VERSION 6.1.8.5 - 08/10/24
+* MOD - Modified the check for license key to our website to only check every 24 hours if no key is added 
+* FIX - Post Meta Item: When disable link and button enabled, make cursor default
+* MOD - ACF Item: True/False field - added "dmach-true" or "dmach-false" depending on the value for styling
+* MOD - ACF Item: If empty, hide another element. If you want the whole card hidden add the class ".grid-item" or ".grid-col" or ".dmach-grid-item" - if you have this and "same section" on we will hide the whole card in the loop
+* FIX - Post Slider module "Include Category" for default post type (changed slug based from id based)
+* FIX - PostMetaItem module "Show Value/s as buttons?" style doesn't work when "Link Items" is disabled
+* FIX - ACF Item: added "playsinline" to video tag for IOS 
+* FIX - ACF Item: True/False - when false, nothing was showing instead of the "false value text"
+* FIX - ACF Item: Video if "is Oembed" was not enabled, video would not show
+* FIX - ACF Item: Some fields not showing - added .dmach-acf-value {width: 100%;} to fix - please check ACF fields if they show as you want
+AJAX FILTER UPDATE  
+* MOD - Divi Machine: If sort order is date picker (today and future, today and past etc) and secondary sort order is a date picker as well - we will
+        1) Get the posts available first, for example all posts today and in the future.
+        then
+        2) We will sort those posts by secondary sort order 
+        use case: Show posts in the future based on "end date" and then sort those posts by "start date"
+* FIX - Animate modules (like blurb) after ajax load
+* FIX - Inline Checkbox/Radio filter item issue when Show Empty is enabled
+*
+VERSION 6.1.8.4 - 16/09/24
+* FIX - OEmbed Video scale issue (Need to disable dynamic js option in Divi Options)
+* AJAX FILTER UPDATE VERSION 3.1.8.2
+        * MOD - Add "Allow duplication filter count for parent option?" in Radio/Checkbox section of SearchPostsItem module.
+        * FIX - PHP error in Archive Loop module when Divi Ajax Filter is not used for Woocommerce
+        * FIX - Prevent clicking toggled off filter item
+        * FIX - Divi Machine : PHP error for Random orderby with Secondary orderby option
+*
+VERSION 6.1.8.3 - 10/09/24
+* AJAX FILTER UPDATE VERSION 3.1.8.1
+        * FIX - Divi Machine : PHP fatal error with implode() Machine Archive Loop
+        * FIX - Reset button showing when "Show Reset button only after filter change?" is off and hide reset is on
+*
+VERSION 6.1.8.2 - 09/09/24
+* MOD - ACF Item: URL as Image - setting to turn a URL field into an image
+* FIX - Archive Loop module pagination issue
+* 
+VERSION 6.1.8.1 - 06/09/24
+* FIX - Debug code left in ACF Item for post object field. Removed now
+*
+VERSION 6.1.8 - 06/09/24
+* MOD - ACF Item "User Field Type". New select "User (if in User List Loop)" - this will show ACF from the user that can be in Divi Membership User List module for example
+* MOD - Category Loop module, new setting to display the items in a list, allows for the way to have child categories indented directly below the parent
+* MOD - Carousel Mode: Added new setting for cssEase - this allows you to choose "linear" for example to make a carousel that moves smoothly and makes it seem like a continuous slide
+* MOD - Category Loop - new setting to only show parent categories when you choose "Show all"
+* MOD - Repeater Module - added data-count attribute with the count on the div that has the grid.
+* MOD - Added options to ACF Item Module
+        a. Full size image 
+        b. Setting to make image full width 
+        c. "Keep Aspect Ratio" option for video file type field
+* MOD - Add option "Hide Element in same section?" to hide elements in same section only
+* FIX - Custom post type key (slug) input field length restricted to 20 characters
+* FIX - Open in New Tab issue for Link type ACF item
+* FIX - PHP warning
+* FIX - ACFItem module multiple video autoplay issue
+* FIX - Link field label from another field
+* FIX - Make the first post thumbnail image as active
+* FIX - Masonry Image height issue
+* FIX - Post Meta values order issue
+* FIX - Gallery speed for main slider
+* AJAX FILTER UPDATE VERSION 3.1.8
+        * MOD - Divi Machine : Archive Loop - allow to show posts by the user - Current Users Posts
+        * MOD - Filter Swatch, new setting to define alignment of the swatch
+        * MOD - Divi Machine : Add "Random" option for Secondary Sortby in Archive Loop module
+        * MOD - Add "Category Collapse Close Icon" setting for Collapsible category icon
+        * MOD - Add ability to click label to expand sub categories in Filter module
+        * FIX - Divi Machine : Post Offset with Linked Posts
+        * FIX - Variation issue in next pages
+        * FIX - Same Height for loop template
+        * FIX - Filtering and Filter Count issue
+        * FIX - Reset filter issue from directly requested filter url
+        * FIX - Meta Value order for Custom Meta Name in Filter Posts module
+        * FIX - Add Margin/Padding design options for Filter Item Label
+        * FIX - Stock Status issue on On-load, filtering
+        * FIX - Edit taxonomy term issue
+        * FIX - Divi Machine : Map Marker tooltip layout style issue
+        * FIX - Show More/Less style issue for Filter Toggle
+        * FIX - Filter Count issue for Stock Status filter item in Checkbox/Radio type
+        * FIX - Swatch Circle was not a circle, all background image was not showing
+        * FIX - Lightbox for single image was not working on ajax load
+        * FIX - Filtering issue by Range value for large number
+        * FIX - Onload Tags for pagination
+        * FIX - Product Attribute filtering issue for product variations
+        * FIX - Divi Machine : Add rel properties to "Next/Prev" pagination buttons
+        * FIX - Add parent product tags as classes for product variations(Product Variation as single product)
+        * FIX - Select "All" option when nothing is selected for Filter Item module
+        * FIX - PHP issues in Thumbnail module
+        * FIX - Keep onload category and tags for pagination
+        * FIX - Divi Machine : Issue with filter by address
+        * FIX - Javascript issue
+        * FIX - Divi Machine : Loadmore/Infinite scroll issue when Groupping by Taxonomy is enabled
+        * FIX - FilterPost module unable to filter by parent category item when conditional logic is enabled
+*
+VERSION 6.1.7.4 - 16/04/24
+* FIX - Link image to another ACF field (file) - new tab was not working
+* AJAX FILTER UPDATE VERSION 3.1.7.3
+        * FIX - Sale Badge not showing for Flip Image
+        * FIX - Custom Sale Badge upload not showing on single page
+        * FIX - Layout broken when switched from No Result layout
+*
+VERSION 6.1.7.3 - 10/04/24
+* AJAX FILTER UPDATE VERSION 3.1.7.2
+        * FIX - ACF Field value for Archive Loop module with Linked Posts Type
+        * FIX - Filtering issue from security update
+        * FIX - PHP error in Filtering with multiple checkbox values
+        * FIX - Issue showing Relationship ACF Field in Machine Loop
+
+VERSION 6.1.7.2 - 06/04/24
+* FIX - Fatal error with ACF Item and Post Object when not set to array as return
+*
+VERSION 6.1.7.1 - 05/04/24
+* MOD - ACF Item: mp4 video - option to set it as a background video
+* MOD - ACF Item Post Object, setting to open link in new tab when comma seperated
+* MOD - Repeater Module, new setting "Tabs/Accordion Header HTML Tag" to define the accordion title html tag
+* FIX - ACF Item: Post Object prefix and suffix was not showing
+* FIX - ACF Item Post Object was only getting from same CPT and not from another one (comma seperated)
+* FIX - ACF Item: Checkbox return as Array, it shows array and not value
+* FIX - Category Loop: Active Category CSS did not have a space after so merging with category name CSS
+* FIX - Flush Permalinks on activation and deactivation to avoid empty layouts in the Divi Library
+* FIX - PHP deprecated warnings $default values for modules
+* AJAX FILTER UPDATE VERSION 3.1.7.1
+        * NEW ADDITION - Add Date/Date Range picker filter type and disable past/future dates.
+        * FIX - Machine Archive Loop custom template ajax filter only getting custom-template and not one differently named
+        * FIX - ACF shortcode not rendering in ajax load - this issue is actually ACF and not us, but added compatibility
+        * FIX - Loop Template, Blog style. If no categories, it will just show the seperator, this will be hidden now.
+        * FIX - All Text for category/radio was not working on sub-categories.
+        * FIX - Button - Loop Template, added setting to customise the button styles in the loop template
+        * FIX - Indent checkbox clickable space was small
+        * FIX - Post offset issue with WPML and Pagination
+        * FIX - Checkbox/radio intent normal style - input was overlapping text
+        * FIX - Post Modal ajax 403 error
+        * FIX - Arrow position of map search inline position
+        * FIX - PHP deprecated warnings $default values for modules
+        * FIX - Non Main Archive Loop on category page
+        * FIX - Space issue in taxonomy terms of Product Loop module
+        * FIX - Address Filter issue
+        * FIX - Product Variation filter issue
+        * FIX - Escaping for Marketplace
+        * FIX - BodyCommerce Variations default selection as well as hiding the select options with variation swatches in archive loop
+        * FIX - Machine all posts on map not showing
+        * FIX - Variations as a single product issue with loop template
+        * FIX - Filter Item module php warning
+        * FIX - Pagination issue when Loop items sorted by price
+        * FIX - Equalize column height is no longer breaking list-grid column structure in grid mode
+        * FIX - Default Loop Template not working without Woo, there will be "none" as default if no Woo, otherwise it will be shop template
+        * FIX - Issue with remove filter parameter
+        * MOD - Search Item: Deselect Included Options by Default?" When the loop module includes specific options (e.g., categories), they are auto-selected by default. Enable this option to default the selection to "All", preventing auto-selection of included options.
+        * FIX - Remove Filter Params when All option is selected
+        * FIX - php warning for ajax date picker 
+        * FIX - Search Text Filter does not work the 2nd time after ajax return
+        * MOD - Add option for centering map to the first post or not
+        * FIX - Subcategory indent styling issue for SearchPostItem module
+        * FIX - Pagination auto-scroll to "fine tune" - negative number was not working
+        * FIX - Compatibility issue with relevanssi for getting filter count
+        * FIX - Collapsible Category disable parent would cause space on the left for Divi Style
+*
+VERSION 6.1.6 - 31/01/24
+* MOD - ACF Item: Added compatibility for ACF User Field
+* MOD - Added filter for ajax loaded content and ACF shortcode, it will work for logged out users now [acf field=""]
+* FIX - ACF shortcode in ajax filter loop layout not rendering
+* FIX - Missing setting for slide speed in post carousel
+* FIX - ACF Item: Custom text for no ACF was not showing
+* FIX - Gallery would only show 10 images unless load more was specified more than 10
+* FIX - ACF Item: Email custom text setting not showing when chosen
+* FIX - RestAPI call issue
+* FIX - Issue with wysiwyg ACF field and ACF tag in our settings being anything other than div - we set it as div
+*
+VERSION 6.1.5.1 - 06/12/23
+* FIX - Pagination not working 
+* FIX - New Settings page CSS
+*
+VERSION 6.1.5 - 05/12/23
+* MOD - Gallery load more, will load more when going through lightbox
+* MOD - Orderby select styling
+* FIX - ACF Item: Image link to another ACF, if empty, will not have a <a> tag
+* FIX - ACF Item: URL field, prefix and suffix was not working
+* FIX - Sitemap issue with prettify URLS and category/tags sitemap
+* FIX - Post Content: Content Word Count & special characters like "&" would make it not work
+* FIX - Select2 not working on search post module
+* FIX - ACF Item module issue for "Only Show Logged in Users" with Guest
+* AJAX FILTER UPDATE VERSION 3.1.5
+        * MOD - Add option for sorting by custom meta field
+        * MOD - ACF Post Object categorizing by its taxonomy terms
+        * FIX - SVG code not rendering full HTML in the loop
+        * FIX - Loop Template - Image Background - Meta seperator not working
+        * FIX - Filtering issue due to sync filter items
+        * FIX - Filtering issue for Exclude Products
+        * FIX - Infinite load would activate the filter loading icon as well (causing 2)
+        * FIX - CSS class to hide module on grid view was not working after ajax load
+        * FIX - Checkbox position when indented radio/checkbox filter
+        * FIX - Map Marker infowindow center issue after Ajax content loaded
+        * FIX - Sound file not working on archive loop
+        * FIX - Filtering issue for multiple same filter options
+        * FIX - Url Query parameter affects non-main loop module
+        * FIX - Align last module for loop templates were not working
+        * FIX - Product Pagination not working with After Shop module
+        * FIX - Filter Parameter issue for select type filtering option
+*
+VERSION 6.1.4 - 01/11/23
+* MOD/NEW - Gallery Load More for Grid layout
+* FIX/MOD - When ACF is empty, custom text will appear next to the custom icon (where normal value will be)
+* FIX - Arrow position for select field on archive pages wrong position
+* FIX - Variaion Add to cart not working on Machine's Modal
+* FIX - Cwicly compatibility (as has ACF with this plugin)
+* FIX - ACF Item debug mode issue
+* FIX - CSS bug with hidethis class for empty ACF items
+* FIX - Map pin on archive page location was overwritten by the pins - now it will be what you set in the module
+* FIX - Align last module with list/grid layout
+* AJAX FILTER UPDATE VERSION 3.1.4
+        * MOD - Pagination design settings
+        * FIX - Filtering issue due to sync filter items
+        * FIX - Filtering & Filter Count issue for multiple same filter modules
+        * FIX - Remove Param issue for multiple same filter modules
+        * FIX - Relevanssi compatibility with Search Posts module
+        * FIX - Show correct posts on date archive page
+        * FIX - Empty options not hiding on archive page some cases because of Divi CSS overwriting it.
+        * FIX - Active swatch appearance for ACF swatches
+        * FIX - Collapsible Taxonomy
+        * FIX - Ajax Filter PHP error
+        * FIX - Variation Add to cart not working on Divi Machine's Post Modal
+        * FIX - Show All pins when show empty on load is enabled
+        * FIX - Hide Paginations when show empty on load is enabled
+        * FIX - Uncheck All option is not working
+        * FIX - Sort by ACF Date Time Picker issue
+        * FIX - Align last module with list/grid layout
+        * FIX - Archive Loop Featured Posts only issue
+        * FIX - Exclude Category issue for core post type
+*
+VERSION 6.1.2 - 29/09/23
+* AJAX FILTER UPDATE VERSION 3.1.2
+        * FIX - Thumbnail default size option
+*
+VERSION 6.1.1 - 21/09/23
+* MOD/FIX - Added ACF values as CSS classes for Select Multiple option
+* MOD/FIX - Setting to change arrow size and remove shadow in the carousel module
+* FIX - Reinitiate slick slider in repeater accordion and tabs
+* FIX - Post Content module limit word issue
+* FIX - Show Empty Options issue for filter item
+* FIX - Fix PHP errors
+* FIX - Issue with archive loop overlapping other modules
+* FIX - ACF radio return type as array - would display "Array" intead of the value or label
+* FIX - Repeater Module - ACF items in list style, icon would not align nicely with value
+* FIX - Gallery hide title in magnificPopup was not working
+* FIX - Post Type Category doesn't show when Prettify Url is enabled
+* AJAX FILTER UPDATE VERSION 3.1.1
+        * NEW ADDITOIN - Add pagination to top, bottom or both in Divi Machine
+        * MOD - All options under parent terms 
+        * FIX - Disable redis and object cache getting ID's only for filter count
+        * FIX - Scroll to Filter module issue on load
+        * FIX - Show Empty Options issue for filter item
+        * FIX - Filter Count issue for category terms
+        * FIX - Archive Loop module for post object field inside Repeater
+        * FIX - Loop Templates: Background. Always show content CSS issue 
+        * FIX - Fix PHP errors
+        * FIX - Divi Machine - no results layout on load, when filtering would not make a grid after that
+        * FIX - Show Empty On Load issue for Machine Loop module
+        * FIX - Search filter, hide paramaters was not working
+        * FIX - Disable products when category has child categories issue
+        * FIX - SVG File Support in Loop Layout
+        * FIX - Default value for thumbnail not working on machine
+        * FIX - When text search and scroll to section on change - it would do this on page load
+        * FIX - Filter Count issue with update filter count on clicked items off
+        * FIX - Search keyword on refresh
+        * FIX - Upsell & Crosssell same height and align last module had issues with design when 2 rows
+        * FIX - Sync filter modules
+        * FIX - Pagination Position issue
+        * FIX - Filter count issue when acf field name has special character
+        * FIX - Show Detail in same page issue
+        * FIX - Filtering & Reset Filter issue with product attribute
+*
+VERSION 6.1 - 18/08/23
+* MOD - Post Slider - added 2 new settings "Enable Title Link" & "Enable Featured Image Link" to link the title and featured image
+* MOD - ACF Item module: ACF Vertical Alignment. Top, middle and bottom
+* MOD - ACF Item module: Text before position on own line or same 
+* MOD - ACF Item module: Label postion on own line or same
+* MOD - ACF Item module: Added execution time to debug (see how long it takes to load)
+* MOD - Category Loop: Added new setting to "Return Type" - Current Taxonomy. This will get the categories from the current taxonomy page
+* MOD - Gallery module: Image border styles under image toggle in advanced tab
+* MOD - Added Custom Map Pin Icon feature
+* MOD - Gallery module: Hide Thumbnail Navigation? - setting to hide the thumbnails on mobile, arrow navigation will move to the main slider
+* MOD - Add categories as classes in Category Loop module
+* FIX - ACF Item Video not showing properly
+* FIX - PHP warnings 
+* FIX - Archive Loop & Carousel module get posts by ACF field(value contains space)
+* FIX - PostContent PHP deprecated issue
+* FIX - Carousel module: Post category/tag page, it was not getting the current posts only, it was showing all
+* FIX - Related Post by Relationship acf field
+* FIX - Archive loop over module above it, cannot click search post module for example
+* FIX - Search Keyword issue with additional comma
+* FIX - ACF Item: Image sizes was not showing in setting
+* FIX - Archive Loop: Related by CPT tags was not working
+* FIX - PHP warnings and slow loading when no YT image
+* FIX - Table border color was not being changed on mobile
+* FIX - Modal pop up close icon was not showing when using fontawesome icon
+* AJAX FILTER UPDATE VERSION 3.1
+        * FIX - Filter Count issue when WP core category is used for CPT
+        * FIX - Filter Posts module select "All" option on page load for selected terms
+        * FIX - Add Taxonomy terms in archive loop card
+        * FIX - Auto fill address from current location in Map Address Filter Item field
+        * FIX - Filter Count issue on category page when products are assigned to sub categories only
+        * FIX - Filter Paramaters for Search Text was not working on load or when filter update method was on change 
+        * FIX - Radio Paramaters was not removing the label when removing it using the "x" icon
+        * FIX - Viewing post as draft would show the wrong post type in archive loop
+        * FIX - Filter Count issue for price filtering with tax
+        * FIX - Filter Count issue for ACF field
+*
+VERSION 6.0.1 - 16/06/23
+* FIX - magnificPopup JS error
+* FIX - Gallery Module center mode issue
+* AJAX FILTER UPDATE 3.0.1
+        * FIX - Warning message $mas_style
+        * FIX - Mobile toggle conflict with empty options - it would show it when it needs to be hidden
+        * FIX - Shop Style grid not working in Visual Builder
+        * FIX - Divi Dynamic images not showing on ajax filter or load more results
+        * FIX - Filter Count issue
+        * FIX - Filter module conditional logic not working
+        * FIX - List/Grid was not working with shop and blog layout
+*
+VERSION 6.0 - 13/06/23
+* FIX - Link whole grid external, if blank will go to the single page and not to a blank url
+*
+VERSION 5.9.9 (6.0 Beta) - 30/05/23
+* ADDED - Grid/List View Switcher now available.
+* ADDED - Feature to filter by single repeater field/repeater fields pair
+* ADDED - Secondary Sort option
+* ADDED/MODIFIED - Conditional Taxonomies
+* ADDED/MODIFIED - Added new setting and improve Empty Filter options
+* ADDED/MODIFIED - ACF Item: Added new setting for placeholder image when ACF Image field value is empty.
+* ADDED/MODIFIED - ACF Item: Added new option for ACF User Field by linked ACF user field
+* MODIFIED - ACF Item: Added setting to link post object when showing post object names.
+* MODIFIED - Related/Linked Posts by Post Object ACF field now available for Post Carousel module.
+* MODIFIED - Repeater module now works with taxonomy/user repeater fields.
+* MODIFIED - Added "No Posts Layout" and "No Posts Text" options for Posts Carousel Module.
+* MODIFIED - Related Posts by ACF field now available for Post Carousel module and Machine Loop module.
+* MODIFIED - Archive Loop module: Added "Include current category or taxonomy terms" option.
+* MODIFIED - Admin Listing Table now displays custom taxonomy.
+* MODIFIED - Added Option "Use Divi Machine Search" to Machine Settings
+* MODIFIED - ACF Item: Number/range = Added setting to show the value if zero
+* MODIFIED - Post Meta Item: Added setting to show parent, child or all categories for the category post meta.
+* FIXED - Fixed view post module link in category loop layout
+* FIXED - Carousel module: Include current post now works properly.
+* FIXED - JS error no longer appears in console when using the carousel module.
+* FIXED - Related posts by Post Object module now works properly when none are selected.
+* FIXED - ACF Item module now has fallback capability for YouTube embed when maxresdefault.jpg isn't available.
+* FIXED - PHP warning no longer appears for array_key_exists.
+* FIXED - ACF Item module: WPML translation of the custom label now works properly.
+* FIXED - ACF modules no longer appear when empty on taxonomy archive pages.
+* FIXED - Added setting to Show File/Link Name for Link/File/URL ACF field.
+* FIXED - Added setting to set the height for Gallery thumbnail images for same height thumbnails setting.
+* FIXED - Same height grid and align last module on carousel module now works properly when loop layout has multiple rows.
+* FIXED - Multiple Show Post Button with different modal layout issue now resolved.
+* FIXED - ACF Repeater Table: URL field now links properly.
+* FIXED - Ajax Filter Count issue no longer occurs when ACF field is selected without a value in Loop option.
+* FIXED - Map Address Search issue resolved.
+* FIXED - Marker tooltip image issue with Divi Nitro now resolved.
+* FIXED - Post Slider module orderby issue now resolved.
+* FIXED - ACF Item module for Post Object type ACF field issue now resolved.
+* FIXED - Filtering issue when clicking parent item now resolved.
+* FIXED - Select style checkbox/radio Filter item issue now resolved.
+* FIXED - Datepicker Sort no longer overrides meta query.
+* FIXED - Setting export/import issue now resolved.
+* FIXED - ACF Item: File button text - custom text - now works properly.
+* FIXED - Filtering on Parent category(checkbox/radio type) issue now resolved.
+* FIXED - Filter Count issue for ACF Post Object Field now resolved.
+* FIXED - PHP warnings in repeater module no longer occur.
+* FIXED - Filter By Group field now works properly.
+* FIXED - Default radius value now kept on Reset.
+* FIXED - Search module button icon now shows properly.
+* FIXED - Prevent website scrolling behind open popup
+* FIXED - Post Carousel Module: RTL language support
+* FIXED - Category Loop module php issue
+* FIXED - Carousel module : include Built-in Taxonomies in Custom Taxonomy option for Include Terms
+* FIXED - Button/Link/URL Label issue for ACF Item module when acf item is in options page
+* FIXED - CSS Selector for Repeater Item Text
+* FIXED - RTL Carousel issue
+* FIXED - Thumbnail image align issue in Post Carousel module
+* AJAX FILTER UPDATE 3.0
+        * NEW ADDITION - Loop Templates. We now have added templates that you can choose rather than just using the custom loop layout. Inital style are:
+                - Divi Blog Style
+                - Divi Shop Style (when WooCommerce is installed)
+                - Background Image
+                - Custom Template (Advanced Users - Create a template in your child theme to use instead of the custom loop layout)
+        * NEW ADDITION - Loop Style > Shortcode (Advanced Users or Developers) - Add a shortcode that will be used instead of the custom loop layout
+        * NEW ADDITION - Grid/List View Switcher for Ajax Filter, BodyCommerce & Machine
+        * NEW ADDTION - Swatches for Categories or Taxonomies. You can specify the images from either WooCommerce category images or ACF images added to the taxonomy
+        * NEW ADDTION - Secondary Sort Option
+        * NEW ADDITION/MOD - Added new setting and improve Empty Filter options
+        * NEW ADDITION/MOD - You can use multiple filter modules on the same page
+        * NEW ADDITION/MOD - Filter by Single Repeater field/Multiple Repeater Fields pair
+        * MOD - Archive Loop module
+                - New Setting: Disable Sticky Posts - enable or disable sticky posts to be at the top of your loop 
+                - New Setting: Include Sticky Posts - choose if you want them included in the loop or not 
+                - New Setting: Include Sticky Posts ONLY - coose if you want ONLY sticky posts to show
+                - New Setting: Include current category or taxonomy term - for loop module
+                - New Option: ACF Field on Related Content - ACF Field based Related posts
+        * MOD - Search & Filter by Post Type
+        * MOD - Filter ACF map will auto filter when you click off the input
+        * MOD - Changed CSS for reset button from block to inline-block. Before when you had it hidden on load it would be fullwidth(block) which was different to if it was not hidden.
+        * MOD - "divi_filter_completed" event triggered after Post Modal Ajax
+        * MOD - Conditional Parent/Child Taxonomies
+        * FIX - Post offset is not working for related/linked type archive loop module
+        * FIX - JS error in conditional logic for filter posts module
+        * FIX - Product Loop module OrderBy for Custom Loop option is not working
+        * FIX - Filter ACF map Select placeholder was not working
+        * FIX - Issue with filtering by Post Object ACF field(Multiple Disabled)
+        * FIX - Post Object ACF field related loop
+        * FIX - Filter count for Custom Meta field
+        * FIX - Remove Empty value for Custom Meta field in Search Post Items module
+        * FIX - Reset button display issue with multiple filter modules
+        * FIX - Conditional Logic for Filter module
+        * FIX - Sort issue with pagination in Archive Loop module
+        * FIX - Archive Loop Get linked posts and sort by ACF date were not working together
+        * FIX - Showing results text went back to English on load more
+        * FIX - Search Parameter Issue
+        * FIX - Pagination/Result counts for custom "product" post type
+        * FIX - Toggle icon & Toggle Close Icon setting was no showing
+        * FIX - Filter Item had extra padding at the bottom of the first title
+        * FIX - Thumbnail max-height glitch, was not working
+        * FIX - Category Loop - link for thumbnail did not work
+        * FIX - Select2 classes more specific
+        * FIX - Empty filter param shows
+        * FIX - Filter Update Type description has been updated for accuracy
+        * FIX - Filter param added to sub archive loop module
+        * FIX - Show checked items in label - select style checkbox/radio option
+        * FIX - Toggle filter icon not showing when you have mobile toggle too
+        * FIX - Divi Dynamic Data - Featured Image was not showing - fix provided by ET
+        * FIX - Filter Count for Stock Status and Post Object
+        * FIX - Filter by Post Object issue
+        * FIX - Filter By Group field
+        * FIX - Multiple Post Modal issue
+        * FIX - Disabled Filter on Parent Category option
+        * FIX - Keep default radius value on Reset
+        * FIX - Range Filter Issue (Exclude Range when min & max value are selected)
+        * FIX - Filter Item Margin
+*
+VERSION 5.4.3 - 15/02/23
+* MOD - Added compatibility for repeater post object in the table, will show the post name if you have the return type as array.
+* MOD - Carousel module - Include current post setting added
+* FIX - WPML issue on View Post Button module
+* AJAX FILTER UPDATE 2.3.3
+        * FIX - Filtering issue when page is loading with parameter based on Onload Terms
+        * FIX - Divi Builder save issue
+        * FIX - Thumbnail module style issue
+        * FIX - Conditional Logic Issue       
+*
+VERSION 5.4.2 - 10/02/23
+* COMPATIBILITY - PHP 8 ERRORS, TESTED UP TO 8.1
+* MOD - ACF Item, changed setting to be "Checkbox/Radio/Select Return Type" - it will work with select for now too
+* MOD - View Post Btn, Added setting to make it not as a button and just text
+* MOD - Gallery module, ACF Pro Gallery field now works inside a group
+* FIX - ACF Item not showing in some situations (post object)
+* FIX - Carousel module, autoplay video on load
+* FIX - Missing CPT UI and WOO Products on map post type setting
+* AJAX FILTER UPDATE 2.3.2
+        * FIX - Overlay for thumbnail module was not working
+        * FIX - Price Filter issue
+        * FIX - Variation Price Filter setting on Divi Options page
+        * FIX - Include Terms(ACF) not working with ACF datepicker order
+*
+VERSION 5.4.1 - 30/01/23
+* FIX - Issue with Child Theme, Machine not loading
+*
+VERSION 5.4 - 30/01/23
+* MOD - ACF Item - Added option to defer the video if oembed. This means that it will show thumbnail until you click on it to play 
+* MOD - Archive Loop module related by custom taxonomy
+* FIX - ACF Item module image issue
+* FIX - Setting page php warning issue
+* FIX - Undefined acf_get at archive loop on category pages
+* FIX - Missing prefix and suffix on ACF item field type link
+* FIX - Undefined key array auto-detect on archive loop
+* FIX - undefined variable Wishlist_ids at machine loop
+* FIX - Extra css was affecting arrows at wp backoffice
+* FIX - Post Slider, Post Carousel module doesn't work for specific ACF field value (Multiple selection field)
+* FIX - Gallery module not loading when Same Height Slides setting enabled with Variable Width and Adaptive Height
+* FIX - ACF Item 3161  Illegal string offset alt error
+* FIX - Admin label not showing in ACF repeater
+* FIX - Undefined array key ACFItem.php on line 3555
+* FIX - Property ID on Array ACFItem on line 2879
+* FIX - Undefined key action on functions.php on line 1253
+* FIX -  Undefined array key "divi_disable_translations"
+* FIX - Trying to access array offset on value of type bool functions php 1146
+* FIX - Conditional Logic - checkbox add value as class, when array it was not working
+* FIX - Unnecessary class to #et-main-area
+* FIX - Attempt to read property "post_title" on null init.class.php
+* FIX - $acf_get['value'] offset validation
+* FIX - Trying to access array offset on value of type bool ACF Item
+* FIX - Undefined variable $acf_type
+* MOD - "Sorry, no posts" editable text in Machine Loop module
+* FIX - Property ID on Array ACFItem.php
+* FIX - Key value  ACF FIELD  type select
+* FIX - Carousel module issue
+* FIX - Check if Divi is active, if not, do not go further (not give fatal error)
+* FIX - No icon by default when creating custom post
+* FIX - No styling when creating a post - it only shows once you have saved it.
+* FIX - Search Form issue when multiple forms are on same page
+* FIX - Added min PHP version 7.0
+* FIX - Fix 8.1 PHP Deprecated errors
+* FIX - Button text to be another ACF field in repeater was not working well
+* FIX - ACF Item not working on taxonomy page
+* FIX - Add muted attribute for auto playing videos in ACF Item module for Google Chrome Support
+* FIX - Added support for autoplaying videos within a Carousel Module
+* FIX - HTML5 tags parsing in DOMDocument:loadHTML function
+* FIX - Product CPT(not from Woocommerce) Archive Loop issue
+* FIX - Map pins on Multiple CPTs
+* FIX - ACF Item module "Hide this and row" issue
+* FIX - Special Character issue on create post & taxonomies with Machine
+* AJAX FILTER UPDATE 2.3.0
+        * MOD - "Sorry, no posts" editable text in Machine Loop module
+        * MOD - Added Hide Marker Label option for Archive Loop module
+        * MOD - Filter Variation Price Option
+        * MOD - Added Custom Meta Data option to Filter Posts module
+        * MOD - Thumbnail Image Change on Variation
+        * MOD/FIX - Select Style Checkbox/Radio filter options
+        * FIX - Filter By Post Object(Not Multiple)
+        * FIX - Orderby for Post Object filter options
+        * FIX - Url with parameter occur error when Woocommerce product attribute is not defined
+        * FIX - Reset button shows all products when there is Search Posts module with Filter Posts module on Category page
+        * FIX - thumbnail icon default if none is selected (fallback to make sure)
+        * FIX - Issue with Orderby ACF DateTime picker
+        * FIX - Extra css was affecting arrows at wp backoffice
+        * FIX - Customize text snippets for search results on ajax load
+        * FIX - Filter Param not working
+        * FIX - Add help videos for all modules
+        * FIX - Added opacity for results count and order by module on ajax filter event
+        * FIX - Filter image swatch not showing in some cases
+        * FIX - Load more and infiite load not working for some, JS error
+        * FIX - Adding default Divi Module classnames (such as text aligment)
+        * FIX - Filter params was adding to all loops on the page. Made it only add to the main loop
+        * FIX - Fix Map Marker Clusterer issue
+        * FIX - Variation Swatches Image style issue
+        * FIX - Loadmore posts instered to wrong element
+        * FIX - Map Capability with one ACF Map field for Multiple CPT on each archive page
+        * FIX - Hide Entire module when filter options goes empty
+        * FIX - Filter Count issue
+*
+VERSION 5.3 - 17/11/22
+* MOD - Show Post Modal Detail in the section on the same page
+* MOD - Added new setting "Specific Posts" for related post objects. This allows you to show specific posts that you assign as the post object
+* MOD - Added Post Title item to OrderBy module
+* MOD - Added setting to change the position of the icon in the ACF Item module
+* MOD - Loading icon on map markers while ajax content is loaded
+* MOD - Added the option to include current taxonomy term posts only on carousel module
+* MOD/FIX - Added missing label for when you create the custom post "View Items" - before it was just taking the view item and adding "s" but some languages this is not ok.
+* MOD/FIX - If range is 0, hide the value, icon, label etc
+* FIX - Fixed conditional not hiding row/section with link field 
+* FIX - Fixed conditional not hiding the correct row when using speciality section
+* FIX - Fixed issue with tags not showing in the meta module for pages
+* FIX - Gallery lightbox not working after update
+* FIX - Fixed map tooltip layout style issue
+* FIX - Add option to redirect to Wordpress Auto
+* FIX - Fixed categories & taxonomies not being excluded in the meta item module
+* FIX - Initiate Tabs after filter
+* FIX - "License Key can't be empty" error for settings page
+* FIX - ACF Item image field - link new tab was not working
+* FIX - Alt text not working on images
+* FIX - Undefined function get_field_object acf when acf is not installed
+* FIX - Divi Ajax Filter, Range Filter, Upper limit not showing for numeric value
+* FIX - Removal of inline styles at filter item button container and input
+* FIX - Add Loading Icon to the map tooltip while content is being loaded
+* FIX - Fix PHP error with default rewrite slug for Custom Post Type
+* FIX - Search Posts Issue
+* FIX - Divi 4.19 Compatibility issue(Divi Machine Settings page buttons issue)
+* AJAX FILTER UPDATE 2.2
+        * NEW ADDITION - Search/Filter By Stock Status
+        * NEW ADDITION - Show Post Detail in same page from Archive Loop module
+        * MOD - Added "Include Option" on Filter Posts Item module
+        * MOD - Gutter row gap and column default values of 25px
+        * MOD - Added setting to add padding and margin around the filter item (works well with border radius etc)
+        * MOD - Loading icon on map markers while ajax content is loaded
+        * FIX - Border Radius was not working for filter items
+        * FIX - Reset filter issue
+        * FIX - Thumbnail and Title new tab was opening in the same new tab
+        * FIX - Map Marker Tooltip style issue
+        * FIX - Modules Style in Post Modal
+        * FIX - Issue with Show Empty filter options for Product Attributes
+        * FIX - Divi Ajax Filter, Range Filter, Upper limit not showing for numeric value
+        * FIX - Undefined function get_field_object acf when acf is not installed
+        * FIX - Removal of inline styles at filter item button container and input
+        * FIX - ACF Range: From and To values in the range are now taken from ACF min and max and not from and to settings / Range Values Type: From ACF Value (From and To)
+        * FIX - Use Decimal type automatically for Filter Value Type when acf filter type is Number/Range
+        * FIX - Radius Field Value option display condition
+        * FIX - Divi Ajax Filter Module - $ is not a function
+        * FIX - Image Popup issue after load more
+        * FIX - Select2 issue on Search Posts module
+*
+VERSION 5.2 - 04/10/22
+* MOD - Cleaned up the settings for ACF Item module to make it easier to navigate
+* MOD - Made it so that it wont click on a button below when closing the modal
+* MOD - Removed some duplicate CSS
+* MOD - View Post module compatiable with category loop
+* MOD - Added a setting for archive loop "is in category loop" - this will fetch the posts that are in that category when added to the loop layout used by the category loop module
+* MOD - Added another for ACF Item to manually add the ACF ID. Some who created the ACF Fields using PHP can add them this way.
+* FIX - jQuery error for gallery
+* FIX - Fixed it so that link will be defined by new tab setting
+* FIX - Search form submit issue with WPML
+* FIX - Modal pop up when closing it might open another underneath on IOS
+* FIX - Machine and Machine Account settings saving issue
+* FIX - Extra space with select ACF values, trailing space
+* FIX - Post Title module was not linking to the taxonomy if you specified it to.
+* FIX - admin CSS conflict
+* FIX - Issue for multiple checkbox on search posts module
+* AJAX FILTER UPDATE 2.1
+        * NEW ADDTION - Post Object filtering & searching
+        * FIX - Exclude category option issue
+        * FIX - Users's Post only for Archive Loop module
+        * FIX - loading animation with filtering, load more or pagination is not in the center rather than at the top
+        * FIX - admin CSS conflict
+        * FIX - Map Radius style issue
+        * FIX - Filter by variation stock status
+*
+VERSION 5.1.1 - 26/08/22
+* FIX - Gallery module slick reinitialize after load more
+* AJAX FILTER UPDATE 2.0.9.2
+        * MOD - Added the filter for machine thumbnail so you can specify the thumbnail image with a filter
+                - et_pb_portfolio_image_height
+                - et_pb_portfolio_image_width
+        * FIX - Adding license keys to multisite did not work
+        * FIX - Search Button issue
+        * FIX - Duplicated posts issue when load more
+        * FIX - Added repeater & group fields in acf fields option
+*
+VERSION 5.1.0 - 18/08/22
+* MEW ADDITION - Category Loop Module: Loop Layout Feature.
+        - To show:
+                - Title: Post Title - "Get Title From" choose "Taxonomy Title"
+                - Description: Post Content - "Content Type" choose "Taxonomy Description"
+                - ACF data: ACF Item - "ACF Field From" choose "Current Taxonomy" and then define taxonomy in "Taxonomy Slug" 
+* NEW ADDITION - Show the above on the taxonomy pages too and not just in the loop layout
+* NEW ADDITION - ACF Item - works with taxonomy ACF field type now 
+* NEW ADDITION - Orgnizing ACF fields options
+* NEW ADDITION - Add filter "divi_machine_basic_acf_types", "divi_machine_choice_acf_types" for acf field types in ACFItem module
+* FIX - Fix PHP warning
+* FIX - Fix filtering issue when ACF field name ends with _category
+* FIX - ACF Item, Alt text not working from module. It will now look at this and override the alt text from media library
+* FIX - Fix console error with style-epanel.css
+* FIX - Fix Setting's select box default value and save value issue
+* FIX - Hiding ACF settings was not working when modal layout loads
+* FIX - Fix Orderby issue with Numeric ACF field
+* FIX - Settings page confliction issue
+* FIX - License key deactivate issue
+* FIX - Filter issue for checkbox range
+* FIX - Table font size was set to 18px in our CSS, removed so it is what the body font size is or define in the module (repeater)
+* FIX - License issue with site blocking
+* AJAX FILTER UPDATE 2.0.9.1
+        * NEW ADDITION - Map Radius Search with Divi Machine
+        * MOD - Notify Ray ID when site is blocked by diviengine.com for active & deactive license code
+        * FIX - Fix filter issue
+        * FIX - Fix conditional category issue
+        * FIX - Fix filter button alignment issue when side by side setting is enabled
+        * FIX - Can't change parent category for conditional categories after filtering
+        * FIX - Filtering issue on mobile
+        * FIX - Translation issue with Divi Machine or Divi BodyCommerce
+        * FIX - Filter Count issue when meta key has '-'
+        * FIX - PHP notice related with woocommerce
+        * FIX - Fix masonry issue after load more
+        * FIX - label for input text accessibility
+        * FIX - Fix Price filter when load more
+        * FIX - Fix Sales Only issue on filtering/pagination
+        * FIX - Filter issue for checkbox acf field range filter
+        * FIX - License code deactivate issue
+*
+VERSION 5.0.8 - 27/06/22
+* FIX - Settings page when Machine Account is activated
+* FIX - When creating a custom post, the "add new" button label was not being generated.
+* FIX - Fix search issue related with Search Setting
+* FIX - Fix undefined function issue for getting Machine Setting on Ajax Filter module
+* FIX - Fix filtering when there is special character in filter parameter
+* FIX - Fix filtering issue for nulled filter parameter
+* FIX - Fix saving taxonomy fields for new post type
+* FIX - Enqueue divi style & js files for new settings page on it only
+* AJAX FILTER UPDATE 2.0.8
+        * MOD - Added setting to sort the posts in the archive loop by linked post order
+        * FIX - Style issue for bodycommerce modules when loading more
+        * FIX - Select/Check default value for "0" option
+        * FIX - Filter Count issue
+        * FIX - Fix Hide Empty options setting issue for Select Filter
+        * FIX - Fix Range Filter parameter issue
+        * FIX - Error message with Ajax Filter and Machine active together
+        * FIX - Fix filtering when there is special character in filter parameter
+        * FIX - Fix map pin issue after filtering
+*
+VERSION 5.0.7 - 09/06/22
+* MOD - Added option to make links and files buttons in the repeater table style. 
+* MOD - Added tag for acf item prefix and suffix when custom value for empty values setting is set
+* FIX/MOD - Make it so that you can use Post Object inside the Repeater
+* FIX - Issue with getting acf fields in Machine Setting
+* FIX - Make images show up in the repeater table style
+* FIX - Fix Divi Engine Menu issue
+* AJAX FILTER UPDATE 2.0.7
+        * NEW ADDITION - Product Price: Min price can be set as the lowest price in the store, category or custom
+        * MOD - Machine, post object will work inside a repeater now
+        * FIX - Filter js issue
+        * FIX - Pagination issue with offset setting
+        * FIX - Scroll to top after ajax update issue when pagination is clicked
+        * FIX - Map marker js issue
+        * FIX - OrderBy issue with Product Loop module
+        * FIX - Show Always Reset button issue
+        * FIX - Show Empty Filter option issue
+        * FIX - Filter item style issue
+        * FIX - HTML was not working in post tiles because of esc_html
+        * FIX - Fix refresh filtering when parameter value is 0
+        * FIX - Fix filter count issue when there is product price range in Filter module
+        * FIX - Hide empty filter optoins for select was not working
+*
+VERSION 5.0.6 - 26/05/22
+* FIX - Fix the issue with saving Custom Post Type
+* FIX - Fix the custom css, js are not importing
+* FIX - Fix Prettify Url issue
+* FIX - Fix Rewrite With Front issue
+* AJAX FILTER UPDATE 2.0.6
+        * FIX - Fixed Style breaking when use Machine Archive Loop module for products
+        * FIX - Fixed orderby module issue
+        * FIX - Remove Range Slider value when reset is clicked
+        * FIX - Mobile toggle was not working - button was hidden. Now it is visible so you can toggle the filter
+        * FIX - Filter Count issue for some taxonomy terms
+        * FIX - Range Custom Values - no to and from appear when this is selected
+*
+*
+VERSION 5.0.5 - 20/05/22
+* FIX - Fixed the issue Custom Post Type not working
+* FIX - Pagination/Orderby not working for some situations 
+* FIX - PHP warning 
+*
+VERSION 5.0.4.1 - 20/05/22
+* FIX - removal of eval() code which some security plugins did not like 
+*
+VERSION 5.0.4 - 19/05/22
+* NEW ADDITION - Setting to delete all our settings when you delete Divi Machine
+* FIX - Align last module was not working on carousel module 
+* FIX - Issue with custom post not being public Queryable for some websites, no need to resave the custom posts
+* FIX - Security nonce causing admin-ajax.php 403 in some cases
+*
+VERSION 5.0.3 - 19/05/22
+* FIX - Issue with some custom posts not saving so WP thinks they are not set to public. Customers had to save custom post again to fix (Divi Engine > Add/edit custom posts)
+* FIX - Fatal error on some sites 
+* FIX - Version number was not changed which caused the notice to keep updating
+*
+VERSION 5.0.2 - 18/05/22
+* FIX - Fatal error when Ajax Filter, Machine and BodyCommerce are active together or 2 of them 
+*
+VERSION 5.0.1 - 18/05/22
+* FIX - Fixing Filter issue with ACF field
+* FIX - Reset Filter issue
+* FIX - Removing sanitize_text_field as this removed whitespace and made filter not work well in some cases
+* FIX - Loadmore issue
+* FIX - Fatal Errors
+*
+VERSION 5.0 - 15/05/22
+* NEW ADDITION - Remove Titan Framework and use Divi Settings Scripts - save speed and resources. Our setting pages will now look like Divi.
+* NEW ADDITION - Added sorting by ACF Field and Data Picker to Carousel module
+        - today
+        - Today and in the future
+        - Today and next x days (define days)
+        - In the past
+        - Last 7 days (including today)  - last week
+        - Yesterday and past x days (define days)
+* NEW ADDITION - Added option to add ACF text as the view post module, if nothing it will default to the custom text
+* NEW ADDITION - Added option to get ACF data from post object (linked to current post) - choose post object in ACF Field From field
+* Change label in ACF Item from "ACF Field Type" to be "ACF Field From"
+* MOD - Archive Loop module - map 
+        - Setting to Ajax Load the map tooltip
+        - Setting to add your own shortcode for the tooltip (this way you can add custom code)
+* MOD - Added setting to put values on seperate line for Meta Module
+* MOD - If no map layout is selected - we will just show the title (quicker loading time than loading loads of data in a loop layout)
+* MOD - Remamed "Filter ACF Field" in the archive and carousel modules to not get confused with ACF Ajax Filter - it is now called "Include ACF Field"
+* FIX - Repeater tabs content was not showing for some
+* AJAX FILTER UPDATE 2.0
+        * NEW ADDITION - Added escaping and sanitizing functions to increase security 
+        * NEW ADDITION - Full Visual Builder Compatibility 
+        * NEW ADDITION - Specify the custom post to be displayed in the Divi Builder Page Settings or Meta Field in Divi Library
+                - Visual Builder:
+                        - Page Settings > Divi Engine > Visual Builder > Example Post Type
+                - When no page settings are available (like in the Divi Library)
+                        - Side bar > Divi Engine > Visual Builder > Example Post Type
+        * NEW ADDITION - Added style to side slide the filter (now have normal, toggle and side slide) 
+                - Add a button or similar. Add a CSS ID to the button. Add this ID to the filter post 
+                - When you click this button, the filter will slide in
+        * MOD - ADD FiboSearch Compatibility
+        * MOD - Moved CSS and JS out to not be minified with the rest, this way it will only be loaded when you need it 
+        * MOD - Speed improvement of the Loop Layouts 
+        * MOD - Speed improvement of the Post Count (one massive site we tested, went from 18s down to 1.5s)
+        * MOD - Merged "indent and prefix for sub categories and sub taxonomies"
+        * MOD - Added styling options for reset button to be different from search button
+        * MOD - Filter Module
+                - Moved design settings into design tab 
+                - Created Subtoggles text styles, active/inactive styles 
+                - Hide settings when they are not needed to be more clear and less confusing
+        * MOD - added setting to change number of pins showing on map if showing ALL pins
+        * FIX - Map Cluster on loadmore 
+        * FIX - Category disply mode issue for post type
+        * FIX - Map address & radius in one row
+        * FIX - Fix onload term issue
+        * FIX - Category indent issue
+        * FIX - Title styling not working for some cases
+        * FIX - background setting issue for header of filter item
+        * FIX - ACF field with reserved name price was not sorting properly at the orderby module
+        * FIX - Prevent filtering & getting filter counts when nothing is changed in filter module
+        * FIX - Prevent collapsing when there is checked child option on load
+*
+VERSION 4.1.6.1 - 07/03/22
+* FIX - JS error on frontend
+*
+VERSION 4.1.6 - 03/03/22
+* MOD/NEW ADDITION - ACF Item Module - added the setting "ACF Field Type"
+        - Migrated "User Field Type" under this and if they select "User Field", this will show 
+        - New setting under "ACF Field Type" - Category, Tag or Taxonomy of current CPT. This will help you show a field from a category for example.
+                1) Add a taxonomy field to the post you are wanting to show the field on.
+                2) In the post setting, define the taxonomy (for example a category) that you want to show
+                3) Choose the taxonomy field you have created in step 1 - "Field Taxonmy ACF Name"
+                4) Make sure to choose the ACF you want to show (what has been assigned to category) in "ACF Name"
+* MOD - New setting "Public Queryable" - to disable single and archive layouts
+* MOD - Disable our translation files if you enable this in Divi > Theme Options (Disable Translations)
+* MOD - Added options to define a custom slug for module overrides (if CPT is made outside of Divi Machine)
+* FIX - Button icon not working on the search post module
+* FIX - fatal error showing in some cases for post object and single ACF item
+* AJAX FILTER UPDATE 1.9.3.2
+        * MOD - Added setting to choose "indent" instead of "prefix" for the child categories in the filter. Define the space you want it to indent by
+        * MOD - added main-loop class for machine loop if selected
+        * FIX - Removed variation swatches JS code from BC so that it does not effect the order bump
+        * FIX - Click on parent when Collapsible was not working, it would not check the parent checkbox
+        * FIX - Fixed issue with Divi Machine gallery not loading after ajax load
+        * FIX - prefix indent was causing space - removed the space
+*
+VERSION 4.1.5 -25/01/22
+* FIX - ACF Item not showing values in some situations 
+* FIX - php notice in MachineLoop
+* FIX - Slick slider issue after load more
+* FIX - Order By multiple submission issue
+* FIX - Link to external URL was not working after load more or filter
+*
+VERSION 4.1.4.2 - 21/01/22
+* FIX - JS error after ajax
+*
+VERSION 4.1.4.1 - 18/01/22
+* FIX - showing debug code in view post module 
+*
+VERSION 4.1.4 - 17/01/22
+* NEW ADDITION - Filter by ACF Name/Value on CategoryLoop Module
+* MOD - Filter by ACF Name/Value on CategoryLoop Module
+* FIX - Countdown timer after ajax return
+* FIX - PHP errors showing on Machine archive/category pages
+*
+VERSION 4.1.3 - 13/01/22
+* NEW ADDITION - Added option to add subject, body and more for email link
+        - Subject: page URL, page Title or custom text 
+        - Body: Custom text 
+        - Body After: Add page title or url after body text
+        - Custom paramaters: add custom text after such as CC or BCC
+* NEW ADDITION - Added settings for Email field type
+        - email subject (page title or custom)
+        - email body
+        - extra parameters if you want to add manually
+        - Set email to be "blank@domain.com" to have no "to" address - if they want to email something to themselves for example
+* MOD - Remove . before each module name
+* MOD - Gallery module - get field/images from author if used
+* MOD - Added setting to enable/disable cluster maps on the archive loop module
+* MOD - Changed setting in ACF from "Is this a author field?" to be "Is this a user field?" and then a new setting to select if it is the field from the author of the post or the user logged in
+* MOD - Taxonomy Linked related posts
+* MOD/FIX - "Image ACF Link Field" - if blank, check for repeater subfield so it works with repeater Custom Loop Layout too
+* FIX - Search SQL issue when single quote is in search string
+* FIX - Custom Icon issue of load more button on machine loop
+* FIX - Gallery Issue when filtering
+* FIX - Prev/Next Icon for post modal
+* FIX - PHP 8, visaul builder was not loading when Machine was active
+* FIX - Gallery Pro not showing images
+* FIX - Taxonomy filter issue
+* FIX - Checkbox value as url
+* AJAX FILTER UPDATE 1.9.3
+        * MOD - Remove . before each module name
+        * MOD - Added option to add custom values for the range slider. So you can have the steps as 0,100,1000,10000 for example.
+        * MOD/FIX - Customised settings so that you can change the border radius and box shadow on the select, range and radio boxes
+        * MOD - Add Include Custom Taxonomy Terms in ProductLoop module
+        * MOD - Linked Posts by ACF taxonomy field
+        * FIX - BC - when scroll to orderby on mobile - was not working, it will default to the archive loop on mobile to scroll to if no orderby
+        * FIX - ICON issue on Machine Archive Loop module
+        * FIX - Filter issue by search keyword when reload page
+*
+VERSION 4.1.2.1 -25/11/21
+* FIX - Gallery Icon issue
+* FIX - PHP error
+*
+VERSION 4.1.2 -24/11/21
+* MOD - Put all modules into folder "Divi Machine"
+* MOD - Repeater Module - table option, added select and checkbox compatibility
+* MOD - Added setting "Is this an author field?" - we try work out if its an author field but if it is not working - enable this
+* MOD - Added setting to only show "update_content" modal type when the person click on the post rather than on page load
+* FIX - Repeater module issue
+* FIX - ACF show/hide row and section were not working well when jQuery was deferred
+* FIX - ACF Item module for checkbox in Group field.
+* FIX - ACF Item "hide" option issue when value is empty
+* FIX - ACF Item "Custom Text" showing separator when "Show Label" is disabled
+* AJAX FILTER UPDATE 1.9.1 & 1.9.2
+        * MOD - Put all modules into folder "Divi Ajax Filter"
+        * FIX - Improved fixing Icon issue with new Divi Update from Divi 4.13.0
+        * FIX - Multiple product tag filter issue(PHP error)
+        * FIX - Archive Loop issue on Search Page
+        * FIX - Machine Loop issue for ACF filter
+        * FIX - Remove BodyCommerce scripts on Divi Machine
+        * FIX - Variation Swatch normal style issue(Opacity)
+        * FIX - Multiple post type selection issue after new CPT is added on Machine Loop
+        * FIX - Price range filter when tax option is enabled
+        * FIX - Styling issue after filtering on normal page
+*
+VERSION 4.1.1 - 12/11/21
+* FIX - Improved fixing Icon issue with new Divi Update
+*
+VERSION 4.1 - 10/11/21
+* NEW ADDITION - View Post modal, ability to display as "content update" instead of pop up modal. This will display the loop layout above or below the archive loop/ carousel. When you click, it will update this content to be the post you chose.
+* NEW ADDITION - Google map clustering (https://developers.google.com/maps/documentation/javascript/marker-clustering)
+* MOD - ACF Item - added setting to define if in repeater loop layout as some cases our autodetection code was not working
+* FIX - Icon issue for Divi 4.13.0
+* FIX - ACF icon italic style issue
+* AJAX FILTER UPDATE 1.9
+        * MOD - Add include category feature for linked post Archive Loop
+        * MOD - Add ACF filter for Related Post Archive Loop
+        * MOD - Add Archive Loop filter by non empty ACF value (Get posts only that specific acf value is set)
+        * MOD - Filter Items order by menu_order
+        * FIX - Fix button product loop overwriting atc module
+        * FIX - ICON issue for Divi 4.13.0
+        * FIX - Multiple post category filter issue
+        * FIX - Remove Filter Param issue on combination category filter
+        * FIX - Loadmore issue
+        * FIX - Include tag and categories were applied for default woocommerce layout
+        * FIX - Filter Param & Filter issue when filter by button
+        * FIX - ACF Date Picker order by today to +custom days
+        * FIX - Parent Category expand icon nonclickable issue
+        * FIX - Search/Filter field padding/margin issue
+*
+VERSION 4.0.1 - 28/10/21
+* MOD - Gallery module - added setting to choose same height on the thumbnails too "Same height thumbnails too?"
+        Gallery module - added setting to define if in a repeater loop layout, so it will find the gallery items - before it was not working when inside a repeater loop layout - Is this inside a repeater loop layout?
+* MOD - ACF ITem - Conditional logic, adding CSS class - added settng "Is this in a loop layout?" to only add css class to the item inside the grid it belongs to
+* FIX - Category Loop - image left causing issue with <a> link
+* AJAX FILTER UPDATE - 1.8.1
+        * FIX - Styling issue after ajax call
+        * FIX - PHP Errors on modules
+        * FIX - Visual Builder loop preview issue
+        * FIX - Exclude options on Filter item module
+*
+VERSION 4.0 - 21/10/21
+* NEW ADDITION: Added compatibilty for ACF Options (ACF Pro) - enable the option "ACF is on an Options Page" in the ACF Item module, under the specific settings tab
+* NEW ADDITION: Gallery Module
+        - Define number of images you want to show
+        - Grid Settings:
+                - Added option to change gutter size
+                - Added option to customise the grid using custom code - see this doc here:
+* NEW ADDITION: ACF Item module - Added some conditional logic settings
+        - added option to hide another module/row/section based on the ACF true/false field.
+        - added option to add a CSS class to another element based on a select or checkbox field
+        - If ACF value is empty you can:
+                - Hide Module (default)
+                - Hide Parent Row & this module
+                - Hide Parent Section & this module
+                - Hide Another Element & this module (define CSS selector)
+                or
+                - Show custom text that you define
+* NEW ADDITION: - Category Loop: Added setting to define the HTML tag of the title
+                       Added setting to customise the description text appearance
+                       Added setting to customise the box-shadow and borders of the categories
+                       Added setting to show ALL the terms regardless of if on a single page
+* MOD - ACF Item: Added option to let a link/url field to be another ACF Field
+* MOD - Archive Loop: Changed include/exclude categories/tags to be SLUG comma-seperated. If using IDs before, please change to slug
+* MOD - Orderby Wishlist ( for Machine Account)
+* FIX - PHP Notices on render function of all modules
+* FIX - code optimizing for multiple dmach_pretty_permalinks calls
+* FIX - ACF on category page would not work
+* FIX - ACF Item search option Titanframework php error
+* FIX - Blank Carousel Item issue
+* AJAX FILTER UPDATE - 1.8
+        * NEW ADDITION - Filtering options orderby (Category/Tag/Taxonomy/ACF) - ability to change the order of the filter items in the select drop down for example.
+        * FIX - Checkbox Type ACF field for "Numeric" filter value type Filtering issue
+        * FIX - Order by Wishlist posts per page issue
+        * FIX - Styling issue after ajax
+        * FIX - Include/Exclude category on Product Loop module for ajax filtering/pagination
+        * FIX - Relationshiop ACF field support for Linked Post on Machine Archive loop
+        * FIX - Include tag issue on Archive Loop
+        * FIX - Filter Items "Show More/Show Less" issue
+        * FIX - Multiple Level Conditional category filter option issue
+        * FIX - Search Filter Item js error
+*
+* AJAX FILTERS UPDATE - 1.7
+        * NEW ADDITION - Added multiple post type selection - Divi Machine only for now
+        * NEW ADDITION - Added Product Variation Type in ProductLoop module - You can now show the product variations as seperate products on the product loop
+        * NEW ADDITION - Added "Exclude Tags" in machine loop
+        * NEW ADDITION - ACF field Sort type added for Machine Loop
+        * MOD - Added de_ajaxfilter_before_shop_loop_item/de_ajaxfilter_after_shop_loop_item hooks on Product Loop
+        * FIX - Order by ACF field issue when filtering
+        * FIX - Filtering issue with tax_query or meta query is empty in original query
+        * FIX - Map pins for ajax loadmore
+        * FIX - Style Confliction with other modules for ajax call
+        * FIX - Filter Count issue
+        * FIX - Filter issue for conditional category issue when child is empty
+        * FIX - Filter issue when press enter key to search
+        * FIX - Load more issue when inside loop module is in layout
+*
+VERSION 3.5.5.2.1 - 10/09/21
+* FIX - Missing code for new ACF Field sort (nothing major)
+*
+VERSION 3.5.5.2 - 10/09/21
+* MOD - Archive Loop - added option to filter posts by ACF Field (not just datepicker)
+* FIX - ACF Item - Select option not rendering value in some cases
+* FIX - ACF Item Module issue for radio type
+*
+VERSION 3.5.5.1 - 07/09/21
+* FIX - ACF Item Module issue
+*
+VERSION 3.5.5 - 06/09/21
+* NEW ADDITION - You can now display user meta created with ACF. Add ACF Item module to display this meta
+* MOD/NEW ADDITION - Added ACF date picker settings to show posts:
+        - today
+        - Today and in the future
+        - Today and next x days (define days)
+        - In the past
+        - Last 7 days (including today)  - last week
+        - Yesterday and past x days (define days)
+* MOD - Link whole grid, now you can link to a ACF field - external site
+* FIX - Multiple row align last module was not working well
+* AJAX FILTERS UPDATE - 1.6.4
+        * FIX - Pagination string translation issue
+        * FIX - Product tag orderby issue on filter module
+        * FIX - Remove Filter issue
+        * FIX - Thumbnail module php issue
+        * FIX - Add Dynamic CSS compatibility code
+        * FIX - Ajax add to cart issue after loadmore/infinite scroll
+        * FIX - Exclude category issue
+        * FIX - Product Category filter issue
+        * FIX - Related posts by category issue
+        * FIX - Ajax Add to cart issue after loadmore/infinite
+        * FIX - Bullet issue when use Machine Loop for Product list
+*
+VERSION 3.5.4 - 20/08/21
+* MOD - Added Search Settings tab to Machine Settings and availability to exclude options when search by string
+* AJAX FILTERS UPDATE
+        * MOD - Added de_ajaxfilter_before_shop_loop_item/de_ajaxfilter_after_shop_loop_item hooks in ajax call
+        * FIX - Filter issue on category page
+        * FIX - Product duplication issue when loadmore/infinite
+        * FIX - Product Loop html markup issue
+        * FIX - Search by String url issue
+        * FIX - Orderby issue after loadmore
+*
+VERSION 3.5.3 - 13/08/21
+* MOD - made post meta for categories, tags and taxonomies sort by ID, ASC
+* MOD - Added settings to customise padding for select filter items
+* MOD - Padding and margin setting in orderby module will affect the select field
+* FIX - Showing the correct taxonomies for the post in a loop layout
+* AJAX FILTERS UPDATE
+        * MOD - Added setting to change the text of "yes" and "no" for the true/false field
+        * FIX - Filter module has opened after ajax in mobile when auto close option is enabled
+        * FIX - Select Filter option issue(current value is not selected) when page loaded with its filter param
+        * FIX - PHP error for search when woocommerce is not installed
+        * FIX - Enabled "Scroll To Top After Ajax Update" option for Load More/Pagination/Infinite mode of Archive Loop module
+        * FIX - Price filter issue
+        * FIX - PHP error on Filter option module for getting acf fields
+        * FIX - PHP error on getting icon css on Filter Option Module
+        * FIX - PHP error on Thumbnail module
+        * FIX - filtering issue for category on category page
+        * FIX - Decimal filtering issue
+        * FIX - Prevent form submitting when press enter on search field for filter module
+        * FIX - Add relevance sort option in MachineLoop module
+        * FIX - Js minify issue for remove filter parameter
+        * FIX - Add relevance sort option in Product Loop module
+        * FIX - provide woocommerce_before_shop_loop_item/woocommerce_after_shop_loop_item hooks in custom loop layout for product module
+        * FIX - Related Posts issue
+        * FIX - Remove Filter Param issue
+*
+VERSION 3.5.2 - 26/07/21
+* MOD - placeholder image added for thumbnail
+* MOD - category loop active item styling
+* FIX - ACF Item: Made it so that the select will show the label and not the value. So if you have it as all : This is the text - it will show as "This is the text" and not "all"
+* FIX - ACF Item icon display issue
+* FIX - "No" option for "Has Archive" in Custom Post Type
+* FIX - ACF Gallery was not working on a page
+* AJAX FILTERS UPDATE
+        * MOD - Add "Exclude Categories" option to ArchiveLoop module
+        * MOD - ADD Filter option for "True or False" type ACF field
+        * MOD - Add "Linked/Related" posts by post object ACF field.
+        * FIX - PHP error for class definition duplication
+        * FIX - Wireframe blank issue
+        * FIX - Post Modal css conflict issue
+        * FIX - Fix PHP Notice for shortcode slug of Title, Thumbnail modules
+*
+VERSION 3.5.1 - 13/07/21
+* MOD - Post Carousel: Ability to hide/show arrows and dots
+* MOD - Post Carousel: Added Center Mode
+* MOD - Make custom tax show up in the admin column
+* FIX - ACF Item when a select or checkbox field type - not showing prefix and suffix
+* FIX - Related by categories was not working
+* AJAX FILTERS UPDATE
+        * MOD - Remove filter for current taxonomy on archive page
+        * FIX - Sort by issue by meta value
+        * FIX - Sort by issue for combination of default sort options
+*
+VERSION 3.5.0.2 - 09/07/21
+* FIX - Fixed php error with ajax filter and BC
+*
+VERSION 3.5.0.1 - 09/07/21
+* FIX - Fixed issue with order by "menu_order title"
+* FIX - Fixed price filter issue on Standalone
+* FIX - Fixed js issue for range filter
+*
+VERSION 3.5 - 07/07/21
+* MOD - ACF Item: Ability to show ONLY for logged in users - new settings called "Visibility"
+* MOD - Added a loading modal when the ajax is loading the posts in the modal (view post module) - you can define the color of the loading animation
+* MOD - Hide gallery module if no images are added
+* FIX - Post Meta not getting CSS classes properly for post categories
+* FIX - Create post admin position
+* FIX - Order of post object in ACF Item to match the order in the settings
+* FIX - Display type = post object
+* FIX - PHP Warning on ACFItem.php
+* FIX - Url issue when prettify URL is selected
+* FIX - Improve speed of Divi Machine
+* AJAX FILTERS UPDATE
+        * NEW ADDITION - Load More and Infinite Scroll
+        * NEW ADDITION - Select2 option for the select filter items
+        * NEW ADDITION - Added availability to hide empty option for select filter
+        * ADD - Added settings to select Load More type (Load More, Pagination, Infinite Scroll)
+        * MOD - Added settings to change toggle color for the sub-category icon - default color #666
+        * MOD - Added settings to select max product price for range filter
+        * FIX - Moved radio count over to the left when you have the sub-category icon toggle so do not overlap
+        * FIX - Radio text not style
+        * FIX - masonry not working well after ajax load if no images
+        * FIX - Javascript issue for "All" option select of Checkbox style filter
+        * FIX - Multiple "And" operation issue
+        * FIX - Product Attribute Checkbox filter option issue
+        * FIX - masonry layout not working for posts for ajax filter
+        * FIX - Hide Empty Option issue for Select2(Disable options for empty options on Select2)
+        * FIX - Hide Whole Filter option when there is no available option
+*
+VERSION 3.4.4 - 31/05/21
+* MOD - Related post object, if none selected - it will hide the section
+* FIX - Related for post object was not working well
+* AJAX FILTERS UPDATE
+        * MOD - New setting to define a delay in searching text while typing (much how you search for plugins in Wordpress admin)
+        * MOD - Do not search a text field if empty
+        * FIX - Reset Filter issue
+        * FIX - Filter by Category issue
+        * FIX - Filter Count for taxononmy issue
+*
+VERSION 3.4.3 - 25/05/21
+* MOD - Repeater tabs: added prepend, append and default values to the simple field
+* MOD - Inifinate loop on carousel module
+* MOD - updated labels to be divi-machine for translations
+* FIX - Session problem
+* AJAX FILTERS UPDATE
+        * FIX - Archive Loop inside archive loop issue
+        * FIX - Filter by ratings issue
+        * FIX - orderby random issue
+        * FIX - Radio options hiding on load which should not
+*
+VERSION 3.4.2 - 20/05/21
+* MOD - Added option to display image based on ACF text field
+* FIX - code issue
+*
+VERSION 3.4.1 - 20/05/21
+* FIX - ACF Item bug
+*
+VERSION 3.4 - 19/05/21
+* MOD - Added option to change the decimal character for ACF Item - range field
+* FIX - PostContent Module limit word count issue for non-latin characters
+* FIX - Gallery grid
+* AJAX FILTERS UPDATE
+        * ADD - Add Filter Condition for Checkbox style filter option
+        * ADD - Auto Detect post type feature for Loop module
+        * FIX - Display issue of Out of Stock products
+        * FIX - Sort By issue
+        * FIX - Remove Filter Param issue
+        * FIX - Show More / Less not working
+*
+VERSION 3.3.1 - 23/04/21
+* FIX - Map init fix after filtering
+* FIX - Several PHP error
+* FIX - Machine category loop module issue
+* FIX - ACF Item module image size php error
+* AJAX FILTERS UPDATE
+        * MOD - Speedup load assets on specific modules
+        * MOD - Add translate availability of Filter Option names
+        * MOD - Trigger "divi_filter_completed" jquery event after filtering & load more is completed
+        * MOD - Added script for module links after ajax
+        * FIX - Filter Conditional Logic issue
+        * FIX - Machine multiple include taxonomies
+        * FIX - Load more offset issue
+        * FIX - Machine Loop orderby acf datepicker issue
+        * FIX - Video Size issue after filtering
+        * FIX - Add filtering callback
+        * FIX - Filter Param remove issue
+        * FIX - Add availability to add more level of contidional logic
+        * FIX - Hide Out of stock products issue
+        * FIX - Machine Loop keep query params when reloading after filtering issue
+        * FIX - Divi Machine & BodyCommerce & Ajax Filter module compatibility issue
+        * FIX - Link to whole grid for form elements like add quantity & ajax add to cart button issue
+        * FIX - resizeAllGridItems not defined issue
+        * FIX - Video acf item size issue
+        * FIX - Filter count issue
+        * FIX - Filter Param issue when select filter option
+        * FIX - Include cat issue on non main loop when filter param query is set
+        * FIX - Masonry item image issue after ajax
+        * FIX - Go to the section issue when click pagination for normal pagination style
+        * FIX - Get count issue for Taxonomy filter option of the POST
+*
+VERSION 3.3.0.1 - 23/03/21
+* FIX - Icon on left
+* FIX - border radius of ACF value
+*
+VERSION 3.3 - 18/03/21
+* MOD - ACF Item: When used in a repeater, you might want to have dynamic button text based on another repeater text field. We have added this setting. So you can add a file and text field inside a repeater and we will display the button text as the text repeater field with the file as the download
+* MOD - Map override works with fullwdith map module
+* FIX - Search issue
+* FIX - Post object list - label not working
+* FIX - Related posts based on post object, was not working
+* FIX - PHP notice on PostMetaItem module
+* FIX - Ajax issue for getting sub category handler
+* FIX - Limit text for PostContent module
+* FIX - align icon left/right when there was a link inside, not working
+* AJAX FILTERS UPDATE
+        * MOD - Conditional logic work with search module from Divi Machine
+        * FIX - Columnn number on tablet and mobile
+        * FIX - fixed scroll to when load more
+        * FIX - Columns issue after ajax call
+        * FIX - Filter issue with decimal value
+        * FIX - Meta query duplication issue
+        * FIX - Random orderby issue
+        * FIX - Filter count issue by pagination
+        * FIX - PHP issues on ArchiveLoop module
+        * FIX - Product loop style issue on normal page
+        * FIX - "Show result count" option issue
+        * FIX - Filter issue with unvalid param url(When search by button)
+        * FIX - Offset issue with all posts(Posts Per page : -1)
+        * FIX - "Only show available options" issue for filter options when pagination
+        * FIX - Remove filter param issue
+        * FIX - Reset filter issue (when all option is disabled for radio type filter)
+        * FIX - Modal popup issue after filtering
+        * FIX - Filter Count issue when there are several same category filter option
+        * FIX - Collapsible Categories not working
+        * FIX - Column issue when filtering after no result
+        * FIX - Made pagination "scroll to" setting to work only for pagination
+        * FIX - Set default category when reset for category page
+        * FIX - Archive Loop module default acf name & value for checkbox type field issue
+        * FIX - Conditional logic for acf select box
+        * FIX - Radio long label not lining up
+*
+VERSION 3.2.1.2 - 08/03/21
+* FIX - Titan framework issue
+*
+VERSION 3.2 - 05/03/21
+* AJAX FILTERS UPDATE
+    * NEW ADDTION - Conditional Logic for filter options
+    * NEW ADDITION - Enhanced category options
+        - Show Only Parent Categories
+        - Show Only Sub Categories of Selected Category (you then select a category)
+        - Show Sub Categories of Current Category (Category page only)
+        - Show All Categories and Sub categories
+    * NEW ADDITION - Setting to make each filter item toggle on mobile only
+    * NEW ADDITION - Setting to limit the height of the radio filter, you can click on text to show more (expand) and show less (collapse)
+    * MOD - Changed the filter items settings to be more clear and easier to use - just layout
+    * MOD - Filter column size on desktop, tablet and mobile when using the fullwidth column style.
+    * MOD - Post Title: moved margin to module and padding to title
+    * MOD - Added setting to show related posts using post categories when selecting our custom post (usually custom tax category)
+    * MOD - Added sort by price and stock status for product loop module
+    * MOD - Added setting to set the value type(string, number, decimal)
+    * MOD - Added option to auto close the filter on mobile when making a selection
+    * FIX - Fixed thumbnail margins not working
+    * FIX - Range slider for product attribute that contains decimal value
+    * FIX - php notice
+    * FIX - Filter label not hiding in some cases
+    * FIX - fixed column count when filtering
+    * FIX - minor CSS bugs
+    * FIX - CSS style issue for ajax calls
+    * FIX - Module duplication issue
+    * FIX - Pagination issue when post offset is 0
+* ADD - option for exclude filter options
+* MOD - Archive Loop: Added option to customise the post offset (Does not work with pagination or filters yet)
+* MOD - Archive Loop: Added option to exclude categories or tags from the related posts
+* FIX - Added option for value type - string/Numeric/Numeric with Decimal
+* FIX - Double loading rangeslider js
+* FIX - Fixed same height and align last module
+* FIX - Search Form, columns
+* FIX - No result layout style issue
+* FIX - Show empty option issue
+* FIX - Fix style issue for ajax calls
+* FIX - Archive Loop module duplication issue
+* FIX - Pagination issue for post offset default setting
+* FIX - Gallery icon causing CSS issue when not one is specified (gallery module)
+*
+VERSION 3.1 - 16/02/21
+* MOD - Added class name to radio (single) ACF item
+* MOD - Added ability to add \ in date for meta module. Use * instead - see: https://help.diviengine.com/article/187-customising-post-date-return
+* MOD - Category Loop module. Added setting to disable title.
+* MOD - Category Loop Module. Added code to make it only display the categories assigned to the post when using on the single page or enable the setting "Is in loop layout?" (so you can show a cat image if you want)
+* MOD - setting to show reset button always
+* MOD - Added setting to define the size of your self hosted video
+* FIX - Exclude cats in cat loop module
+* FIX - Load More & Filtering issue
+* FIX - Filter by Numeric issue
+* FIX - ACFItem Module Custom Loop issue
+* FIX - Image Return type mismatch issue in AcfItem module
+* FIX - Filter issue when using 'category' as taxonomy of custom post type or in ACF field
+* FIX - Filter param tag undefined issue
+* FIX - Reset button show hide issue
+* FIX - Masonry not updating after ajax filter
+* FIX - JS error with range slider if no max value is set
+* FIX - Url changing issue by filter parameter in machine i.e. by year
+*
+FIX - Filtering issue when product loop module by Machine
+*
+VERSION 3.0.2 - 10/02/21
+* FIX - Equal height issue
+* FIX - Ajax loadmore issue
+* FIX - Pagination issue
+* FIX - Search column structure when used in toggle
+*
+VERSION 3.0.1.1 - 02/02/21
+* FIX - Thumnail issue
+*
+VERSION 3.0.1 - 01/02/21
+* FIX - Grid css on load more
+* FIX - Bug with BodyCommerce
+* FIX - Masonry JS error
+*
+VERSION 3.0 - 26/01/21
+* COMPATIBILITY - Fixed conflict with BodyCommerce and Ajax Filters - now all are integrated together
+* NEW ADDITION - ArchiveLoop : Mulitple Map Pins integration availability
+* NEW ADDITION - View Post Btn : Post Modal & naviate posts there (like our product page) - center and side options ✓
+* NEW ADDITION - Added a New ACF type - Phone Number ✓
+* NEW ADDITION - Added ability to use ACF to populate the countdown timer module ✓
+* MOD - Added setting to exclude categories from Archive Loop module ✓
+* MOD - Gallery module - added settings to change the number of slides and how many scroll on tablet and mobile !!!! Please check to make sure it works how you want !!!! ✓
+* MOD - Added linked post list style (so you can show linked posts as a list and not use the custom loop layout) ✓
+* MOD - Added setting to make reset and search buttons side by side ✓
+* MOD - Added setting to show a button that when they click will toggle the filter on mobile in the filter module ✓
+* MOD - Added setting to scroll down to a section on ajax update - choose posts, orderby or filter. Fine tune the position ✓
+* MOD - New setting to only show category/tags/attributes/custom tax that are assigned to the posts (Only for radio/checkbox) ✓
+* MOD - Added option to hide the title on a page where Divi Machine has created a custom post
+* MOD - Alt and title tags on gallery and title on thumbnail ✓
+* MOD - Added class to ACF item prepend and append ✓
+* MOD - Added setting to choose if you want to link to archive page for search module ✓
+* MOD - Added setting to only show child categories in the category loop module ✓
+* MOD - Added Projects to map post type select ✓
+* MOD - Added setting to open search in new tab ✓
+* MOD - View Post Module - added ability to link to an external site and also open in a new tab ✓
+* MOD - Added setting for custom word count in Post Content module ✓
+* MOD - Added setting to link title and thumbnail to a new tab ✓
+* MOD - Added setting when creating the custom post - to enable Gutenberg ✓
+* MOD - Hide reset if not filters are selected ✓
+* FIX - Filter counter issue after ajax-filter integrated
+* FIX - Same height grid cards with the carousel slider
+* FIX - Fixed Linked Post not showing when custom field is multiple
+* FIX - Fixed ACF date picker order issue.
+* FIX - Fixed custom taxonomy query issue.
+* FIX - Fix compatibiliaty issue with event plugin.
+* FIX - Fix repeater field issue
+* FIX - Wordpress security issue for session
+* FIX - reset radio all
+* FIX - Post Object ACF Item issue within Custom Loop Layout
+* FIX - Button modal layout for gallery and map
+* FIX - Filter Type setting not showing when selecting categories
+* FIX - Custom tax not showing in filter select
+* FIX - Custom tax archive not showing
+* FIX - Fix taxonomy register issue
+* FIX - Custom category/tags - multiple values not working in carousel and archive loop
+* FIX - Adaptive gallery
+* FIX - Conflict between BC and machine import/export
+* FIX - bug when using radio in search module, it would not search
+* FIX - image top in ACF item
+* FIX - Issue with default post category
+* FIX - JS error when resetting
+* FIX - removed titan generated css
+* FIX - order products in past
+* FIX - fixed no results layout
+* FIX - code for no results to target all buttons
+* FIX - Gallery module not picking up gallery images in some cases
+* FIX - Gallery grid bug
+* FIX - Sort by acf date picker issue
+* FIX - Link whole grid on filter
+* FIX - filtering issue for multiple loop module
+* FIX - Prettify Url issue
+* FIX - Remove Ajax license notice
+* FIX - Dynamic link issue
+*
+VERSION 2.1.2 - 15/10/2020
+* NEW ADDTION - ACF Gallery: Masonry Grid Gallery
+* MOD/FIX - Post Meta appearance settings were not there/working
+* MOD - Added 'all' option for multi select filter type
+* MOD - ACF Item: added option to change the HTML tag of the ACF value
+* MOD - ACF Gallery: Option to disable lightbox
+* MOD - ACF Item: Added option to open link/url in a new tab
+* FIX - Button Icon not showing
+* FIX - Fixed filter issue for "Select" type field when "Multiple" is selected.
+* FIX - Radio checkbox not rendering checked value
+* FIX - Same height cards was not working when linking whole layout
+* FIX - Fixed filter issue for category page
+* FIX - Fixed map and pin issue for module override
+* FIX - Fixed issue for filter value not selected on page loaded
+* FIX - Load more text not changing
+* FIX - CSS not loading when using the theme builder only
+* FIX - Gallery in loop not reinitiating
+* FIX - Filter field font size
+* FIX - Fixed issue for Linked Post Object
+* FIX - Fixed slick slider reinitializing for ajax filtering within Archive Loop
+* FIX - Styling of the archive loop in the visual builder
+* FIX - Fixed some cases - when reloading it would not mark the chosen value as the select filter value
+* FIX - Content module not showing text align for paragraph text
+* FIX - Fixed duplicated posts on "Load More" for random order
+*
+VERSION 2.1.1 - 02/10/2020
+* FIX - Fixed JS error in console
+* FIX - filtering orderby issue
+* FIX - Post Slug issue
+*
+VERSION 2.0 - 01/10/2020
+* NEW ADDITION - Added ability to add custom taxonomies
+                    1) Custom taxonomy added to the meta module - show and link to the tax single page.
+                                2) Filtering by custom taxonomy.
+* NEW ADDITION - Tabs / Accordion added to the Repeater module when using ACF Pro
+* NEW ADDITION - Linked Post Types - Show related posts by Post Object (ACF Type). This is helpful if you want to show specific posts on
+the single post
+* NEW ADDITION - Sort posts by ACF date field. You can sort by:
+                    1) Default = oldest to newest or visa versa
+                    2) Today and the future posts
+                    3) Today and the next 30 days of posts
+                    4) Past posts - yesterday and before
+* NEW ADDITION - Prettify your custom post type category URLS, It will change the URL to be post-type/category/single instead of /post-type_category/single
+* NEW ADDITION - Add ACF map
+* NEW ADDITION - Add html5 video for acf item module - self hosted videos
+* MOD - Add custom filters (Include categories, tags, custom taxonomy, acf field) to Post carousel and Post slider modules
+* MOD - Prettify URLS, modified Yoast SEO OG:URL to match the new url
+* MOD - If you filter posts by ACF with the archive module, it will automatically select this value in the filter module so that when you choose another filter, it will make sure that the original ACF filter will be applied too.
+* MOD - Category Loop Module will work with posts now
+* MOD - Reworked category loop module settings into sections
+* MOD - Added option to exclude categories from the category loop module
+* MOD - Modified the gallery module to work on the custom loop layout
+* MOD - Changed name of Gallery module to be Gallery/Slider
+* MOD - Added setting to change the min width of the filter items so on smaller screen sizes you can make it go to one column quicker
+* MOD - Added class name for meta item category, tag or taxonomy so you can target it with CSS
+* MOD - Added class names for all the taxonomies assigned to the post when using the archive loop module. It will be on the div with the class grid-col and will have the taxonomy_name (for example: cars_category-suv)
+* MOD - ACF Item: Added option to change the mobile stacking for the image and ACF value. You can have it not, stack or stack reverse.
+* MOD - Change "Attach to Post Type" setting for taxonomy to Select box from Text
+* FIX - Custom icon for ACF item button was not working
+* FIX - ACF filter by text field with spaces was not working
+* FIX - Fixed image not returning for category loop when return format is URL
+* FIX - Showing & Filtering post categories for CPT
+* FIX - Query by ACF was not working in some cases
+* FIX - Filtering for category & tag
+* FIX - Reset time delay
+* FIX - Filtering issue for search input field
+* FIX - Filtering issue for admin search
+* FIX - Filtering issue for number field with multiple value
+* FIX - Filtering issue for Radio / Checkbox fields
+* FIX - Fixed issue with Divi dynamic featured image background when category filter is selected
+* FIX - Responsive image issue on thumbnail and gallery modules
+* FIX - Fixed filtering count display issue
+* FIX - Filtering multi-select fields
+*
+VERSION 1.1.4 - 25/08/2020
+* COMPATIBILITY - Checked and works with WordPress 5.5
+* MOD - Archive Loop module, added option to change the background of the loading screen when filtering.
+* MOD - Removed transparent background for the section when filtering or loading more
+* MOD - ACF Item: Added option to change the size of the icon
+* MOD - ACF Item: Added option to change the button name of the file/URL
+* MOD - Execute masonry JS when all images have loaded too to help with slow loading websites.
+* MOD - Hide ACF if no value including the label
+* MOD - ACF Item: Font weight of item won't affect the icon
+* MOD - Search/Filter Item: Added option to customise the select colors
+* MOD - Better search
+* FIX - CSS Style issue for ajax filtering and load more
+* FIX - Align the last module was not working when more than one row
+* FIX - modified code to filter archive loop by ACF
+* FIX - Link whole card filters or load more was not working - now it is
+*
+VERSION 1.1.3.1 - 17/08/2020
+* FIX - Styling of columns was not working on the archive loop module
+* FIX - Post meta not showing categories
+*
+VERSION 1.1.3 - 07/08/2020
+* NEW ADDITION - Post Carousel: ability to show the related posts
+* MOD - Post Carousel: Fixed tags not showing
+* MOD - Post Carousel: Changed the settings from entering in the font icon code to selecting one
+* MOD - Filter Posts: added option to change the appearance of the heading for the filters
+* MOD - added ability to filter the posts by pressing "enter" when typing text in the search text box
+* MOD - Link whole grid is now using JS and not hard coded a href link. This will allow you to have a button in the custom loop layout
+* MOD - Added debug mode to the carousel module
+* MOD - Filter module: When resetting the filters and using the button to update, it will repopulate the posts
+* MOD - ACF Item - add class "dmach-acf-has-value" to the module if it has a value, if empty it will not show
+* FIX - Related posts with common tags was not working
+* FIX - Gallery: Fixed error message when no images uploaded
+* FIX - Fixed filtering only specific tag when on that tags page
+* FIX - some PHP warnings
+* FIX - Custom search issue
+* FIX - Fixed Column issue with row & column of Archiveloop module
+* FIX - php warnings
+* FIX - CSS important for margins on the title module
+*
+VERSION 1.1.2 - 08/07/2020
+* NEW ADDITION - Added option to define rewrite with the front base - (example: if your permalink structure is /blog/, then your links will be: false->/cars/, true->/blog/cars/)
+* MOD - Hide whole module if empty (fixes issues with background colour etc)
+* MOD - Archive Loop: Added option to change related posts to be tags or categories
+* MOD - ACF Item: Added option to remove title of the link and file field as well as the URL
+* FIX - When resetting the filters, it will make "all" for checkbox as default
+* FIX - Filter posts by tags was not working
+* FIX - Filter archive loop by acf field
+* FIX - Fixed issue with css conflict of section, row and column when filtering
+* FIX - Minor php warnings
+* FIX - Shows category image (acf) when on category page
+* FIX - When on category or author page and filtering, it will not only filter these posts (cateogory or author) and not all
+*
+VERSION 1.1.1 - 21/07/2020
+* MOD - Changed CSS so that it fixes the load more hidding behind the posts
+* FIX - Tags not filtering
+* FIX - Ajax filter sort was causing no posts filtering in some cases
+* FIX - Fixed issue with filtering count
+*
+VERSION 1.1 - 16/07/2020
+* NEW ADDITION - Added ability to show related posts (archive loop > Loop options > Post Display Type)
+* NEW ADDITION - Added number count for our checkbox / Radio filter items. You can now see the amount of posts available in this option
+* NEW ADDITION - Ability to create a table of data using the repeater field (pro version of ACF only) and the repeater module
+* NEW ADDITION - Added compatibility with the post object ACF item
+* MOD - ACF Item: Added option to make checkbox as bullet or numbered list
+* MOD - Improved search accuracy
+* MOD - Grid compatiable with IE to a certain extent. We are limited in what we can do here
+* MOD - Post Content: Added ability to show excert too
+* MOD - ACF Item: Added prepend and append values from ACF settings
+* MOD - Gallery: Added option to customise the hover icon and overlay of the grid gallery
+* FIX - Fixed issue with showing all the categories in the meta module
+* FIX - Fixed issue where post category would not show the specific posts needed, it would show all.
+* FIX - Fixed issue with sorting (orderby) posts by integer like a price
+* FIX - One grid column was not working
+* FIX - Fixed issue when creating a custom loop and specifying a category for projects, it was not working
+* FIX - Reset filters was not resetting the sliders
+* FIX - Spelling mistakes
+* FIX - limited custom post slug to 20 characters
+* FIX - Video Oembed not working
+* FIX - reload of checkbox field on a normal page (archive loop)
+*
+VERSION 1.0 - 01/07/2020
+* Initial Launch

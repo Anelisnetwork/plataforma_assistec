@@ -1,0 +1,22 @@
+.de-list-view .price,
+.de-list-view .woocommerce-loop-product__title {
+    width: 100%;
+    float: left;
+}
+.de-show-short-desc-list.de-grid-view .product-short-description {
+    display: none;
+}
+.de-show-short-desc-list.de-list-view .product-short-description {
+    display: block;
+}
+.woocommerce .de-show-variations ul.products li.product .quantity {
+    margin: 0 20px 0 0 !important;
+    width: auto;
+    overflow: hidden;
+    float: left;
+}
+.woocommerce .de-show-variations ul.products li.product .button {
+    vertical-align: middle;
+    float: left;
+    margin-top: 0;
+}

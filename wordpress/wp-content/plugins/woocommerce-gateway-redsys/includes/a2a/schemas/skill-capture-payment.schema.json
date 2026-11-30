@@ -1,0 +1,30 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-capture-payment.schema.json",
+    "title": "capture_payment input",
+    "description": "Inputs accepted by the capture_payment A2A skill. Confirms (captures) a previously pre-authorized payment. Identify the payment by its A2A task UUID or its WooCommerce order id. Amount is optional integer cents for a partial capture; omit it to capture the full pre-authorized amount.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "payment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The A2A task UUID of the pre-authorized payment."
+        },
+        "wc_order_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "WooCommerce order id of the pre-authorized payment."
+        },
+        "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount to capture, in minor units (cents). Omit for a full capture of the pre-authorized amount."
+        }
+    },
+    "anyOf": [
+        { "required": ["payment_id"] },
+        { "required": ["wc_order_id"] }
+    ]
+}

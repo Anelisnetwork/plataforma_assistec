@@ -1,0 +1,2326 @@
+{
+    "post": {
+        "advanced": {
+            "type": {
+                "desktop": {
+                    "value": [
+                        "product"
+                    ]
+                }
+            },
+            "test": {
+                "desktop": {
+                    "value": "post"
+                }
+            },
+            "testing": {
+                "desktop": {
+                    "value": "post"
+                }
+            },
+            "status": {
+                "desktop": {
+                    "value": "publish"
+                }
+            },
+            "includeCurrentPost": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "count": {
+                "desktop": {
+                    "value": "10"
+                }
+            },
+            "stockStatus": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "offset": {
+                "desktop": {
+                    "value": "0"
+                }
+            },
+            "includeCategories": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "includeTags": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "includeTaxonomyName": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "includeTaxonomyterm": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "includeACFName": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "includeACFValue": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "stickyPostsBehavior": {
+                "desktop": {
+                    "value": "include_normally"
+                }
+            },
+            "excludeCategories": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "excludeTags": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "excludeProducts": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "onloadCategories": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "onloadTags": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "onloadTaxonomyName": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "onloadTaxonomyTerm": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "sortOrder": {
+                "desktop": {
+                    "value": "date"
+                }
+            },
+            "orderBy": {
+                "desktop": {
+                    "value": "DESC"
+                }
+            },
+            "sortOrderACF": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "sortOrderACFType": {
+                "desktop": {
+                    "value": "string"
+                }
+            },
+            "sortOrderDatePicker": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "sortOrderDatePickerMethod": {
+                "desktop": {
+                    "value": "default"
+                }
+            },
+            "sortOrderDatePickerCustomDay": {
+                "desktop": {
+                    "value": "30"
+                }
+            },
+            "secondarySortOrder": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "secondarySortOrderACF": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "secondarySortOrderACFType": {
+                "desktop": {
+                    "value": "string"
+                }
+            },
+            "secondarySortOrderDatePicker": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "secondaryOrderBy": {
+                "desktop": {
+                    "value": "ASC"
+                }
+            },
+            "mainLoop": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "disableProductsHasCat": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "includeCurrentTerms": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "groupPosts": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "groupingTaxonomy": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "showEmptyOnLoad": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "displayType": {
+                "desktop": {
+                    "value": "default"
+                }
+            },
+            "relationshipDirection": {
+                "desktop": {
+                    "value": "forward"
+                }
+            },
+            "suppressFilters": {
+                "desktop": {
+                    "value": "auto"
+                }
+            },
+            "savedType": {
+                "desktop": {
+                    "value": "wishlist"
+                }
+            },
+            "linkedPostACF": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "relatedPostContent": {
+                "desktop": {
+                    "value": "categories"
+                }
+            },
+            "relatedPostObject": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "relatedPostCategories": {
+                "desktop": {
+                    "value": "default"
+                }
+            },
+            "relatedContentTags": {
+                "desktop": {
+                    "value": "default"
+                }
+            },
+            "relatedTaxonomy": {
+                "desktop": {
+                    "value": [
+                        "none"
+                    ]
+                }
+            },
+            "relatedExcludeCategories": {
+                "desktop": {
+                    "value": []
+                }
+            },
+            "relatedExcludeTags": {
+                "desktop": {
+                    "value": []
+                }
+            },
+            "relatedACF": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "inCategoryLoop": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "specificPostObject": {
+                "desktop": {
+                    "value": "off"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}}",
+        "default": {
+            "advanced": {
+                "type": {
+                    "desktop": {
+                        "value": [
+                            "auto-detect"
+                        ]
+                    }
+                },
+                "test": {
+                    "desktop": {
+                        "value": "post"
+                    }
+                },
+                "testing": {
+                    "desktop": {
+                        "value": "post"
+                    }
+                },
+                "status": {
+                    "desktop": {
+                        "value": "publish"
+                    }
+                },
+                "includeCurrentPost": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "count": {
+                    "desktop": {
+                        "value": "10"
+                    }
+                },
+                "stockStatus": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "offset": {
+                    "desktop": {
+                        "value": "0"
+                    }
+                },
+                "includeCategories": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "includeTags": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "includeTaxonomyName": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "includeTaxonomyterm": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "includeACFName": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "includeACFValue": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "stickyPostsBehavior": {
+                    "desktop": {
+                        "value": "include_normally"
+                    }
+                },
+                "excludeCategories": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "excludeTags": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "excludeProducts": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "onloadCategories": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "onloadTags": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "onloadTaxonomyName": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "onloadTaxonomyTerm": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "sortOrder": {
+                    "desktop": {
+                        "value": "date"
+                    }
+                },
+                "orderBy": {
+                    "desktop": {
+                        "value": "DESC"
+                    }
+                },
+                "sortOrderACF": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "sortOrderACFType": {
+                    "desktop": {
+                        "value": "string"
+                    }
+                },
+                "sortOrderDatePicker": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "sortOrderDatePickerMethod": {
+                    "desktop": {
+                        "value": "default"
+                    }
+                },
+                "sortOrderDatePickerCustomDay": {
+                    "desktop": {
+                        "value": "30"
+                    }
+                },
+                "secondarySortOrder": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "secondarySortOrderACF": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "secondarySortOrderACFType": {
+                    "desktop": {
+                        "value": "string"
+                    }
+                },
+                "secondarySortOrderDatePicker": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "secondaryOrderBy": {
+                    "desktop": {
+                        "value": "ASC"
+                    }
+                },
+                "mainLoop": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "disableProductsHasCat": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "includeCurrentTerms": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "groupPosts": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "groupingTaxonomy": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "showEmptyOnLoad": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "displayType": {
+                    "desktop": {
+                        "value": "default"
+                    }
+                },
+                "relationshipDirection": {
+                    "desktop": {
+                        "value": "forward"
+                    }
+                },
+                "suppressFilters": {
+                    "desktop": {
+                        "value": "auto"
+                    }
+                },
+                "savedType": {
+                    "desktop": {
+                        "value": "wishlist"
+                    }
+                },
+                "linkedPostACF": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "relatedPostContent": {
+                    "desktop": {
+                        "value": "categories"
+                    }
+                },
+                "relatedPostObject": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "relatedPostCategories": {
+                    "desktop": {
+                        "value": "default"
+                    }
+                },
+                "relatedContentTags": {
+                    "desktop": {
+                        "value": "default"
+                    }
+                },
+                "relatedTaxonomy": {
+                    "desktop": {
+                        "value": [
+                            "none"
+                        ]
+                    }
+                },
+                "relatedExcludeCategories": {
+                    "desktop": {
+                        "value": []
+                    }
+                },
+                "relatedExcludeTags": {
+                    "desktop": {
+                        "value": []
+                    }
+                },
+                "relatedACF": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "inCategoryLoop": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "specificPostObject": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "loop": {
+        "advanced": {
+            "loopStyle": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "shortcodeName": {
+                "desktop": {
+                    "value": "de_loop_template_shortcode"
+                }
+            },
+            "loopTemplates": {
+                "desktop": {
+                    "value": "product-default"
+                }
+            },
+            "loopTemplatesCustom": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "loopLayout": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "linkWholeGrid": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "linkWholeGridExternal": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "externalACF": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "linkWholeGridNewTab": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "showInSection": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "contentSectionSelector": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "contentSectionLayout": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "showSameRowMobile": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "buttonAlignment": {
+                "desktop": {
+                    "value": "justified"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "loopStyle": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "shortcodeName": {
+                    "desktop": {
+                        "value": "de_loop_template_shortcode"
+                    }
+                },
+                "loopTemplates": {
+                    "desktop": {
+                        "value": "divi-blog"
+                    }
+                },
+                "loopTemplatesCustom": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "loopLayout": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "linkWholeGrid": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "linkWholeGridExternal": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "externalACF": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "linkWholeGridNewTab": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "showInSection": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "contentSectionSelector": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "contentSectionLayout": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "showSameRowMobile": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "buttonAlignment": {
+                    "desktop": {
+                        "value": "justified"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "grid": {
+        "advanced": {
+            "style": {
+                "desktop": {
+                    "value": "grid"
+                }
+            },
+            "masonryAjaxBuffer": {
+                "desktop": {
+                    "value": "500"
+                }
+            },
+            "equalHeight": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "alignLastModule": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "columns": {
+                "desktop": {
+                    "value": "3"
+                },
+                "tablet": {
+                    "value": "2"
+                },
+                "phone": {
+                    "value": "1"
+                }
+            },
+            "customGutter": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "customGutterGap": {
+                "desktop": {
+                    "value": "25"
+                }
+            },
+            "customGutterColumns": {
+                "desktop": {
+                    "value": "25"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "style": {
+                    "desktop": {
+                        "value": "grid"
+                    }
+                },
+                "masonryAjaxBuffer": {
+                    "desktop": {
+                        "value": "500"
+                    }
+                },
+                "equalHeight": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "alignLastModule": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "columns": {
+                    "desktop": {
+                        "value": "4"
+                    },
+                    "tablet": {
+                        "value": "2"
+                    },
+                    "phone": {
+                        "value": "1"
+                    }
+                },
+                "customGutter": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "customGutterGap": {
+                    "desktop": {
+                        "value": "25"
+                    }
+                },
+                "customGutterColumns": {
+                    "desktop": {
+                        "value": "25"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "listGrid": {
+        "advanced": {
+            "listPosition": {
+                "desktop": {
+                    "value": "left"
+                }
+            },
+            "defaultState": {
+                "desktop": {
+                    "value": "grid"
+                }
+            },
+            "listCookieTime": {
+                "desktop": {
+                    "value": "30"
+                }
+            },
+            "gridViewIcon": {
+                "desktop": {
+                    "value": {
+                        "unicode": "&#xe08c;",
+                        "type": "divi",
+                        "weight": "900"
+                    }
+                }
+            },
+            "listViewIcon": {
+                "desktop": {
+                    "value": {
+                        "unicode": "&#xF03A",
+                        "type": "divi",
+                        "weight": "900"
+                    }
+                }
+            },
+            "iconColor": {
+                "desktop": {
+                    "value": "#000000"
+                }
+            },
+            "hoverIconColor": {
+                "desktop": {
+                    "value": "#000000"
+                }
+            },
+            "activeIconColor": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "iconBackgroundColor": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "hoverIconBackgroundColor": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "activeIconBackgroundColor": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "iconSpacing": {
+                "desktop": {
+                    "value": {
+                        "padding": {
+                            "top": "7px",
+                            "right": "7px",
+                            "bottom": "7px",
+                            "left": "7px"
+                        },
+                        "margin": {
+                            "top": "0px",
+                            "right": "10px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    }
+                }
+            },
+            "iconBorderStyles": {
+                "desktop": {
+                    "value": {
+                        "radius": {
+                            "top": "0px",
+                            "right": "10px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    }
+                }
+            },
+            "iconBoxShadow": {
+                "desktop": {
+                    "value": []
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "listPosition": {
+                    "desktop": {
+                        "value": "left"
+                    }
+                },
+                "defaultState": {
+                    "desktop": {
+                        "value": "grid"
+                    }
+                },
+                "listCookieTime": {
+                    "desktop": {
+                        "value": "30"
+                    }
+                },
+                "gridViewIcon": {
+                    "desktop": {
+                        "value": {
+                            "unicode": "&#xe08c;",
+                            "type": "divi",
+                            "weight": "900"
+                        }
+                    }
+                },
+                "listViewIcon": {
+                    "desktop": {
+                        "value": {
+                            "unicode": "&#xF03A",
+                            "type": "divi",
+                            "weight": "900"
+                        }
+                    }
+                },
+                "iconColor": {
+                    "desktop": {
+                        "value": "#000000"
+                    }
+                },
+                "hoverIconColor": {
+                    "desktop": {
+                        "value": "#000000"
+                    }
+                },
+                "activeIconColor": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "iconBackgroundColor": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "hoverIconBackgroundColor": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "activeIconBackgroundColor": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "iconSpacing": {
+                    "desktop": {
+                        "value": {
+                            "padding": {
+                                "top": "7px",
+                                "right": "7px",
+                                "bottom": "7px",
+                                "left": "7px"
+                            },
+                            "margin": {
+                                "top": "0px",
+                                "right": "10px",
+                                "bottom": "0px",
+                                "left": "0px"
+                            }
+                        }
+                    }
+                },
+                "iconBorderStyles": {
+                    "desktop": {
+                        "value": {
+                            "radius": {
+                                "top": "0px",
+                                "right": "10px",
+                                "bottom": "0px",
+                                "left": "0px"
+                            }
+                        }
+                    }
+                },
+                "iconBoxShadow": {
+                    "desktop": {
+                        "value": []
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "preloader": {
+        "advanced": {
+            "animation": {
+                "desktop": {
+                    "value": "load-6"
+                }
+            },
+            "color": {
+                "desktop": {
+                    "value": "#000000"
+                }
+            },
+            "background": {
+                "desktop": {
+                    "value": ""
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "animation": {
+                    "desktop": {
+                        "value": "load-6"
+                    }
+                },
+                "color": {
+                    "desktop": {
+                        "value": "#000000"
+                    }
+                },
+                "background": {
+                    "desktop": {
+                        "value": ""
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "noResults": {
+        "advanced": {
+            "text": {
+                "desktop": {
+                    "value": "Sorry, No posts."
+                }
+            },
+            "layout": {
+                "desktop": {
+                    "value": "none"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "text": {
+                    "desktop": {
+                        "value": "Sorry, No posts."
+                    }
+                },
+                "layout": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "loadMore": {
+        "advanced": {
+            "enable": {
+                "desktop": {
+                    "value": "pagination"
+                }
+            },
+            "paginationPosition": {
+                "desktop": {
+                    "value": "bottom"
+                }
+            },
+            "scrollTo": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "scrollToOffset": {
+                "desktop": {
+                    "value": "0"
+                }
+            },
+            "text": {
+                "desktop": {
+                    "value": "Load More"
+                }
+            },
+            "textLoading": {
+                "desktop": {
+                    "value": "Loading..."
+                }
+            },
+            "loadmoreAlign": {
+                "desktop": {
+                    "value": "center"
+                }
+            },
+            "paginationBgColor": {
+                "desktop": {
+                    "value": "#ffffff"
+                }
+            },
+            "paginationActiveBgColor": {
+                "desktop": {
+                    "value": "#ebe9eb"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "enable": {
+                    "desktop": {
+                        "value": "pagination"
+                    }
+                },
+                "paginationPosition": {
+                    "desktop": {
+                        "value": "bottom"
+                    }
+                },
+                "scrollTo": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "scrollToOffset": {
+                    "desktop": {
+                        "value": "0"
+                    }
+                },
+                "text": {
+                    "desktop": {
+                        "value": "Load More"
+                    }
+                },
+                "textLoading": {
+                    "desktop": {
+                        "value": "Loading..."
+                    }
+                },
+                "loadmoreAlign": {
+                    "desktop": {
+                        "value": "center"
+                    }
+                },
+                "paginationBgColor": {
+                    "desktop": {
+                        "value": "#ffffff"
+                    }
+                },
+                "paginationActiveBgColor": {
+                    "desktop": {
+                        "value": "#ebe9eb"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "showSortingMenu": {
+        "advanced": {
+            "enable": {
+                "desktop": {
+                    "value": "off"
+                }
+            }
+        },
+        "default": {
+            "advanced": {
+                "enable": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                }
+            }
+        }
+    },
+    "resultCount": {
+        "advanced": {
+            "enable": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "position": {
+                "desktop": {
+                    "value": "top"
+                }
+            },
+            "countSingleText": {
+                "desktop": {
+                    "value": "Showing the only result"
+                }
+            },
+            "countAllText": {
+                "desktop": {
+                    "value": "Showing all %d results"
+                }
+            },
+            "countMultipleText": {
+                "desktop": {
+                    "value": "Showing %d-%d of %d results"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "enable": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "position": {
+                    "desktop": {
+                        "value": "top"
+                    }
+                },
+                "countSingleText": {
+                    "desktop": {
+                        "value": "Showing the only result"
+                    }
+                },
+                "countAllText": {
+                    "desktop": {
+                        "value": "Showing all %d results"
+                    }
+                },
+                "countMultipleText": {
+                    "desktop": {
+                        "value": "Showing %d-%d of %d results"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "map": {
+        "advanced": {
+            "hasMap": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "selector": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "showAll": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "showAllCount": {
+                "desktop": {
+                    "value": "-1"
+                }
+            },
+            "infoviewLayout": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "customIcon": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "tooltipShortcode": {
+                "desktop": {
+                    "value": ""
+                }
+            },
+            "infoviewLayoutAjax": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "hideMarketLabel": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "cluster": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "centerFirstPost": {
+                "desktop": {
+                    "value": "on"
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        },
+        "type": "object",
+        "selector": "{{selector}} .custom_class",
+        "default": {
+            "advanced": {
+                "hasMap": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "selector": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "showAll": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "showAllCount": {
+                    "desktop": {
+                        "value": "-1"
+                    }
+                },
+                "infoviewLayout": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "customIcon": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "tooltipShortcode": {
+                    "desktop": {
+                        "value": ""
+                    }
+                },
+                "infoviewLayoutAjax": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "hideMarketLabel": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "cluster": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "centerFirstPost": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                }
+            },
+            "decoration": {
+                "font": []
+            }
+        }
+    },
+    "loopTemplates": {
+        "advanced": {
+            "loopProductShadow": {
+                "desktop": {
+                    "value": []
+                }
+            },
+            "enablePrice": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "enableRating": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "enableExcerpt": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "showExcerptListView": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "enableAddToCart": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "enableVariations": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "enableOverlay": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "featuredImage": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "featuredImageSize": {
+                "desktop": {
+                    "value": "full"
+                }
+            },
+            "postTitle": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "readMore": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "readMoreText": {
+                "desktop": {
+                    "value": "Read More"
+                }
+            },
+            "buttonFullwidth": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "author": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "date": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "dateFormat": {
+                "desktop": {
+                    "value": "F j, Y"
+                }
+            },
+            "categories": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "showCategoriesCount": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "tags": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "contentDisplay": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "excerptLength": {
+                "desktop": {
+                    "value": "270"
+                }
+            },
+            "excerptMoreText": {
+                "desktop": {
+                    "value": "..."
+                }
+            },
+            "excerptFunctionality": {
+                "desktop": {
+                    "value": "expand"
+                }
+            },
+            "commentCount": {
+                "desktop": {
+                    "value": "off"
+                }
+            },
+            "metaSeparator": {
+                "desktop": {
+                    "value": "|"
+                }
+            },
+            "contentVisibility": {
+                "desktop": {
+                    "value": "hover"
+                }
+            },
+            "imageHoverAnimation": {
+                "desktop": {
+                    "value": "none"
+                }
+            },
+            "contentAlignment": {
+                "desktop": {
+                    "value": "center_center"
+                }
+            },
+            "colorTheme": {
+                "desktop": {
+                    "value": "light"
+                }
+            },
+            "sameHeight": {
+                "desktop": {
+                    "value": "on"
+                }
+            },
+            "imageMinHeight": {
+                "desktop": {
+                    "value": "150px"
+                }
+            },
+            "imageMaxHeight": {
+                "desktop": {
+                    "value": "500px"
+                }
+            },
+            "overlayColor": {
+                "desktop": {
+                    "value": "rgba(0,0,0,0.5)"
+                }
+            },
+            "loopItemBackgroundColor": {
+                "desktop": {
+                    "value": "#f3f3f3"
+                }
+            },
+            "itemSeparatorColor": {
+                "desktop": {
+                    "value": "#666666"
+                }
+            },
+            "saleBadgeColor": {
+                "desktop": {
+                    "value": "#ef8f61"
+                }
+            },
+            "ratingStarColor": {
+                "desktop": {
+                    "value": "var(--gcid-primary-color)"
+                }
+            },
+            "iconHoverColor": {
+                "desktop": {
+                    "value": "var(--gcid-primary-color)"
+                }
+            },
+            "hoverOverlayColor": {
+                "desktop": {
+                    "value": "#ffffffe6"
+                }
+            },
+            "hoverIcon": {
+                "desktop": {
+                    "value": {
+                        "unicode": "&#xe08c;",
+                        "type": "divi",
+                        "weight": "900"
+                    }
+                }
+            },
+            "itemSpacing": {
+                "decoration": {
+                    "spacing": {
+                        "desktop": {
+                            "value": {
+                                "padding": {
+                                    "top": "",
+                                    "right": "",
+                                    "bottom": "",
+                                    "left": ""
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "itemBorderStyles": {
+                "desktop": {
+                    "value": {
+                        "radius": {
+                            "top": "",
+                            "right": "",
+                            "bottom": "",
+                            "left": ""
+                        }
+                    }
+                }
+            },
+            "itemBoxShadow": {
+                "desktop": {
+                    "value": {
+                        "horizontal": "0px",
+                        "vertical": "2px",
+                        "blur": "18px",
+                        "spread": "0px",
+                        "position": "outer",
+                        "color": "rgba(0, 0, 0, 0.3)",
+                        "style": "preset1"
+                    }
+                }
+            }
+        },
+        "type": "object",
+        "selector": "{{selector}} .loop-templates",
+        "default": {
+            "advanced": {
+                "loopProductShadow": {
+                    "desktop": {
+                        "value": []
+                    }
+                },
+                "enablePrice": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "enableRating": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "enableExcerpt": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "showExcerptListView": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "enableAddToCart": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "enableVariations": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "enableOverlay": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "featuredImage": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "featuredImageSize": {
+                    "desktop": {
+                        "value": "full"
+                    }
+                },
+                "postTitle": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "readMore": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "readMoreText": {
+                    "desktop": {
+                        "value": "Read More"
+                    }
+                },
+                "buttonFullwidth": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "author": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "date": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "dateFormat": {
+                    "desktop": {
+                        "value": "F j, Y"
+                    }
+                },
+                "categories": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "showCategoriesCount": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "tags": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "contentDisplay": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "excerptLength": {
+                    "desktop": {
+                        "value": "270"
+                    }
+                },
+                "excerptMoreText": {
+                    "desktop": {
+                        "value": "..."
+                    }
+                },
+                "excerptFunctionality": {
+                    "desktop": {
+                        "value": "expand"
+                    }
+                },
+                "commentCount": {
+                    "desktop": {
+                        "value": "off"
+                    }
+                },
+                "metaSeparator": {
+                    "desktop": {
+                        "value": "|"
+                    }
+                },
+                "contentVisibility": {
+                    "desktop": {
+                        "value": "hover"
+                    }
+                },
+                "imageHoverAnimation": {
+                    "desktop": {
+                        "value": "none"
+                    }
+                },
+                "contentAlignment": {
+                    "desktop": {
+                        "value": "center_center"
+                    }
+                },
+                "colorTheme": {
+                    "desktop": {
+                        "value": "light"
+                    }
+                },
+                "sameHeight": {
+                    "desktop": {
+                        "value": "on"
+                    }
+                },
+                "imageMinHeight": {
+                    "desktop": {
+                        "value": "150px"
+                    }
+                },
+                "imageMaxHeight": {
+                    "desktop": {
+                        "value": "500px"
+                    }
+                },
+                "overlayColor": {
+                    "desktop": {
+                        "value": "rgba(0,0,0,0.5)"
+                    }
+                },
+                "loopItemBackgroundColor": {
+                    "desktop": {
+                        "value": "#ffffff"
+                    }
+                },
+                "itemSeparatorColor": {
+                    "desktop": {
+                        "value": "#666666"
+                    }
+                },
+                "saleBadgeColor": {
+                    "desktop": {
+                        "value": "#ef8f61"
+                    }
+                },
+                "ratingStarColor": {
+                    "desktop": {
+                        "value": "var(--gcid-primary-color)"
+                    }
+                },
+                "iconHoverColor": {
+                    "desktop": {
+                        "value": "var(--gcid-primary-color)"
+                    }
+                },
+                "hoverOverlayColor": {
+                    "desktop": {
+                        "value": "#ffffffe6"
+                    }
+                },
+                "hoverIcon": {
+                    "desktop": {
+                        "value": {
+                            "unicode": "&#xe08c;",
+                            "type": "divi",
+                            "weight": "900"
+                        }
+                    }
+                },
+                "itemSpacing": {
+                    "decoration": {
+                        "spacing": {
+                            "desktop": {
+                                "value": {
+                                    "padding": {
+                                        "top": "",
+                                        "right": "",
+                                        "bottom": "",
+                                        "left": ""
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "itemBorderStyles": {
+                    "desktop": {
+                        "value": {
+                            "radius": {
+                                "top": "",
+                                "right": "",
+                                "bottom": "",
+                                "left": ""
+                            }
+                        }
+                    }
+                },
+                "itemBoxShadow": {
+                    "desktop": {
+                        "value": []
+                    }
+                }
+            }
+        },
+        "decoration": {
+            "font": []
+        }
+    },
+    "loopTitle": {
+        "type": "object",
+        "selector": "{{selector}} .entry-title, {{selector}}  .entry-title a, {{selector}}.de_loop_image-background .dmach-grid-item h2.entry-title, {{selector}}.de_loop_image-background .dmach-grid-item h2.entry-title a",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "productLoopTitle": {
+        "type": "object",
+        "selector": "{{selector}} ul.products li .woocommerce-loop-product__title",
+        "default": [],
+        "decoration": {
+            "font": {
+                "font": {
+                    "desktop": {
+                        "value": {
+                            "size": "18px",
+                            "lineHeight": "1em",
+                            "textAlign": "center"
+                        }
+                    }
+                }
+            }
+        },
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "productLoopPrice": {
+        "type": "object",
+        "selector": "{{selector}} ul.products li .woocommerce-Price-amount,{{selector}} .price .woocommerce-Price-amount,{{selector}} .price del",
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "decoration": {
+            "font": {
+                "font": {
+                    "desktop": {
+                        "value": {
+                            "textAlign": "center",
+                            "size": "15px",
+                            "weight": "700",
+                            "color": "#000000"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "productLoopCategory": {
+        "type": "object",
+        "selector": "{{selector}} li .woocommerce-loop-category__title",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "productLoopCategoryCount": {
+        "type": "object",
+        "selector": "{{selector}} li .woocommerce-loop-category__title .count",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "loopExcerpt": {
+        "type": "object",
+        "selector": "{{selector}} ul.products li .product-short-description, {{selector}} .post-content_cont .post-content, {{selector}}.de_loop_image-background .post-content .post-content-inner, {{selector}}.de_loop_image-background .dmach-grid-item .post-content .post-content-inner span, {{selector}}.de_loop_image-background .dmach-grid-item .post-content .post-content-inner p",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "loopMeta": {
+        "type": "object",
+        "selector": "{{selector}} .post-meta, {{selector}}.de_loop_image-background .dmach-grid-item .post-meta span",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "loopMetaLinks": {
+        "type": "object",
+        "selector": "{{selector}} .post-content_cont .post-meta a:not(.et_pb_button), {{selector}} .post-content_cont .post-meta span.comma",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "loopContentLinks": {
+        "type": "object",
+        "selector": "{{selector}} .post-content_cont .post-content a:not(.et_pb_button)",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "groupingTaxTitle": {
+        "type": "object",
+        "selector": "{{selector}} .groupping-term-title",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "paginationFont": {
+        "type": "object",
+        "selector": "{{selector}} .divi-filter-pagination ul.page-numbers li a, {{selector}} .divi-filter-pagination ul.page-numbers li span, {{selector}} nav.woocommerce-pagination ul li a, {{selector}} nav.woocommerce-pagination ul li span",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "groupingTaxonomyTitle": {
+        "type": "object",
+        "selector": "{{selector}} .groupping-term-title",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": false
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "activePaginationFont": {
+        "type": "object",
+        "selector": "{{selector}} .divi-filter-pagination ul.page-numbers li span.current",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "resultCountFont": {
+        "type": "object",
+        "selector": "{{selector}} .divi-filter-result-count, {{selector}} .woocommerce-result-count",
+        "default": [],
+        "styleProps": {
+            "font": {
+                "important": {
+                    "font": {
+                        "desktop": {
+                            "value": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "buttonLoopLoadMore": {
+        "type": "object",
+        "selector": "{{selector}} .dmach-loadmore"
+    },
+    "gridBoxShadow": {
+        "type": "object",
+        "selector": "{{selector}} .loop-grid .grid-item",
+        "decoration": {
+            "boxShadow": {
+                "selector": "{{selector}} .de_ajax_filter_filter_posts_item"
+            }
+        }
+    },
+    "buttonLoopTemplate": {
+        "type": "object",
+        "selector": "{{selector}} .et_pb_button.more-link"
+    },
+    "cartButtonLoopTemplate": {
+        "type": "object",
+        "selector": "{{selector}} .et_pb_module_inner .add_to_cart_button,.woocommerce {{selector}}  button.single_add_to_cart_button,{{selector}} .de_db_product_details .button",
+        "decoration": {
+            "button": {
+                "desktop": {
+                    "value": {
+                        "enable": "on",
+                        "icon": {
+                            "enable": "on",
+                            "settings": {
+                                "unicode": "&#xe015;",
+                                "type": "divi",
+                                "weight": "400"
+                            },
+                            "placement": "left",
+                            "onHover": "off"
+                        }
+                    }
+                }
+            },
+            "background": {
+                "desktop": {
+                    "value": {
+                        "color": "#000000"
+                    }
+                }
+            },
+            "border": {
+                "desktop": {
+                    "value": {
+                        "styles": {
+                            "all": {
+                                "color": "#000000"
+                            }
+                        },
+                        "radius": {
+                            "topLeft": "100px",
+                            "topRight": "100px",
+                            "bottomLeft": "100px",
+                            "bottomRight": "100px",
+                            "sync": "on"
+                        }
+                    }
+                }
+            },
+            "font": {
+                "font": {
+                    "desktop": {
+                        "value": {
+                            "color": "#ffffff"
+                        }
+                    }
+                }
+            },
+            "spacing": {
+                "desktop": {
+                    "value": {
+                        "margin": {
+                            "top": "15px",
+                            "syncVertical": "off",
+                            "syncHorizontal": "off"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "viewCartButtonTemplate": {
+        "type": "object",
+        "selector": "{{selector}} a.added_to_cart"
+    },
+    "paginationBorder": {
+        "type": "object",
+        "selector": "{{selector}} .divi-filter-pagination ul.page-numbers li, {{selector}} nav.woocommerce-pagination ul li"
+    }
+}

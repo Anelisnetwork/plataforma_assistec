@@ -1,0 +1,32 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-recurrent-charge.schema.json",
+    "title": "recurrent_charge input",
+    "description": "Inputs accepted by the recurrent_charge A2A skill. Charges a stored card token (Redsys reference) without the cardholder present (merchant-initiated). The first charge against a token that this client has not used before, and any charge above the merchant's sensitive threshold, enters input-required and waits for human confirmation. Amounts are integer cents.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["card_token", "amount", "currency"],
+    "properties": {
+        "card_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Identifier of the stored card token to charge."
+        },
+        "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount to charge, in minor units (cents)."
+        },
+        "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO-4217 currency code."
+        },
+        "order_reference": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Merchant-facing reference shown on the order."
+        }
+    }
+}

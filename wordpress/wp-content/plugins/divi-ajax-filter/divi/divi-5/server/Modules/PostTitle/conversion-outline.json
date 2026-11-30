@@ -1,0 +1,93 @@
+{
+  "_comment": "!!! THIS IS AN AUTOMATICALLY GENERATED FILE - DO NOT EDIT !!!",
+  "advanced": {
+    "animation": "animation",
+    "box_shadow": {
+      "default": "boxShadow",
+      "product": "product.boxShadow"
+    },
+    "disabled_on": "disabledOn",
+    "module": "module",
+    "overflow": "overflow",
+    "position_fields": "position",
+    "scroll": "scroll",
+    "sticky": "sticky",
+    "text_shadow": {
+      "default": "text.textShadow"
+    },
+    "transform": "transform",
+    "transition": "transition",
+    "z_index": "zIndex",
+    "fonts": {
+      "title": "title.decoration.font",
+      "header": "title.decoration.font"
+    },
+    "background": "background",
+    "button": {},
+    "margin_padding": "spacing",
+    "borders": {
+      "default": "border"
+    },
+    "text": "text",
+    "max_width": "sizing",
+    "height": "sizing",
+    "filters": {
+      "default": "filters"
+    },
+    "link_options": "link"
+  },
+  "css": {
+    "before": "css.*.before",
+    "main_element": "css.*.mainElement",
+    "after": "css.*.after",
+    "free_form": "css.*.freeForm",
+    "text_shadow_style": "css.*.mainElement"
+  },
+  "module": {
+    "title_tag": "title.advanced.tag.*",
+    "link_product": "title.advanced.linkPost.*",
+    "new_tab": "title.advanced.newTab.*",
+    "get_title_options": "title.advanced.titleFrom.*"
+  },
+  "deprecatedMap": [
+    "_builder_version",
+    "_module_preset",
+    "theme_builder_area",
+    "hover_enabled",
+    "sticky_enabled",
+    "fb_built",
+    "fullwidth_columns_tablet",
+    "fullwidth_columns_mobile",
+    "fullwidth_columns_last_edited",
+    "filter_item_padding_tablet",
+    "filter_item_padding_phone",
+    "filter_item_padding_last_edited",
+    "filter_item_margin_tablet",
+    "filter_item_margin_phone",
+    "filter_item_margin_last_edited",
+    "filter_item_label_padding_tablet",
+    "filter_item_label_padding_phone",
+    "filter_item_label_padding_last_edited",
+    "filter_item_label_margin_tablet",
+    "filter_item_label_margin_phone",
+    "filter_item_label_margin_last_edited",
+    "label_spacing_tablet",
+    "label_spacing_phone",
+    "label_spacing_last_edited",
+    "toggle_icon_tablet",
+    "toggle_icon_phone",
+    "toggle_icon_last_edited",
+    "toggle_icon_close_tablet",
+    "toggle_icon_close_phone",
+    "toggle_icon_close_last_edited",
+    "toggle_dropdown_padding_tablet",
+    "toggle_dropdown_padding_phone",
+    "toggle_dropdown_padding_last_edited",
+    "initially_loaded_posts_tablet",
+    "initially_loaded_posts_phone",
+    "initially_loaded_posts_last_edited",
+    "auto_close_tablet",
+    "auto_close_phone",
+    "auto_close_last_edited"
+  ]
+}

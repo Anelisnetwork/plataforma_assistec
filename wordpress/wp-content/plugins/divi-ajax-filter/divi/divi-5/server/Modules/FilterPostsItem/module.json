@@ -1,0 +1,962 @@
+{
+  "name": "de-ajax-filter/filter-posts-item",
+  "d4Shortcode": "et_pb_de_mach_search_posts_item",
+  "title": "Filter Posts Item",
+  "titles": "Filter Posts Items",
+  "category": "child-module",
+  "attributes": {
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}.de_ajax_filter_filter_posts_item",
+      "default": {
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Filter Posts Label"
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "adminTitle": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "postType": {
+            "desktop": {
+              "value": "post"
+            }
+          },
+          "filter": {
+            "desktop": {
+              "value": "category"
+            }
+          },
+          "filterType": {
+            "desktop": {
+              "value": "select"
+            }
+          },
+          "valueType": {
+            "desktop": {
+              "value": "string"
+            }
+          },
+          "showParamaters": {
+            "desktop": {
+              "value": "no"
+            }
+          },
+          "filterParamContainer": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "include": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "exclude": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "showLabel": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "customLabel": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "showEmptyOptions": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "hideEmptyOptionsOnLoad": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "displayCurrentTermsOnly": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "hideFilterWhenEmpty": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "width": {
+            "desktop": {
+              "value": "et_flex_column_24_24"
+            }
+          },
+          "labelPaddingTop": {
+            "desktop": {
+              "value": "16px"
+            }
+          },
+          "filterItemPadding": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "filterItemMargin": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "filterLabelPadding": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "filterLabelMargin": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "filterOptionSpacing": {
+            "decoration": {
+              "spacing": {
+                "desktop": {
+                  "value": {
+                    "padding": {
+                      "top": "",
+                      "right": "",
+                      "bottom": "",
+                      "left": ""
+                    },
+                    "margin": {
+                      "top": "",
+                      "right": "",
+                      "bottom": "",
+                      "left": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "filterOptionLabelSpacing": {
+            "decoration": {
+              "spacing": {
+                "desktop": {
+                  "value": {
+                    "padding": {
+                      "top": "",
+                      "right": "",
+                      "bottom": "",
+                      "left": ""
+                    },
+                    "margin": {
+                      "top": "",
+                      "right": "",
+                      "bottom": "",
+                      "left": ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conditional" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "id": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "title": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "enable": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "relation": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "rules": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        }
+      }
+    },
+    "filterCount" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "enable": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "enableDuplication": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "distanceTop": {
+            "desktop": {
+              "value": "0px"
+            }
+          }
+        }
+      }
+    },
+    "search" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "typingDelay": {
+            "desktop": {
+              "value": "2000"
+            }
+          },
+          "placeholder": {
+            "desktop": {
+              "value": "Search..."
+            }
+          },
+          "makeNumber": {
+            "desktop": {
+              "value": "off"
+            }
+          }
+        }
+      }
+    },
+    "select" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "enableSelect2": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "firstOptionText": {
+            "desktop": {
+              "value": "-- Select Option --"
+            }
+          }
+        }
+      }
+    },
+    "swatch" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "enable": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "source": {
+            "desktop": {
+              "value": "woo"
+            }
+          },
+          "acfName": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "allImage": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "enableName": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "namePosition": {
+            "desktop": {
+              "value": "above"
+            }
+          },
+          "style": {
+            "desktop": {
+              "value": "circle"
+            }
+          },
+          "width": {
+            "desktop": {
+              "value": "40"
+            }
+          },
+          "height": {
+            "desktop": {
+              "value": "40"
+            }
+          },
+          "backgroundColor": {
+            "desktop": {
+              "value": "#ffffff"
+            }
+          },
+          "borderColor": {
+            "desktop": {
+              "value": "#000000"
+            }
+          },
+          "activeBackgroundColor": {
+            "desktop": {
+              "value": "#ffffff"
+            }
+          },
+          "activeBorderColor": {
+            "desktop": {
+              "value": "#00b8ff"
+            }
+          },
+          "borderWidth": {
+            "desktop": {
+              "value": "2"
+            }
+          },
+           "alignment": {
+              "desktop": {
+                  "value": "left"
+              }
+          }
+        }
+      }
+    },
+    "date" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "single": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "format": {
+            "desktop": {
+              "value": "MM/DD/YYYY"
+            }
+          },
+          "placeholder": {
+            "desktop": {
+              "value": "Pick a date or date range"
+            }
+          },
+          "disable": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "locale": {
+            "desktop": {
+                "value": "en-GB"
+            }
+          }
+        }
+      }
+    },
+    "rangePrimaryFont": {
+      "type": "object",
+      "selector": "{{selector}} .irs-from, {{selector}} .irs-to, {{selector}} .irs-single",
+      "default": {},
+      "styleProps": {
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rangeSecondaryFont": {
+      "type": "object",
+      "selector": "{{selector}} .irs-min, {{selector}} .irs-max",
+      "default": {},
+      "styleProps": {
+        "font": {
+          "important": {
+            "font": {
+              "desktop": {
+                "value": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "radioButtonText": {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_contact_field_radio label",
+      "default": {},
+      "styleProps": {}
+    },
+    "radioButtonTextChecked": {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_contact_field_radio input:checked ~ label",
+      "default": {},
+      "styleProps": {}
+    },
+    "countText": {
+      "type": "object",
+      "selector": "{{selector}} .radio-count",
+      "default": {},
+      "styleProps": {}
+    },
+    "range" : {
+      "type": "object",
+      "default": {
+        "advanced": {
+          "type": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "hideMinMaxLabels": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "hideFromToLabels": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "values": {
+            "desktop": {
+              "value": "default"
+            }
+          },
+          "fromNumber": {
+            "desktop": {
+              "value": "100"
+            }
+          },
+          "toNumber": {
+            "desktop": {
+              "value": "800"
+            }
+          },
+          "customValues": {
+            "desktop": {
+              "value": "0, 10, 100, 1000, 10000, 100000, 1000000"
+            }
+          },
+          "breakpointer": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "step": {
+            "desktop": {
+              "value": "1"
+            }
+          },
+          "appearance": {
+            "desktop": {
+              "value": "flat"
+            }
+          },
+          "primaryColor": {
+            "desktop": {
+              "value": "#2ea3f2"
+            }
+          },
+          "secondaryColor": {
+            "desktop": {
+              "value": "#efefef"
+            }
+          },
+          "prettify": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "prettifySeparator": {
+            "desktop": {
+              "value": " "
+            }
+          },
+          "prefix": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "suffix": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        }
+      }
+    },
+    "radio" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "deselectIncluded": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "style": {
+            "desktop": {
+              "value": "radio"
+            }
+          },
+          "radioDeselect": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "multipleRelation": {
+            "desktop": {
+              "value": "or"
+            }
+          },
+          "appearance": {
+            "desktop": {
+              "value": "normal"
+            }
+          },
+          "diviStyle": {
+            "desktop": {
+              "value": "radio"
+            }
+          },
+          "inline": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "gap": {
+            "desktop": {
+              "value": "20px"
+            }
+          },
+          "hideAll": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "allLabel": {
+            "desktop": {
+              "value": "All"
+            }
+          },
+          "limitHeight": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "maxHeight": {
+            "desktop": {
+              "value": "200"
+            }
+          },
+          "moreText": {
+            "desktop": {
+              "value": "Show More"
+            }
+          },
+          "lessText": {
+            "desktop": {
+              "value": "Show Less"
+            }
+          },
+          "moreIcon": {
+            "desktop": {
+              "value": "%%18%%"
+            }
+          },
+          "lessIcon": {
+            "desktop": {
+              "value": "%%17%%"
+            }
+          },
+          "iconSize": {
+            "desktop": {
+              "value": "15"
+            }
+          },
+          "iconPositionTop": {
+            "desktop": {
+              "value": "0"
+            }
+          },
+          "iconPositionRight": {
+            "desktop": {
+              "value": "-22"
+            }
+          },
+          "inputBackgroundColor": {
+            "desktop": {
+              "value": "#eee"
+            }
+          },
+          "inputCheckedBackgroundColor": {
+            "desktop": {
+              "value": "var(--gcid-primary-color)"
+            }
+          },
+          "inputCheckedTickColor": {
+            "desktop": {
+              "value": "#FFFFFF"
+            }
+          }
+        }
+      }
+    },
+    "price" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "minPrice": {
+            "desktop": {
+              "value": "store"
+            }
+          },
+          "maxPrice": {
+            "desktop": {
+              "value": "store"
+            }
+          }
+        }
+      }
+    },
+    "rating" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "backgroundColor": {
+            "desktop": {
+              "value": "#ccc"
+            }
+          },
+          "color": {
+            "desktop": {
+              "value": "var(--gcid-primary-color)"
+            }
+          },
+          "activeColor": {
+            "desktop": {
+              "value": "#f9fb41"
+            }
+          }
+        }
+      }
+    },
+    "postTypeFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "postTypes": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        }
+      }
+    },
+    "customMetaFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "name": {
+            "desktop": {
+              "value": ""
+            }
+          }
+        }
+      }
+    },
+    "acfFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "name": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "acfDatabaseQueryEnable": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "acfDatabaseTableMap": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "acfTableColumnMap": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "categorize": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "categorizeTaxonomy": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "categorizeShowAll": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "trueText": {
+            "desktop": {
+              "value": "Yes"
+            }
+          },
+          "falseText": {
+            "desktop": {
+              "value": "No"
+            }
+          }
+        }
+      }
+    },
+    "acfMapFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "name": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "radiusPlaceholder": {
+            "desktop": {
+              "value": "Enter Radius"
+            }
+          },
+          "radiusValue": {
+            "desktop": {
+              "value": "10"
+            }
+          },
+          "radiusUnit": {
+            "desktop": {
+              "value": "km"
+            }
+          },
+          "inline": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "dropdown": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "dropdownValues": {
+            "desktop": {
+              "value": "1,2,5,10,20,50,100"
+            }
+          }
+        }
+      }
+    },
+    "productAttributeFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "attribute": {
+            "desktop": {
+              "value": "none"
+            }
+          },
+          "swatches": {
+            "desktop": {
+              "value": "off"
+            }
+          }
+        }
+      }
+    },
+    "taxonomyFilter" : {
+      "type": "object",
+      "selector": "{{selector}} .et_pb_de_mach_search_posts_item",
+      "default": {
+        "advanced": {
+          "taxonomy": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "termOrder": {
+            "desktop": {
+              "value": "name"
+            }
+          },
+          "catDisplay": {
+            "desktop": {
+              "value": "all_cat_sub"
+            }
+          },
+          "catParentTerm": {
+            "desktop": {
+              "value": "all_cat_sub"
+            }
+          },
+          "disableHierarchical": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "subCatIdentification": {
+            "desktop": {
+              "value": "prefix"
+            }
+          },
+          "subCatIndent": {
+            "desktop": {
+              "value": "20"
+            }
+          },
+          "subCatPrefix": {
+            "desktop": {
+              "value": "--"
+            }
+          },
+          "collapsibleCategories": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "disableParentFilter": {
+            "desktop": {
+              "value": "on"
+            }
+          },
+          "subCatEnableAll": {
+            "desktop": {
+              "value": "off"
+            }
+          },
+          "catCollapseIcon": {
+            "desktop": {
+              "value": {
+                  "type": "fa",
+                  "unicode": "&#xf078;",
+                  "weight": "900"
+              }
+            }
+          },
+          "catCollapseCloseIcon": {
+            "desktop": {
+              "value": {
+                  "type": "fa",
+                  "unicode": "&#xf077;",
+                  "weight": "900"
+              }
+            }
+          },
+          "catCollapseIconFontSize": {
+            "desktop": {
+              "value": "16px"
+            }
+          },
+          "catCollapseIconColor": {
+            "desktop": {
+              "value": "#666"
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "selector": "{{selector}} .divi-filter-item",
+      "default": {
+        "decoration": {
+          "fieldBackgroundColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldTextColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldFocusBackgroundColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldFocusTextColor": {
+            "desktop": {
+              "value": ""
+            }
+          },
+          "fieldSpacing": {
+            "desktop": {
+              "value": {
+                "padding": {},
+                "margin": {}
+              }
+            }
+          },
+          "fieldFont": {}
+        }
+      }
+    }
+    },
+  "conversionCallback": "./conversionCallback.js",
+  "style": ["divi-ajax-filter-module-style"]
+}

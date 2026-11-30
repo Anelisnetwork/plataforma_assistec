@@ -1,0 +1,5285 @@
+# Copyright (C) 2024 Divi Engine
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Divi Ajax Filters 3.1.7.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/divi-ajax-filter\n"
+"POT-Creation-Date: 2024-04-16 09:49:29+00:00\n"
+"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Country: United States\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;"
+"_nx_noop:1,2,3c;esc_attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;"
+"esc_html_x:1,2c;\n"
+"X-Poedit-Basepath: ../\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-Bookmarks: \n"
+"X-Textdomain-Support: yes\n"
+"X-Generator: grunt-wp-i18n 1.0.3\n"
+
+#: includes/modules/FilterPosts/FilterPosts.php:485
+#: includes/modules/FilterPosts/FilterPosts.php:509
+#: includes/modules/FilterPosts/FilterPosts.php:529
+msgid "1"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:486
+#: includes/modules/FilterPosts/FilterPosts.php:510
+#: includes/modules/FilterPosts/FilterPosts.php:530
+msgid "2"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:487
+#: includes/modules/FilterPosts/FilterPosts.php:511
+#: includes/modules/FilterPosts/FilterPosts.php:531
+msgid "3"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:488
+#: includes/modules/FilterPosts/FilterPosts.php:512
+msgid "4"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:489
+#: includes/modules/FilterPosts/FilterPosts.php:513
+msgid "5"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:490
+#: includes/modules/FilterPosts/FilterPosts.php:514
+msgid "6"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:491
+msgid "7"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:492
+msgid "8"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:493
+msgid "9"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:494
+msgid "10"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:35
+msgid "Loop"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:41
+#: includes/modules/FilterPosts/FilterPosts.php:51
+#: includes/modules/MachineLoop/MachineLoop.php:27
+#: includes/modules/PostTitle/PostTitle.php:57
+#: includes/modules/Thumbnail/Thumbnail.php:55
+msgid "Main Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:44
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:94
+#: includes/modules/MachineLoop/MachineLoop.php:30
+msgid "Loop Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:48
+#: UPDATE/LoopModule/LoopModule.php:72
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:98
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:116
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:165
+#: includes/modules/MachineLoop/MachineLoop.php:34
+#: includes/modules/MachineLoop/MachineLoop.php:67
+msgid "General"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:51
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:101
+#: includes/modules/MachineLoop/MachineLoop.php:37
+msgid "Terms"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:54
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:104
+msgid "Terms on load Only"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:57
+#: includes/modules/MachineLoop/MachineLoop.php:43
+msgid "Sorting"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:62
+msgid "Ajax Loading Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:63
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:120
+#: includes/modules/MachineLoop/MachineLoop.php:48
+msgid "Element Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:64
+msgid "Map Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:65
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:121
+#: includes/modules/MachineLoop/MachineLoop.php:49
+msgid "Grid Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:66
+#: includes/modules/MachineLoop/MachineLoop.php:51
+msgid "Extra Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:68
+msgid "Template Options"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:75
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:171
+msgid "WooCommerce"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:84
+#: includes/modules/MachineLoop/MachineLoop.php:57
+msgid "Alignment"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:85
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:128
+#: includes/modules/FilterPosts/FilterPosts.php:60
+#: includes/modules/MachineLoop/MachineLoop.php:58
+#: includes/modules/PostTitle/PostTitle.php:64
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:82
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:94
+#: includes/modules/Thumbnail/Thumbnail.php:60
+msgid "Text"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:86
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:133
+#: includes/modules/MachineLoop/MachineLoop.php:59
+msgid "Overlay"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:97
+msgid "Templates - Title"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:110
+msgid "Templates - Excerpt"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:130
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:678
+#: includes/modules/MachineLoop/MachineLoop.php:1312
+msgid "Load More"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:149
+msgid "Templates - Add to Cart"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:171
+msgid "Templates - Box Shadow"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:201
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:472
+#: includes/modules/MachineLoop/MachineLoop.php:331
+#: includes/modules/MachineLoop/MachineLoop.php:2468
+#: includes/modules/MachineLoop/MachineLoop.php:2960
+msgid "Auto Detect"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:212
+msgid "Divi Blog module"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:213
+msgid "Listing"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:214
+msgid "Title image hover"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:218
+#: UPDATE/LoopModule/LoopModule.php:376 UPDATE/LoopModule/LoopModule.php:422
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:621
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:637
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:650
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:735
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:815
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:897
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:957
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:968
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:979
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:990
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1001
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1023
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1174
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1191
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1208
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1252
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1272
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1285
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1351
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1409
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1427
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1441
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1460
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1477
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1510
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1697
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1715
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1733
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1772
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1793
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1829
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1902
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2002
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2081
+#: includes/modules/FilterPosts/FilterPosts.php:336
+#: includes/modules/FilterPosts/FilterPosts.php:405
+#: includes/modules/FilterPosts/FilterPosts.php:429
+#: includes/modules/FilterPosts/FilterPosts.php:441
+#: includes/modules/FilterPosts/FilterPosts.php:457
+#: includes/modules/FilterPosts/FilterPosts.php:598
+#: includes/modules/FilterPosts/FilterPosts.php:634
+#: includes/modules/FilterPosts/FilterPosts.php:665
+#: includes/modules/FilterPosts/FilterPosts.php:725
+#: includes/modules/FilterPosts/FilterPosts.php:757
+#: includes/modules/MachineLoop/MachineLoop.php:554
+#: includes/modules/MachineLoop/MachineLoop.php:566
+#: includes/modules/MachineLoop/MachineLoop.php:577
+#: includes/modules/MachineLoop/MachineLoop.php:603
+#: includes/modules/MachineLoop/MachineLoop.php:638
+#: includes/modules/MachineLoop/MachineLoop.php:770
+#: includes/modules/MachineLoop/MachineLoop.php:784
+#: includes/modules/MachineLoop/MachineLoop.php:797
+#: includes/modules/MachineLoop/MachineLoop.php:1008
+#: includes/modules/MachineLoop/MachineLoop.php:1025
+#: includes/modules/MachineLoop/MachineLoop.php:1356
+#: includes/modules/MachineLoop/MachineLoop.php:1406
+#: includes/modules/MachineLoop/MachineLoop.php:1477
+#: includes/modules/MachineLoop/MachineLoop.php:1506
+#: includes/modules/MachineLoop/MachineLoop.php:1558
+#: includes/modules/MachineLoop/MachineLoop.php:1571
+#: includes/modules/MachineLoop/MachineLoop.php:1586
+#: includes/modules/MachineLoop/MachineLoop.php:1602
+#: includes/modules/MachineLoop/MachineLoop.php:1619
+#: includes/modules/MachineLoop/MachineLoop.php:1630
+#: includes/modules/MachineLoop/MachineLoop.php:1655
+#: includes/modules/MachineLoop/MachineLoop.php:1668
+#: includes/modules/MachineLoop/MachineLoop.php:1703
+#: includes/modules/MachineLoop/MachineLoop.php:1753
+#: includes/modules/MachineLoop/MachineLoop.php:1766
+#: includes/modules/MachineLoop/MachineLoop.php:1828
+#: includes/modules/MachineLoop/MachineLoop.php:2034
+#: includes/modules/MachineLoop/MachineLoop.php:2052
+#: includes/modules/MachineLoop/MachineLoop.php:2070
+#: includes/modules/MachineLoop/MachineLoop.php:2103
+#: includes/modules/MachineLoop/MachineLoop.php:2121
+#: includes/modules/MachineLoop/MachineLoop.php:2151
+#: includes/modules/MachineLoop/MachineLoop.php:2212
+#: includes/modules/MachineLoop/MachineLoop.php:2304
+#: includes/modules/PostTitle/PostTitle.php:243
+#: includes/modules/PostTitle/PostTitle.php:258
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:695
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:762
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:775
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:810
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:847
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:864
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:933
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1075
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1092
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1121
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1145
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1162
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1179
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1196
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1239
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1254
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1374
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1459
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1519
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1536
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1597
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1693
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1750
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1779
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1807
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2124
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2184
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2199
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2215
+#: includes/modules/Thumbnail/Thumbnail.php:239
+#: includes/modules/Thumbnail/Thumbnail.php:253
+#: includes/modules/Thumbnail/Thumbnail.php:266
+#: includes/modules/Thumbnail/Thumbnail.php:312
+#: includes/modules/Thumbnail/Thumbnail.php:325
+#: includes/modules/Thumbnail/Thumbnail.php:393
+#: includes/modules/Thumbnail/Thumbnail.php:409
+msgid "No"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:219
+#: includes/modules/MachineLoop/MachineLoop.php:355
+msgid "Related"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:226
+#: includes/modules/MachineLoop/MachineLoop.php:719
+msgid "Categories"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:227
+#: includes/modules/MachineLoop/MachineLoop.php:720
+msgid "Tags"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:228
+#: includes/modules/MachineLoop/MachineLoop.php:721
+msgid "Custom Taxonomy"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:232
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1039
+#: includes/modules/MachineLoop/MachineLoop.php:1113
+#: includes/modules/MachineLoop/MachineLoop.php:1240
+msgid "Date"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:233
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1041
+#: includes/modules/MachineLoop/MachineLoop.php:1114
+msgid "Relevance"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:234
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:199
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1040
+#: includes/modules/MachineLoop/MachineLoop.php:111
+#: includes/modules/MachineLoop/MachineLoop.php:1115
+#: includes/modules/MachineLoop/MachineLoop.php:1241
+#: includes/modules/PostTitle/PostTitle.php:74
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:195
+msgid "Title"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:235
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1043
+#: includes/modules/MachineLoop/MachineLoop.php:1116
+#: includes/modules/MachineLoop/MachineLoop.php:1242
+msgid "ID"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:236
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1044
+#: includes/modules/MachineLoop/MachineLoop.php:1117
+msgid "Random"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:237
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1045
+#: includes/modules/MachineLoop/MachineLoop.php:1118
+#: includes/modules/MachineLoop/MachineLoop.php:1243
+msgid "Menu Order"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:238
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1046
+#: includes/modules/MachineLoop/MachineLoop.php:1119
+#: includes/modules/MachineLoop/MachineLoop.php:1244
+msgid "Name"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:239
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1047
+#: includes/modules/MachineLoop/MachineLoop.php:1120
+#: includes/modules/MachineLoop/MachineLoop.php:1245
+msgid "Modified"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:240
+#: includes/modules/MachineLoop/MachineLoop.php:1123
+msgid "Linked Posts Order"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:247
+msgid "Divi Shop module"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:248
+msgid "Products simple"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:262
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:480
+msgid "Wishlist"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:270
+#: includes/modules/MachineLoop/MachineLoop.php:722
+msgid "Post Object"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:272
+msgid "Linked Post"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:275
+#: includes/modules/MachineLoop/MachineLoop.php:723
+#: includes/modules/MachineLoop/MachineLoop.php:1121
+#: includes/modules/MachineLoop/MachineLoop.php:1246
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1650
+msgid "ACF Field"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:276
+msgid "LACF Date Picker Field"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:279
+#: includes/modules/MachineLoop/MachineLoop.php:360
+msgid "Saved List (Machine Account)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:280
+#: includes/modules/MachineLoop/MachineLoop.php:361
+msgid "Current Users Posts"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:298
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:522
+#: includes/modules/MachineLoop/MachineLoop.php:403
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:657
+msgid "Post Type"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:306
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:529
+#: includes/modules/MachineLoop/MachineLoop.php:411
+msgid "Choose the post type you want to display"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:311
+msgid "Loop Content"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:315
+msgid "Loop template"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:316
+msgid "Custom loop layout"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:319
+msgid "Choose how you want the posts to be displayed."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:323
+msgid "Loop Template Style"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:328
+msgid ""
+"CWe have created some templates for you to use. These are not highly "
+"customisable but are great to get you going."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:333
+msgid "Custom Shortcode"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:338
+msgid ""
+"Advanced users, you can create a shortcode in your child theme and then "
+"define the shortcode name here. The content that you created will be used "
+"for each post. Note, we don't offer support in help coding the shortcode."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:342
+#: includes/modules/MachineLoop/MachineLoop.php:421
+#: includes/modules/MachineLoop/MachineLoop.php:479
+msgid "Custom Loop Layout"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:347
+msgid ""
+"Choose the layout you have created in the Divi Library for us to use for "
+"each post."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:351
+msgid "No Results Content"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:356
+msgid ""
+"If your archive loop returns no posts, you can choose a Divi Library Layout "
+"to be displayed or simple text which you can define below."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:359
+msgid "No Results Custom Text"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:364
+msgid "Enter in the text you want to display when there are no results."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:371
+msgid "Will Posts be Loaded/Filtered by Ajax (one per page only)?"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:375
+#: UPDATE/LoopModule/LoopModule.php:421
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:620
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:636
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:649
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:734
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:814
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:898
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:956
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:967
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:978
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:989
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1000
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1022
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1175
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1192
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1209
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1251
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1271
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1286
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1350
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1408
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1426
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1442
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1459
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1478
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1509
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1696
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1714
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1732
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1771
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1792
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1828
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1901
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2001
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2080
+#: includes/modules/FilterPosts/FilterPosts.php:335
+#: includes/modules/FilterPosts/FilterPosts.php:404
+#: includes/modules/FilterPosts/FilterPosts.php:428
+#: includes/modules/FilterPosts/FilterPosts.php:440
+#: includes/modules/FilterPosts/FilterPosts.php:456
+#: includes/modules/FilterPosts/FilterPosts.php:597
+#: includes/modules/FilterPosts/FilterPosts.php:633
+#: includes/modules/FilterPosts/FilterPosts.php:664
+#: includes/modules/FilterPosts/FilterPosts.php:724
+#: includes/modules/FilterPosts/FilterPosts.php:756
+#: includes/modules/MachineLoop/MachineLoop.php:553
+#: includes/modules/MachineLoop/MachineLoop.php:565
+#: includes/modules/MachineLoop/MachineLoop.php:576
+#: includes/modules/MachineLoop/MachineLoop.php:602
+#: includes/modules/MachineLoop/MachineLoop.php:637
+#: includes/modules/MachineLoop/MachineLoop.php:769
+#: includes/modules/MachineLoop/MachineLoop.php:783
+#: includes/modules/MachineLoop/MachineLoop.php:796
+#: includes/modules/MachineLoop/MachineLoop.php:1009
+#: includes/modules/MachineLoop/MachineLoop.php:1026
+#: includes/modules/MachineLoop/MachineLoop.php:1355
+#: includes/modules/MachineLoop/MachineLoop.php:1405
+#: includes/modules/MachineLoop/MachineLoop.php:1476
+#: includes/modules/MachineLoop/MachineLoop.php:1505
+#: includes/modules/MachineLoop/MachineLoop.php:1557
+#: includes/modules/MachineLoop/MachineLoop.php:1570
+#: includes/modules/MachineLoop/MachineLoop.php:1585
+#: includes/modules/MachineLoop/MachineLoop.php:1601
+#: includes/modules/MachineLoop/MachineLoop.php:1620
+#: includes/modules/MachineLoop/MachineLoop.php:1631
+#: includes/modules/MachineLoop/MachineLoop.php:1656
+#: includes/modules/MachineLoop/MachineLoop.php:1669
+#: includes/modules/MachineLoop/MachineLoop.php:1704
+#: includes/modules/MachineLoop/MachineLoop.php:1752
+#: includes/modules/MachineLoop/MachineLoop.php:1767
+#: includes/modules/MachineLoop/MachineLoop.php:1827
+#: includes/modules/MachineLoop/MachineLoop.php:2033
+#: includes/modules/MachineLoop/MachineLoop.php:2051
+#: includes/modules/MachineLoop/MachineLoop.php:2069
+#: includes/modules/MachineLoop/MachineLoop.php:2102
+#: includes/modules/MachineLoop/MachineLoop.php:2120
+#: includes/modules/MachineLoop/MachineLoop.php:2150
+#: includes/modules/MachineLoop/MachineLoop.php:2211
+#: includes/modules/MachineLoop/MachineLoop.php:2303
+#: includes/modules/PostTitle/PostTitle.php:242
+#: includes/modules/PostTitle/PostTitle.php:257
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:694
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:761
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:774
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:809
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:846
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:863
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:932
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1074
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1091
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1120
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1144
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1161
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1178
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1195
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1238
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1253
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1373
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1458
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1518
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1535
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1596
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1692
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1749
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1778
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1806
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2123
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2183
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2198
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2214
+#: includes/modules/Thumbnail/Thumbnail.php:238
+#: includes/modules/Thumbnail/Thumbnail.php:252
+#: includes/modules/Thumbnail/Thumbnail.php:265
+#: includes/modules/Thumbnail/Thumbnail.php:311
+#: includes/modules/Thumbnail/Thumbnail.php:324
+#: includes/modules/Thumbnail/Thumbnail.php:394
+#: includes/modules/Thumbnail/Thumbnail.php:408
+msgid "Yes"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:379
+msgid ""
+"If you are using ajax filter, load more, ajax pagination or infinite scroll "
+"- they can only be used in conjunction with one archive loop module. If you "
+"have more than one archive loop module on the page, make sure you enable "
+"this on the one you want to be changed. "
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:388
+#: includes/modules/MachineLoop/MachineLoop.php:613
+msgid "Post Status"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:391
+#: includes/modules/MachineLoop/MachineLoop.php:616
+msgid "Publish"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:392
+#: includes/modules/MachineLoop/MachineLoop.php:617
+msgid "Pending"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:393
+#: includes/modules/MachineLoop/MachineLoop.php:618
+msgid "Draft"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:394
+#: includes/modules/MachineLoop/MachineLoop.php:619
+msgid "Auto-draft"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:395
+#: includes/modules/MachineLoop/MachineLoop.php:620
+msgid "Future"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:396
+#: includes/modules/MachineLoop/MachineLoop.php:621
+msgid "Private"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:397
+#: includes/modules/MachineLoop/MachineLoop.php:622
+msgid "Inherit"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:401
+#: includes/modules/MachineLoop/MachineLoop.php:629
+msgid "Choose the status of the posts you want to show."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:406
+#: includes/modules/MachineLoop/MachineLoop.php:648
+msgid "Post Count"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:413
+#: includes/modules/MachineLoop/MachineLoop.php:655
+msgid "Choose how many posts you would like to display per page."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:418
+msgid "Include Current Post?"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:426
+msgid ""
+"If using this archive loop module on a single post, we will by default "
+"exclude the current post. If you want it to be included, enable this."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:432
+#: includes/modules/MachineLoop/MachineLoop.php:662
+msgid "Post Offset Number"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:438
+msgid ""
+"Choose how many posts you would like to skip. For example, if you have 2 "
+"here, we will skip the first 2 posts that are returned and start from the "
+"3rd. Note: This does not work with our ajax filter."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:447
+msgid ""
+"Choose if you want to show related or linked posts instead of the default. "
+"The default will either be the posts on the archive page or what is defined "
+"in the loop options. If you want to show posts that relate or are linked in "
+"some way to the current post, choose this. If you have BodyCommerce and want "
+"to show wishlists, choose this."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:453
+msgid "How are they Related?"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:458
+msgid ""
+"Choose how the posts are related. For example, if you want to show other "
+"posts that are in the same category, choose categories. If you want to show "
+"other posts that share the same ACF Post Object or specific posts chosen by "
+"the ACF Post Object, choose Post Object."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:464
+msgid "Related Categories Type"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:467
+#: UPDATE/LoopModule/LoopModule.php:496
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:476
+#: includes/modules/MachineLoop/MachineLoop.php:354
+#: includes/modules/MachineLoop/MachineLoop.php:752
+#: includes/modules/MachineLoop/MachineLoop.php:813
+#: includes/modules/MachineLoop/MachineLoop.php:1185
+#: includes/modules/Thumbnail/Thumbnail.php:192
+#: includes/modules/Thumbnail/Thumbnail.php:199
+#: includes/modules/Thumbnail/Thumbnail.php:205
+msgid "Default"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:468
+#: includes/modules/MachineLoop/MachineLoop.php:753
+msgid "Post Categories"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:475
+msgid ""
+"Choose what type of categories you are using. If you have used Divi Machine "
+"to make your custom post and categories, they will be “Custom Categories”. "
+"If you have coded your own custom post and make the categories to be shared "
+"with posts, choose “Post Categories”"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:481
+msgid "Related Categories to Exclude (ID comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:487
+msgid ""
+"Add a comma-separated list of the category IDs that you want to exclude from "
+"the related posts."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:493
+msgid "Related Tags Type"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:497
+#: includes/modules/MachineLoop/MachineLoop.php:814
+msgid "Post Tags"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:503
+msgid ""
+"Choose what type of tags you are using. If you have used Divi Machine to "
+"make your custom post and tags, they will be “Custom Tags”. If you have "
+"coded your own custom post and make the tags to be shared with posts, choose "
+"“Post Tags”"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:509
+msgid "Related Tags to Exclude (ID comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:515
+msgid ""
+"Add a comma-separated list of the tags IDs that you want to exclude from the "
+"related posts."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:520
+msgid "Related Taxonomy Slug"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:525
+msgid ""
+"Add the slug of the taxonomy that you want to use to show related posts."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:530
+msgid "How have you used your ACF Post Object?"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:533
+msgid "Specific posts were chosen by the user"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:534
+msgid "Divi Machine will find other posts that share the same post object"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:541
+#: includes/modules/MachineLoop/MachineLoop.php:804
+msgid ""
+"If you want to show specific posts based on the post object - enable this. "
+"If not, we will find other posts based on the post object."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:546
+msgid "Related Post Object ACF Field Name"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:552
+msgid ""
+"Specify the Post Object Field here. We will pull the data from the related "
+"post (post object field)."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:556
+#: includes/modules/MachineLoop/MachineLoop.php:687
+msgid "Choose saved type"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:562
+#: includes/modules/MachineLoop/MachineLoop.php:693
+msgid ""
+"Choose which saved type you want the icon to be for - you can change this in "
+"Machine Account settings."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:570
+msgid "Linked Post Object ACF Name"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:576
+msgid "Select the Post Object that you have used to link this post to another"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:583
+#: includes/modules/MachineLoop/MachineLoop.php:873
+msgid "Include Categories (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:588
+#: includes/modules/MachineLoop/MachineLoop.php:881
+msgid ""
+"Add a list of categories you want to include to show. This will remove all "
+"posts that dont have these categories. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:595
+#: includes/modules/MachineLoop/MachineLoop.php:903
+msgid "Exclude Categories (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:600
+#: includes/modules/MachineLoop/MachineLoop.php:911
+msgid ""
+"Add a list of categories you want to exclude to show. This will remove all "
+"posts that have these categories. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:606
+#: includes/modules/MachineLoop/MachineLoop.php:888
+msgid "Include Tags (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:614
+#: includes/modules/MachineLoop/MachineLoop.php:896
+msgid ""
+"Add a list of tags that you want to include to show. This will remove all "
+"posts that dont have these tags. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:621
+#: includes/modules/MachineLoop/MachineLoop.php:918
+msgid "Exclude tags (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:629
+#: includes/modules/MachineLoop/MachineLoop.php:926
+msgid ""
+"Add a list of tags you want to exclude to show. This will remove all posts "
+"that have these tags. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:632
+msgid "Exclude Specific Posts (ID Comma-Separated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:640
+msgid ""
+"Add a list of post IDs that you want to exclude from the loop (comma-"
+"seperated)."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:645
+msgid "Include Taxonomy"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:653
+msgid "Choose the taxonomy that you want to include in the loop."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:659
+msgid "Include Taxonomy Values (Slug Comma-Separated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:665
+msgid ""
+"Add a list of the values you want to include from your chosen taxonomy "
+"(comma-separated)."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:670
+#: includes/modules/MachineLoop/MachineLoop.php:973
+msgid "Include ACF Field"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:678
+msgid "Choose the ACF Field that you want to include in the loop."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:685
+msgid "Include ACF Field Value"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:691
+msgid ""
+"Add the value of the ACF Field that you want the posts to have to be "
+"included in the loop."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:697
+msgid "Include Categories on load Only (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:702
+msgid ""
+"Add a list of categories you want to show Only on load - not included in the "
+"ajax filters. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:708
+msgid "Include Tags on load Only (Slug comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:713
+msgid ""
+"Add a list of tags you want to show Only on load - not included in the ajax "
+"filters. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:718
+msgid "Include Taxonomy on load Only"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:726
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:876
+#: includes/modules/MachineLoop/MachineLoop.php:1080
+msgid "Choose the custom taxonomy that you want to include on load only"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:732
+msgid "Include Taxonomy Values on load Only (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:737
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:886
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:948
+#: includes/modules/MachineLoop/MachineLoop.php:968
+#: includes/modules/MachineLoop/MachineLoop.php:1095
+msgid ""
+"Add a list of values that you want to show - make sure to specify the custom "
+"taxonomy above, it will then show the posts that have the values here from "
+"that custom taxonomy. (comma-seperated)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:743
+msgid "Sort By"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:753
+msgid "Choose what the posts will be sorted by."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:759
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1070
+#: includes/modules/MachineLoop/MachineLoop.php:1110
+msgid "Sort Order"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:762
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1073
+#: includes/modules/MachineLoop/MachineLoop.php:1222
+#: includes/modules/MachineLoop/MachineLoop.php:1300
+msgid "Ascending"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:763
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1074
+#: includes/modules/MachineLoop/MachineLoop.php:1223
+#: includes/modules/MachineLoop/MachineLoop.php:1301
+msgid "Descending"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:769
+msgid "Choose the order in which the posts are sorted."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:774
+msgid "ACF Sort Field Name"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:780
+msgid "CChoose the ACF Field that you want to sort by."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:785
+#: includes/modules/MachineLoop/MachineLoop.php:1153
+msgid "ACF Field Value Type"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:794
+msgid ""
+"Choose what the value is for us to sort, is it text (string) or is it a "
+"number (numeric)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:799
+msgid "ACF Date Picker Field Name"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:805
+msgid "Choose the ACF date picker Field that you want to sort by."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:812
+msgid "Display Posts from"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:815
+msgid "Default (just sort by date)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:816
+msgid "Today only"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:817
+#: includes/modules/MachineLoop/MachineLoop.php:1187
+msgid "Today and in the future"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:818
+#: includes/modules/MachineLoop/MachineLoop.php:1188
+msgid "Today and next x days"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:819
+msgid "In the past"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:820
+#: includes/modules/MachineLoop/MachineLoop.php:1190
+msgid "Last 7 days (including today)"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:821
+#: includes/modules/MachineLoop/MachineLoop.php:1191
+msgid "Yesterday and past x days"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:825
+msgid ""
+"By default we will sort by the date, however if you want to extend things "
+"further and only show posts from today for example, you can do this here."
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:831
+#: includes/modules/MachineLoop/MachineLoop.php:1205
+msgid "x days"
+msgstr ""
+
+#: REMOVE WHEN UPDATE/LoopModule/LoopModule.php:841
+#: includes/modules/MachineLoop/MachineLoop.php:1212
+msgid "Set the number of days you want it to be."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Divi Engine"
+msgstr ""
+
+#: daf-page-settings.php:29
+msgid "Visual Builder"
+msgstr ""
+
+#: daf-page-settings.php:49
+msgid ""
+"Choose the type of post you'd like to display in the visual builder preview. "
+"Requires reload to take effect"
+msgstr ""
+
+#: includes/DiviFilterModules.php:125 includes/classes/init.class.php:48
+#: includes/modules/Thumbnail/Thumbnail.php:189
+msgid "Please select an ACF field"
+msgstr ""
+
+#: includes/ajaxcalls/post_ajax.php:3785
+msgid "Showing %d-%d of %d result"
+msgstr ""
+
+#: includes/classes/class.options.php:222
+#: includes/classes/class.options.php:323
+msgid ""
+"There was a problem connecting to diviengine.com. It seems our firewall "
+"blocked you from accessing our server. Please contact support with this Ray "
+"ID: "
+msgstr ""
+
+#: includes/classes/class.options.php:224
+#: includes/classes/class.options.php:325
+msgid "There was a problem connecting to "
+msgstr ""
+
+#: includes/classes/class.options.php:264
+msgid "There was a problem deactivating the licence: "
+msgstr ""
+
+#: includes/classes/class.options.php:292
+msgid "License Key can't be empty"
+msgstr ""
+
+#: includes/classes/class.options.php:353
+msgid "There was a problem activating the licence: "
+msgstr ""
+
+#: includes/classes/class.options.php:377
+#: includes/classes/class.options.php:427
+#: includes/classes/class.options.php:474
+msgid "Divi Ajax Filter Software License"
+msgstr ""
+
+#: includes/classes/class.options.php:389
+#: includes/classes/class.options.php:435
+msgid "License Key"
+msgstr ""
+
+#: includes/classes/class.options.php:394
+#: includes/classes/class.options.php:480
+msgid ""
+"Enter the License Key you got when bought this product. If you lost the key, "
+"you can always retrieve it from"
+msgstr ""
+
+#: includes/classes/class.options.php:394
+#: includes/classes/class.options.php:395
+#: includes/classes/class.options.php:480
+#: includes/classes/class.options.php:481
+msgid "My Account"
+msgstr ""
+
+#: includes/classes/class.options.php:395
+#: includes/classes/class.options.php:481
+msgid "More keys can be generate from"
+msgstr ""
+
+#: includes/classes/class.options.php:404
+msgid "Save"
+msgstr ""
+
+#: includes/classes/class.options.php:421
+#: includes/classes/class.options.php:472
+msgid "General Settings"
+msgstr ""
+
+#: includes/classes/class.options.php:450
+msgid "You can generate more keys from"
+msgstr ""
+
+#: includes/classes/class.options.php:478
+msgid "License Key Required"
+msgstr ""
+
+#: includes/classes/class.updater.php:74
+msgid "An error occour when try to identify the pluguin."
+msgstr ""
+
+#: includes/classes/class.updater.php:74 includes/classes/class.updater.php:80
+msgid "Try again"
+msgstr ""
+
+#: includes/classes/class.updater.php:80
+msgid "An Unexpected HTTP Error occurred during the API request."
+msgstr ""
+
+#: includes/daf-settings.php:123
+msgid "Divi Ajax Filter"
+msgstr ""
+
+#: includes/daf-settings.php:130
+msgid "Filter individual variation prices for price range filter?"
+msgstr ""
+
+#: includes/daf-settings.php:134
+msgid ""
+"If this is enabled, it will show the product if ANY of the variations are "
+"within the price range filter. If you want it so that it only shows the "
+"product if ALL of the variations are in the specified price range, disable "
+"this."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:44
+msgid "ARP Product Loop - Archive Pages"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:50
+msgid "Archive Loop - Divi Ajax Filter"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:92
+msgid "Module Options"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:112
+msgid "Loop Layout Options"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:122
+#: includes/modules/MachineLoop/MachineLoop.php:50
+msgid "Grid/List View Options"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:123
+#: includes/modules/MachineLoop/MachineLoop.php:52
+msgid "Loop Template Options"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:131
+msgid "Loading Animation"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:134
+msgid "Product"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:136
+msgid "Loop Template Font"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:161
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:575
+#: includes/modules/MachineLoop/MachineLoop.php:63
+msgid "Loop Template"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:168
+#: includes/modules/MachineLoop/MachineLoop.php:70
+msgid "Image Background"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:176
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:266
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:679
+#: includes/modules/MachineLoop/MachineLoop.php:75
+#: includes/modules/MachineLoop/MachineLoop.php:192
+#: includes/modules/MachineLoop/MachineLoop.php:1313
+msgid "Pagination"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:187
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:394
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:410
+#: includes/modules/MachineLoop/MachineLoop.php:60
+#: includes/modules/MachineLoop/MachineLoop.php:268
+#: includes/modules/MachineLoop/MachineLoop.php:289
+msgid "Grid/List View Button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:214
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1048
+msgid "Price"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:233
+#: includes/modules/MachineLoop/MachineLoop.php:126
+msgid "Excerpt"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:248
+msgid "Category Title"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:257
+msgid "Category Count"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:275
+#: includes/modules/MachineLoop/MachineLoop.php:201
+msgid "Active Pagination"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:285
+#: includes/modules/MachineLoop/MachineLoop.php:142
+msgid "Meta"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:302
+#: includes/modules/MachineLoop/MachineLoop.php:159
+msgid "Meta Links"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:319
+#: includes/modules/MachineLoop/MachineLoop.php:176
+msgid "Content Links"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:342
+#: includes/modules/MachineLoop/MachineLoop.php:237
+msgid "Button - Loop Template"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:356
+#: includes/modules/MachineLoop/MachineLoop.php:217
+msgid "Button - Load More"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:378
+msgid "Default Layout - Product Box Shadow"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:417
+msgid "Default Layout - Product"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:421
+msgid "Default Layout - Onsale"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:425
+#: includes/modules/MachineLoop/MachineLoop.php:297
+msgid "Default Layout - Image"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:429
+#: includes/modules/MachineLoop/MachineLoop.php:301
+msgid "Default Layout - Overlay"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:433
+#: includes/modules/MachineLoop/MachineLoop.php:305
+msgid "Default Layout - Title"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:437
+msgid "Default Layout - Rating"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:441
+msgid "Default Layout - Price"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:445
+msgid "Default Layout - Old Price"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:449
+msgid "Default Layout - Product Excerpt"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:453
+msgid "Default Layout - Add To Cart Button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:460
+msgid "9EtJRhTf9_o"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:461
+msgid "BodyCommcerce Product Page Template Guide"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:475
+msgid "Variable Products as Single Products"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:486
+#: includes/modules/MachineLoop/MachineLoop.php:369
+msgid "Divi Blog Style"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:487
+#: includes/modules/MachineLoop/MachineLoop.php:370
+msgid "Background Image"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:490
+#: includes/modules/MachineLoop/MachineLoop.php:373
+msgid "Divi Shop Style"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:492
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:681
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1957
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1970
+#: includes/modules/FilterPosts/FilterPosts.php:739
+#: includes/modules/MachineLoop/MachineLoop.php:1315
+#: includes/modules/MachineLoop/MachineLoop.php:2261
+#: includes/modules/MachineLoop/MachineLoop.php:2274
+msgid "None"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:494
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:514
+#: includes/modules/MachineLoop/MachineLoop.php:375
+msgid "Custom Template (Advanced Users or Developers)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:534
+msgid "Display Type"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:538
+msgid ""
+"Choose the display type, if you have wishlist enabled for example - it will "
+"appear here"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:543
+#: includes/modules/MachineLoop/MachineLoop.php:416
+msgid "Loop Style"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:554
+#: includes/modules/MachineLoop/MachineLoop.php:422
+#: includes/modules/MachineLoop/MachineLoop.php:445
+msgid "Loop Templates"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:555
+msgid "Custom Layout"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:556
+msgid "Shortcode (Advanced Users or Developers)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:558
+msgid ""
+"Choose the loop style you want, default will result in the normal "
+"WooCommerce style but if you want to create your own one using a loop layout "
+"created in the Divi Library, choose custom."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:563
+#: includes/modules/MachineLoop/MachineLoop.php:433
+msgid "Shortcode Name (without brackets)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:567
+#: includes/modules/MachineLoop/MachineLoop.php:437
+msgid "Enter the name of the shortcode you want to use."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:581
+msgid "Choose the pre-made template you want to use."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:589
+#: includes/modules/MachineLoop/MachineLoop.php:461
+msgid "Custom Loop Template"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:597
+#: includes/modules/MachineLoop/MachineLoop.php:469
+msgid "Choose the custom loop template you want to use."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:605
+msgid "Loop Layout"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:611
+msgid "Choose the layout you have made for each product in the loop."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:616
+#: includes/modules/MachineLoop/MachineLoop.php:549
+msgid "Is Main Loop?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:624
+#: includes/modules/MachineLoop/MachineLoop.php:557
+msgid ""
+"Choose if you want to make this loop as main loop on the page - the filter "
+"will affect this loop."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:632
+msgid "Show Default OrderBy Menu"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:640
+msgid "Show/Hide the sorting dropdown menu in the frontend."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:645
+msgid "Show Results Count"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:653
+msgid "Show/Hide products count."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:661
+msgid "Results Count Position"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:665
+#: includes/modules/MachineLoop/MachineLoop.php:1336
+msgid "Top"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:666
+#: includes/modules/MachineLoop/MachineLoop.php:1335
+msgid "Bottom"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:669
+msgid "Select the position of the products count related with Product Loop."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:674
+#: includes/modules/MachineLoop/MachineLoop.php:1308
+msgid "Choose how to display load more posts"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:680
+#: includes/modules/MachineLoop/MachineLoop.php:1314
+msgid "Infinite Scroll"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:696
+#: includes/modules/MachineLoop/MachineLoop.php:1382
+msgid "Load More Text"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:700
+#: includes/modules/MachineLoop/MachineLoop.php:1389
+msgid "Add the text for the load more button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:705
+#: includes/modules/MachineLoop/MachineLoop.php:1394
+msgid "Load More Loading Text"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:713
+#: includes/modules/MachineLoop/MachineLoop.php:1398
+msgid "Add the text for the load more button when it is loading"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:718
+msgid "Load More Button Alignment"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:721
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:786
+#: includes/modules/FilterPosts/FilterPosts.php:695
+#: includes/modules/FilterPosts/FilterPosts.php:740
+#: includes/modules/MachineLoop/MachineLoop.php:1427
+#: includes/modules/MachineLoop/MachineLoop.php:1905
+msgid "Left"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:722
+msgid "Center"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:723
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:787
+#: includes/modules/FilterPosts/FilterPosts.php:696
+#: includes/modules/FilterPosts/FilterPosts.php:741
+#: includes/modules/MachineLoop/MachineLoop.php:1428
+#: includes/modules/MachineLoop/MachineLoop.php:1906
+msgid "Right"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:727
+msgid "Set the position of the Load More Button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:730
+#: includes/modules/MachineLoop/MachineLoop.php:1351
+msgid "Scroll to Top After Ajax Update"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:745
+#: includes/modules/MachineLoop/MachineLoop.php:1360
+msgid ""
+"If you want to scroll to a section after the update of the ajax filter, "
+"enable this."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:752
+#: includes/modules/MachineLoop/MachineLoop.php:1367
+msgid "Fine Tune the position"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:770
+#: includes/modules/MachineLoop/MachineLoop.php:1888
+msgid "Default State"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:773
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1222
+#: includes/modules/MachineLoop/MachineLoop.php:1891
+msgid "List"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:774
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1221
+#: includes/modules/MachineLoop/MachineLoop.php:1714
+#: includes/modules/MachineLoop/MachineLoop.php:1892
+msgid "Grid"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:777
+#: includes/modules/MachineLoop/MachineLoop.php:1895
+msgid ""
+"Set the default state for the grid/list. Unless they have changed this so it "
+"stores the state they want, it will revert to this setting."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:783
+#: includes/modules/MachineLoop/MachineLoop.php:1902
+msgid "Position"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:790
+#: includes/modules/MachineLoop/MachineLoop.php:1909
+msgid "Set the position of the grid/list."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:796
+#: includes/modules/MachineLoop/MachineLoop.php:1916
+msgid "Cookie Time"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:805
+#: includes/modules/MachineLoop/MachineLoop.php:1925
+msgid "Set the time in days for the cookie to be stored."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:810
+msgid "Disable products when category has child categories?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:819
+msgid ""
+"Only works on categories. If you are on a category page and the category has "
+"sub-categories, you can disable the products to be shown with this setting."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:825
+msgid "Posts Count"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:828
+msgid ""
+"Choose how many posts you would like to display per page. Divi sometimes "
+"overrides this. To set it go to Divi > Theme Options and change the value "
+"\"Number of Products displayed on WooCommerce archive pages\""
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:832
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1049
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7146
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7198
+msgid "Stock Status"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:836
+msgid "Please Select"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:837
+msgid "In Stock"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:838
+msgid "Out of Stock"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:839
+msgid "On Backorder"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:843
+msgid "Select the stock status of the product."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:851
+#: includes/modules/MachineLoop/MachineLoop.php:1043
+msgid "Include Categories on load ONLY (Slug comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:853
+#: includes/modules/MachineLoop/MachineLoop.php:1051
+msgid ""
+"Add a list of categories you want to show ONLY on load - not included in the "
+"ajax filters. (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:861
+#: includes/modules/MachineLoop/MachineLoop.php:1058
+msgid "Include Tags on load ONLY (Slug comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:863
+#: includes/modules/MachineLoop/MachineLoop.php:1066
+msgid ""
+"Add a list of tags you want to show ONLY on load - not included in the ajax "
+"filters. (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:870
+#: includes/modules/MachineLoop/MachineLoop.php:1072
+msgid "Include Custom Taxonomy on load ONLY"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:884
+#: includes/modules/MachineLoop/MachineLoop.php:1087
+msgid "Include Custom Taxonomy Values on load ONLY (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:894
+msgid "Define Custom Terms?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:912
+msgid ""
+"Enable this to create your own query, you can set the post number and to "
+"include products with specific tags only."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:917
+msgid "Include Categories"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:920
+msgid ""
+"Add a list of categories that you ONLY want to show. This will remove all "
+"products that dont have these. (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:925
+msgid "Include Tags"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:928
+msgid ""
+"Add a list of tags that you ONLY want to show. This will remove all products "
+"that dont have these tags. (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:933
+#: includes/modules/MachineLoop/MachineLoop.php:944
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:638
+msgid "Choose Your Taxonomy"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:940
+#: includes/modules/MachineLoop/MachineLoop.php:953
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:644
+msgid "Choose the custom taxonomy that you have made and want to filter"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:946
+msgid "Include Custom Taxonomy (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:953
+msgid "Display featured products?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:964
+msgid "Display Most Popular products?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:975
+msgid "Display On Sale products?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:986
+msgid "Out of Stock products only?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:997
+msgid "New products only?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1011
+msgid "Number of days"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1014
+msgid "Define the number of days you want to show the products"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1019
+msgid "Show Hidden Products?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1036
+msgid "What do you want to sort your products by?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1042
+msgid "Popularity"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1050
+msgid "Custom Meta"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1054
+msgid "Choose what you want to sort the product by."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1060
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:669
+msgid "Custom Meta Name"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1065
+msgid "Define the name of the custom meta you want to sort by."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1078
+#: includes/modules/MachineLoop/MachineLoop.php:1135
+#: includes/modules/MachineLoop/MachineLoop.php:1198
+msgid "Choose the sort order of the products."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1085
+msgid "Exclude Categories (comma-seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1090
+msgid ""
+"Add a list of category slugs that you want to exclude from show. (comma-"
+"seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1094
+msgid "Exclude Products"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1099
+msgid ""
+"Add a list of product ids that you want to exclude from show. (comma-"
+"seperated)"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1104
+#: includes/modules/MachineLoop/MachineLoop.php:494
+msgid "Filter/Infinite Scroll Icon Animation"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1107
+#: includes/modules/MachineLoop/MachineLoop.php:497
+msgid "Three Lines Vertical"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1108
+#: includes/modules/MachineLoop/MachineLoop.php:498
+msgid "Three Lines Horizontal"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1109
+#: includes/modules/MachineLoop/MachineLoop.php:499
+msgid "Three Dots Bouncing"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1110
+#: includes/modules/MachineLoop/MachineLoop.php:500
+msgid "Donut"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1111
+#: includes/modules/MachineLoop/MachineLoop.php:501
+msgid "Donut Multiple"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1112
+#: includes/modules/MachineLoop/MachineLoop.php:502
+msgid "Ripple"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1116
+#: includes/modules/MachineLoop/MachineLoop.php:506
+msgid "Choose the animation style for when loading the posts"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1119
+msgid "Ajax Filter Animation Icon Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1120
+#: includes/modules/MachineLoop/MachineLoop.php:510
+msgid "Define the color of the animation you choose above."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1128
+msgid "Ajax Filter Background Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1129
+#: includes/modules/MachineLoop/MachineLoop.php:518
+msgid "Define the color of the background when it is loading."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1158
+msgid "No Results Layout"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1163
+msgid "Choose the layout you want to appear when there are no products."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1171
+msgid "Hide non purchasable products?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1183
+msgid "If you want to hide non purchasable products, enable this."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1188
+msgid "Link each layout to post/product"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1200
+msgid ""
+"Enable this if you want to link each loop layout to the product. For example "
+"if you want the whole \"grid card\" to link to the product page. NB: You "
+"need to have no other links on the loop layout so do not link the image or "
+"the title to the product page."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1205
+#: includes/modules/MachineLoop/MachineLoop.php:1652
+msgid "Open in New Tab?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1212
+#: includes/modules/MachineLoop/MachineLoop.php:1661
+msgid "Enable this if you want it to open in a new tab."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1217
+#: includes/modules/MachineLoop/MachineLoop.php:1711
+msgid "Grid Style"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1223
+#: includes/modules/MachineLoop/MachineLoop.php:1716
+msgid "Grid / List View Switch"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1224
+#: includes/modules/MachineLoop/MachineLoop.php:1715
+msgid "Masonry"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1226
+msgid "Choose if you want it displayed as a list or a grid layout"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1230
+#: includes/modules/MachineLoop/MachineLoop.php:1729
+msgid "Masonry Ajax Filter Buffer"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1244
+#: includes/modules/MachineLoop/MachineLoop.php:1742
+msgid ""
+"When using masonry, after ajax we need to re-sort the posts and create the "
+"masonry. Depending on your site you might need to increase this to run our "
+"code after the posts are loaded."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1247
+#: includes/modules/MachineLoop/MachineLoop.php:1745
+msgid "Equal Height Grid Cards"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1262
+#: includes/modules/MachineLoop/MachineLoop.php:1755
+msgid ""
+"Enable this if you have the grid layout and want all your cards to be the "
+"same height."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1267
+msgid "Equal Height  on mobile?"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1276
+msgid ""
+"We will disable equal height on mobile. If you want it to stay, enable this.."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1281
+#: includes/modules/MachineLoop/MachineLoop.php:1760
+msgid "Align last module at the bottom"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1288
+#: includes/modules/MachineLoop/MachineLoop.php:1769
+msgid ""
+"Enable this to align the last module (probably the add to cart) at the "
+"bottom. Works well when using the equal height."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1292
+#: includes/modules/MachineLoop/MachineLoop.php:1773
+msgid "Grid Columns"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1297
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1317
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1335
+#: includes/modules/MachineLoop/MachineLoop.php:1779
+#: includes/modules/MachineLoop/MachineLoop.php:1798
+#: includes/modules/MachineLoop/MachineLoop.php:1815
+msgid "Two"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1298
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1318
+#: includes/modules/MachineLoop/MachineLoop.php:1780
+#: includes/modules/MachineLoop/MachineLoop.php:1799
+msgid "Three"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1299
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1319
+#: includes/modules/MachineLoop/MachineLoop.php:1781
+#: includes/modules/MachineLoop/MachineLoop.php:1800
+msgid "Four"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1300
+#: includes/modules/MachineLoop/MachineLoop.php:1782
+msgid "Five"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1301
+#: includes/modules/MachineLoop/MachineLoop.php:1783
+msgid "Six"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1307
+#: includes/modules/MachineLoop/MachineLoop.php:1788
+msgid "How many columns do you want to see"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1311
+#: includes/modules/MachineLoop/MachineLoop.php:1792
+msgid "Tablet Grid Columns"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1316
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1334
+#: includes/modules/MachineLoop/MachineLoop.php:1778
+#: includes/modules/MachineLoop/MachineLoop.php:1797
+#: includes/modules/MachineLoop/MachineLoop.php:1814
+msgid "One"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1325
+#: includes/modules/MachineLoop/MachineLoop.php:1805
+msgid "How many columns do you want to see on tablet"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1329
+#: includes/modules/MachineLoop/MachineLoop.php:1809
+msgid "Mobile Grid Columns"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1341
+#: includes/modules/MachineLoop/MachineLoop.php:1820
+msgid "How many columns do you want to see on mobile"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1346
+#: includes/modules/MachineLoop/MachineLoop.php:1823
+msgid "Custom Gutter Gaps"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1353
+#: includes/modules/MachineLoop/MachineLoop.php:1830
+msgid "Enable this if you want custom gutter gaps for row and columns."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1365
+#: includes/modules/MachineLoop/MachineLoop.php:1839
+msgid "Gutter Row Gap"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1366
+#: includes/modules/MachineLoop/MachineLoop.php:1840
+msgid "Set the distance between each grid item vertically."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1384
+#: includes/modules/MachineLoop/MachineLoop.php:1858
+msgid "Gutter Column Gap"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1385
+#: includes/modules/MachineLoop/MachineLoop.php:1859
+msgid "Set the distance between each grid item horizontally."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1404
+msgid "Show Rating"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1422
+msgid "Show Price"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1437
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1849
+#: includes/modules/MachineLoop/MachineLoop.php:2168
+msgid "Show Excerpt"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1455
+msgid "Show Excerpt in List View Only"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1470
+msgid "Show product short description on product loop when on list view"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1473
+msgid "Show Add To Cart Button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1491
+msgid "Sale Badge Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1499
+msgid "Rating Stars Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1506
+msgid "Use Overlay"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1526
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1627
+#: includes/modules/MachineLoop/MachineLoop.php:1956
+msgid "Icon Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1538
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2041
+#: includes/modules/MachineLoop/MachineLoop.php:2346
+msgid "Overlay Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1550
+msgid "Icon Picker"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1566
+msgid "Product Background"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1573
+msgid "Product Padding"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1580
+#: includes/modules/MachineLoop/MachineLoop.php:2380
+msgid "Pagination Background"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1581
+#: includes/modules/MachineLoop/MachineLoop.php:2381
+msgid "Define the background color of the pagination item."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1591
+#: includes/modules/MachineLoop/MachineLoop.php:2391
+msgid "Active Pagination Background"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1592
+#: includes/modules/MachineLoop/MachineLoop.php:2392
+msgid "Define the background color of the active pagination item."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1603
+#: includes/modules/MachineLoop/MachineLoop.php:1930
+msgid "Grid View Icon"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1615
+#: includes/modules/MachineLoop/MachineLoop.php:1943
+msgid "List View Icon"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1635
+#: includes/modules/MachineLoop/MachineLoop.php:1965
+msgid "Hover Icon Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1643
+#: includes/modules/MachineLoop/MachineLoop.php:1974
+msgid "Active Icon Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1651
+#: includes/modules/MachineLoop/MachineLoop.php:1983
+msgid "Icon Background Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1659
+#: includes/modules/MachineLoop/MachineLoop.php:1992
+msgid "Hover Icon Background Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1667
+#: includes/modules/MachineLoop/MachineLoop.php:2001
+msgid "Active Icon Background Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1675
+#: includes/modules/MachineLoop/MachineLoop.php:2010
+msgid "Icon Padding"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1683
+#: includes/modules/MachineLoop/MachineLoop.php:2019
+msgid "Icon Margin"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1692
+#: includes/modules/MachineLoop/MachineLoop.php:2029
+msgid "Enable Overlay"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1710
+#: includes/modules/MachineLoop/MachineLoop.php:2047
+msgid "Show Featured Image"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1728
+#: includes/modules/MachineLoop/MachineLoop.php:2065
+msgid "Show Read More Button"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1749
+#: includes/modules/MachineLoop/MachineLoop.php:2083
+msgid "Read More Text"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1752
+#: includes/modules/MachineLoop/MachineLoop.php:2086
+msgid "Read More"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1767
+#: includes/modules/MachineLoop/MachineLoop.php:2098
+msgid "Show Author"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1788
+#: includes/modules/MachineLoop/MachineLoop.php:2116
+msgid "Show Date"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1809
+#: includes/modules/MachineLoop/MachineLoop.php:2134
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:874
+msgid "Date Format"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1824
+#: includes/modules/MachineLoop/MachineLoop.php:2146
+msgid "Show Categories"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1845
+#: includes/modules/MachineLoop/MachineLoop.php:2164
+msgid "Content Length"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1850
+#: includes/modules/MachineLoop/MachineLoop.php:2169
+msgid "Show Content"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1851
+#: includes/modules/MachineLoop/MachineLoop.php:2170
+msgid "No Content"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1853
+#: includes/modules/MachineLoop/MachineLoop.php:2172
+msgid ""
+"Showing the full content will not truncate your posts on the index page. "
+"Showing the excerpt will only display your excerpt text."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1865
+#: includes/modules/MachineLoop/MachineLoop.php:2181
+msgid "Excerpt Length"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1871
+#: includes/modules/MachineLoop/MachineLoop.php:2187
+msgid "Enter the number of words you would like to show in the excerpt."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1881
+#: includes/modules/MachineLoop/MachineLoop.php:2194
+msgid "Excerpt More Text"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1887
+#: includes/modules/MachineLoop/MachineLoop.php:2200
+msgid "Enter the text you would like to show at the end of the excerpt."
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1897
+#: includes/modules/MachineLoop/MachineLoop.php:2207
+msgid "Show Comment Count"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1918
+#: includes/modules/MachineLoop/MachineLoop.php:2225
+msgid "Meta Separator"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1936
+#: includes/modules/MachineLoop/MachineLoop.php:2240
+msgid "Post Content Visibility"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1940
+#: includes/modules/MachineLoop/MachineLoop.php:2244
+msgid "Show on Hover"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1941
+#: includes/modules/MachineLoop/MachineLoop.php:2245
+msgid "Always Show"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1942
+#: includes/modules/MachineLoop/MachineLoop.php:2246
+msgid "Never Show"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1953
+#: includes/modules/MachineLoop/MachineLoop.php:2257
+msgid "Image Hover Animation"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1958
+#: includes/modules/MachineLoop/MachineLoop.php:2262
+msgid "Zoom In"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1966
+#: includes/modules/MachineLoop/MachineLoop.php:2270
+msgid "Content Alignment"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1971
+#: includes/modules/MachineLoop/MachineLoop.php:2275
+msgid "Center Center"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1982
+#: includes/modules/MachineLoop/MachineLoop.php:2286
+msgid "Color Theme"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1986
+#: includes/modules/MachineLoop/MachineLoop.php:2290
+msgid "Light"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1987
+#: includes/modules/MachineLoop/MachineLoop.php:2291
+msgid "Dark"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:1997
+#: includes/modules/MachineLoop/MachineLoop.php:2299
+msgid "Same Height"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2011
+#: includes/modules/MachineLoop/MachineLoop.php:2316
+msgid "Min Height"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2026
+#: includes/modules/MachineLoop/MachineLoop.php:2331
+msgid "Max Height"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2052
+#: includes/modules/MachineLoop/MachineLoop.php:2355
+msgid "Loop Item Background Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2060
+#: includes/modules/MachineLoop/MachineLoop.php:2364
+msgid "Item Separator Color"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2068
+#: includes/modules/MachineLoop/MachineLoop.php:2373
+msgid "Content Padding"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2076
+msgid "Show Variations"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:2089
+msgid "Show variations on product loop"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4682
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4972
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:5964
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6077
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6143
+msgid "Showing the single result"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4684
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4974
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:5966
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6079
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6145
+msgid "Showing all %d result"
+msgid_plural "Showing all %d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:28
+msgid "Filter Posts - Divi Machine"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:33
+msgid "ARP Filter Posts - Archive Pages"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:38
+msgid "Filter Posts - Divi Ajax Filter"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:46
+#: includes/modules/FilterPosts/FilterPosts.php:54
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:45
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:51
+msgid "Filter Item"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:52
+msgid "Layout Options"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:53
+msgid "Mobile Options"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:55
+msgid "Toggle Appearance"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:69
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:180
+msgid "Item"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:88
+msgid "Filter Heading"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:108
+msgid "All Buttons"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:128
+msgid "Search Button"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:148
+msgid "Reset Filter"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:166
+msgid "Filter Parameters"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:186
+msgid "Mobile Toggle Button"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:207
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:358
+msgid "Fields"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:271
+msgid "Filter Item Box Shadow"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:291
+msgid "How to Add a Filter Field"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:295
+msgid "Cómo mostrar los parámetros de filtrado"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:299
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:88
+msgid "Conditional Logic"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:303
+msgid "Category Options"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:316
+msgid "Filter update method"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:319
+msgid "On button click"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:320
+msgid "On change"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:328
+msgid ""
+"Select when you want the filter to be triggered. This setting allows you to "
+"determine whether the filter updates automatically as soon as a user selects "
+"a new filter option (On change), or if a manual button click is required to "
+"apply the selected filters (On button click)."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:331
+msgid "Scroll to section after Ajax update"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:339
+msgid ""
+" Enable this setting to automatically scroll to a specific section of your "
+"website after an Ajax filter is applied. This can help users quickly find "
+"relevant content and improve the overall user experience."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:349
+msgid "Scroll-to device type"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:352
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1473
+msgid "All"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:353
+msgid "Desktop"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:354
+msgid "Tablet & Mobile"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:355
+msgid "Mobile"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:359
+msgid ""
+"Select when to enable the scroll-to functionality after an Ajax filter "
+"update. This setting allows you to specify which devices should display the "
+"scroll-to feature, including all devices, desktop-only, tablet and mobile "
+"devices, or mobile-only devices."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:364
+msgid "Choose where to scroll after an Ajax filter update."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:367
+msgid "Top of posts"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:368
+msgid "Top of orderby"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:369
+msgid "Top of filters"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:373
+msgid ""
+"Select where you want to scroll to after an Ajax filter update. This setting "
+"allows you to specify the exact location of the page where the user should "
+"be scrolled to after the filters are applied. Choose from the options \"Top "
+"of posts\" to scroll to the top of the filtered posts, \"Top of orderby\" to "
+"scroll to the top of the order-by section, or \"Top of filters\" to scroll "
+"to the top of the filters section."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:377
+msgid "Scroll-to position adjustment"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:388
+msgid ""
+"Use this setting to fine-tune the scroll-to position after an Ajax filter "
+"update. This setting allows you to specify the exact number of pixels to "
+"scroll up or down from the default scroll-to position. For example, if you "
+"want to scroll to a position 50 pixels above the default scroll-to position, "
+"enter \"-50\" in the field."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:392
+msgid "Filter button label"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:395
+msgid "Search"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:397
+msgid ""
+"Customize the label of the filter button text. This setting allows you to "
+"choose the text that will be displayed on the filter button. Choose a label "
+"that is clear and descriptive to help users understand the purpose of the "
+"button."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:400
+msgid "Display filter and reset buttons side-by-side"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:409
+msgid ""
+"Enable this setting to display the filter and reset buttons next to each "
+"other on the page. When this setting is active, both buttons will appear "
+"side-by-side, allowing users to quickly access both options without having "
+"to scroll or search for them."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:414
+msgid "Reset button label"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:417
+msgid "Reset"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:418
+msgid ""
+"Customize the label of the reset button text. This setting allows you to "
+"choose the text that will be displayed on the reset button. Choose a label "
+"that is clear and descriptive to help users understand the purpose of the "
+"button."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:424
+msgid "Enable Select2 for specific select options"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:432
+msgid ""
+"Enable this setting to use Select2 on one or more of the select options in "
+"your filter. This will enqueue the Select2 JavaScript and CSS files to "
+"enable the Select2 functionality. Select2 provides enhanced dropdown "
+"functionality, including search, pagination, and customizable styling. Note "
+"that this setting must be enabled for each child filter item that requires "
+"Select2."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:436
+msgid "Update filter count and empty options for clicked item"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:447
+msgid ""
+"Enable this setting to update the filter count and empty options for the "
+"currently clicked filter item. When this setting is enabled, the filter "
+"count and empty options will update for all filter items on the page. "
+"However, if this setting is disabled, the filter count and empty options "
+"will update for all filter items except the currently clicked filter item. "
+"This provides a more targeted update for the clicked filter item and "
+"improves the user experience by preventing the clicked filter items from "
+"being affected unnecessarily."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:452
+msgid "Synchronize filter items"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:460
+msgid ""
+"Enable this setting to synchronize the filter items across all filters on "
+"the page. When this setting is enabled, the filter items will be "
+"synchronized across all filters on the page. This means that when a user "
+"selects a filter item in one filter, the same filter item will be selected "
+"in all other filters on the page. This setting is useful when you want to "
+"ensure that the same filter items are selected across all filters on the "
+"page."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:465
+msgid "Filter Location"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:468
+msgid "Side Columm"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:469
+msgid "Fullwidth Column"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:477
+msgid ""
+"Choose where you are placing the filter, this will change the appearance and "
+"the settings in the design tab"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:481
+msgid "Number of Columns Desktop"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:484
+#: includes/modules/FilterPosts/FilterPosts.php:508
+#: includes/modules/FilterPosts/FilterPosts.php:528
+msgid "Auto"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:501
+#: includes/modules/FilterPosts/FilterPosts.php:521
+#: includes/modules/FilterPosts/FilterPosts.php:538
+msgid ""
+"We will evenly divide the space between the number of filters unless you "
+"specify the number here."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:505
+msgid "Number of Columns Tablet"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:525
+msgid "Number of Columns Mobile"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:541
+msgid "Column Min Width"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:554
+#: includes/modules/FilterPosts/FilterPosts.php:570
+msgid "Set the gap between the columns."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:557
+msgid "Gap Between Columns"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:574
+msgid "Filter Style"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:577
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1628
+msgid "Normal"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:578
+msgid "Toggle"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:579
+msgid "Slide"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:590
+msgid "Choose the appearance style of your filters"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:594
+msgid "Toggle Whole Filter?"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:605
+#: includes/modules/FilterPosts/FilterPosts.php:701
+msgid "Enable this when you want to show your filters by toggle."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:609
+msgid "Mobile Toggle Style"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:612
+msgid "Button"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:626
+msgid ""
+"Choose the type of Toggle style you want - how the visitor will open to see "
+"the filters."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:630
+msgid "Auto-Close Toggle on Filter"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:639
+msgid ""
+"Enable this if you want the filter to auto-close when making a selection."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:643
+msgid "Filter Toggle Button Text"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:648
+#: includes/modules/FilterPosts/FilterPosts.php:657
+msgid ""
+"Choose the name of the button that when they press it will toggle the filter"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:652
+msgid "Filter Toggle Button Text(Hide)"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:661
+msgid "Toggle Individual Filters?"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:669
+msgid "Enable this when you want to enable toggles for each filter on mobile."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:673
+msgid "Filter Toggle Icon"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:679
+msgid "Choose the icon you want to use to slide the filter."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:684
+msgid "Filter Toggle Icon Color"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:686
+msgid "Here you can define a custom color for your icon."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:692
+msgid "Sticky Toggle Position"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:705
+msgid "Slide Toggle Button"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:709
+msgid ""
+"Input the ID of the html element to slide filter module when it is clicked."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:713
+msgid "Button Hide Filter Text"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:715
+msgid "Hide Filter"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:717
+msgid ""
+"Input the text of the slide toggler button to close filter module when it is "
+"opened."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:721
+msgid "Hide Reset Button?"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:732
+msgid "If you want to hide the reset button, enable this."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:736
+msgid "Align Reset Button"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:750
+msgid ""
+"Select this option if you want to align the reset button with search button."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:753
+msgid "Show Reset button only after filter change?"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:761
+msgid ""
+"If you want the reset button to only show when they make a change to the "
+"filters, enable this."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:765
+msgid "Filter Item From Top"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:779
+msgid "Filter Item Background Color"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:783
+msgid "This will change the fill color for the filter item background."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:787
+msgid "Filter Item Padding Top"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:801
+msgid "Filter Item Padding Right"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:815
+msgid "Filter Item Padding Bottom"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:829
+msgid "Filter Item Padding Left"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:843
+msgid "Toggle Icon"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:849
+msgid "Choose the icon to open the toggle."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:856
+msgid "Toggle Close Icon"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:863
+msgid "Choose the icon to close the toggle."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:869
+msgid "Toggle dropdown padding"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:883
+msgid "Set the padding of the toggle drop down box."
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:886
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2262
+msgid "Space Above Item"
+msgstr ""
+
+#: includes/modules/FilterPosts/FilterPosts.php:891
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2267
+msgid "This will adjust the spacing above the item."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:20
+msgid "Archive Loop - Divi Machine"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:40
+msgid "Terms on load ONLY"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:98
+msgid "Grouping Taxonomy Title"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:259
+msgid "Default Layout - Box Shadow"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:340
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:559
+msgid "Select Taxonomy"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:356
+msgid "Linked (Post Object or Relationship Field)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:395
+msgid "custom-template.php"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:423
+msgid "Shortcode"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:428
+msgid "Choose the style of the loop."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:453
+msgid "Choose the loop template you want to use."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:490
+msgid "Choose the layout you have made for each post in the loop."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:509
+msgid "Animation Icon Color"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:517
+msgid "Loading Background Color"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:527
+msgid "No Posts Layout"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:532
+msgid ""
+"Choose the layout that will be shown if there are no posts in the selection."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:536
+msgid "No Posts Text"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:540
+msgid "Sorry, No posts."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:541
+msgid "Choose the default text when no posts are retrieved"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:561
+msgid "Show all posts for current term"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:569
+msgid ""
+"Enable this setting to show all posts and custom posts that are associated "
+"with the current term. For example, if this setting is enabled on a category "
+"page, all posts that have been assigned to that category will be displayed."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:573
+msgid "Group Posts by Taxonomy?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:584
+msgid "Enable to categorize posts based on taxonomy terms."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:588
+msgid "Select Taxonomy for Grouping Posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:594
+msgid "Select the taxonomy to use for post categorization."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:599
+msgid "Show Empty on Load?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:606
+msgid ""
+"It will not show any post on load, posts will be loaded only after filtering."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:634
+msgid "Include current post?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:642
+msgid ""
+"By default we will exclude the current post. If you want to show it in the "
+"loop, enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:668
+msgid ""
+"Choose how many posts you would like to skip. These posts will not be shown "
+"in the feed."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:675
+msgid "Post Display Type"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:683
+msgid ""
+"Choose the display type. If you want to have related posts for example, we "
+"will find posts in the same categories or tags to show."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:703
+msgid "Linked ACF Name"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:709
+msgid ""
+"Select the Post Object or Relationship field that you have used to link this "
+"post to another"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:716
+msgid "Related Content"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:731
+msgid "Choose what would define the posts to be related."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:737
+msgid "Related ACF Name"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:743
+msgid ""
+"Select the ACF Field that you want your related posts to look at to show "
+"these posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:749
+msgid "Categories Type"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:759
+msgid ""
+"If you have used Divi Machine to make your custom post and categories "
+"(custom) - leave as default. if you have custom coded your custom post and "
+"made the categories share with posts - select \"Post Categories\"."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:766
+msgid "Is this inside a category loop module?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:774
+msgid ""
+"If you are tring to show posts that are inside in the category and this is "
+"inside a category module loop layout, enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:780
+msgid "Disable Sticky Posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:788
+msgid ""
+"If you want to disable sticky posts so that they do not appear first in the "
+"loop, enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:793
+msgid "Specific Posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:810
+msgid "Tags Type"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:820
+msgid ""
+"If you have used Divi Machine to make your custom post and tags (custom) - "
+"leave as default. if you have custom coded your custom post and made the "
+"tags share with posts - select \"Post Tags\"."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:827
+msgid "Related - Exclude Categories (ID comma-seperated)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:833
+msgid ""
+"If you want some categories to be excluded from the related posts, add the "
+"IDs here (comma-seperated) "
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:840
+msgid "Related - Exclude Tags (ID comma-seperated)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:846
+msgid ""
+"If you want some tags to be excluded from the related posts, add the IDs "
+"here (comma-seperated) "
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:851
+msgid "Related Taxonomy Name"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:856
+msgid "Put the taxonomy name(not label) to show related posts with."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:861
+msgid "Post Object ACF Name"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:867
+msgid ""
+"Select the Post Object that you want your related posts to look at to show "
+"these posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:930
+msgid "Exclude Posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:938
+msgid ""
+"Add a list of post ids that you want to exclude from show. (comma-seperated)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:960
+msgid "Include Custom Taxonomy Values (comma-seperated)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:984
+msgid ""
+"If you want to show posts that only have a specific ACF field value, specify "
+"the field here and then the value below"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:991
+msgid "Include ACF Value"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:999
+msgid ""
+"Add the value here, it will show posts only with the value of the ACF field "
+"above"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1005
+msgid "Include Sticky Posts"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1016
+msgid "If you want to include sticky posts in the loop, turn this on"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1022
+msgid "Include Sticky Posts ONLY"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1036
+msgid "If you want to only show sticky posts, turn this on"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1122
+#: includes/modules/MachineLoop/MachineLoop.php:1168
+#: includes/modules/MachineLoop/MachineLoop.php:1247
+msgid "ACF Date Picker"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1141
+msgid "ACF Sort Field"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1147
+#: includes/modules/MachineLoop/MachineLoop.php:1266
+msgid "Choose your ACF Field to sort by,"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1162
+#: includes/modules/MachineLoop/MachineLoop.php:1280
+msgid "Choose your acf field value type."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1174
+#: includes/modules/MachineLoop/MachineLoop.php:1291
+msgid "Choose your date picker ACF item"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1182
+msgid "ACF Date Picker Method"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1186
+msgid "Today Only"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1189
+msgid "In the Past"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1219
+msgid "Order"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1229
+#: includes/modules/MachineLoop/MachineLoop.php:1304
+msgid "Choose the sort order of the posts."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1236
+msgid "Secondary Sort Order"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1239
+msgid "Select Option"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1255
+msgid ""
+"Choose the secondary sort order option of the posts. For example you can "
+"make it sort by title first and then date second."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1260
+msgid "Secondary ACF Sort Field"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1271
+msgid "Secondary ACF Field Value Type"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1285
+msgid "Secondary ACF Date Picker"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1297
+msgid "Secondary Order"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1320
+msgid ""
+"If you want to show a way for the visitors to get more posts you can choose "
+"either Load More or Pagination. If you do not want this option - choose "
+"\"none\"."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1331
+msgid "Pagination Position"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1337
+msgid "Both"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1339
+msgid "Choose the position of the pagination."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1401
+msgid "Show result count?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1411
+msgid "If you want to display result count - enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1423
+msgid "Result Count Position"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1430
+msgid "Select the position that you want to show the result count."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1436
+msgid "Single Result Count Text"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1444
+msgid "Choose the default text for single results count."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1448
+msgid "All Result Count Text"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1456
+msgid "Choose the default text for all results count."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1460
+msgid "Pagination Result Count Text"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1468
+msgid "Choose the default text for pagination results count."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1472
+msgid "Has Map"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1479
+msgid "If you have a map to show your posts - enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1495
+msgid "Map Selector"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1498
+msgid "Input ID or Class name of Map element."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1501
+msgid "Show All Posts on the map?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1508
+msgid ""
+"If you want to show all your posts disregarding pagination - enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1516
+msgid "Limit number of pins on map (when showing all pins)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1522
+msgid ""
+"If you are showing all pins on the map but also want to limit this - enter "
+"the number here. \"-1\" will show all"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1527
+msgid "Marker Tooltip Layout"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1532
+msgid "Select layout for Marker tooltip"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1537
+msgid "Custom Marker Icon"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1541
+msgid "Select svg file for Marker icon"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1544
+msgid "Tooltip Shortcode (advanced users)"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1547
+msgid ""
+"If you want to create your own HTML and use a shortcode to insert into the "
+"tooltip - add the shortcode here (Do not include []) - for example if your "
+"shortcode is called [shortcode_name] - just add: shortcode_name."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1553
+msgid "Ajax load Marker Tooptip layout?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1560
+msgid ""
+"If you want there to be no layouts loaded on the initial load - but ONLY "
+"when they click on the marker, enable this."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1566
+msgid "Hide Marker Label?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1576
+msgid "Enable this if you don't want to show label on the marker."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1581
+msgid "Cluster Map?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1591
+msgid "Enable this if you want the map to have cluster or not."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1597
+msgid "Center Map to First Post?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1607
+msgid ""
+"Enable this if you want the map to be centered to the first post. Disable to "
+"control the map center in the Divi Builder map module"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1616
+msgid "Link each layout to single page"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1623
+#: includes/modules/MachineLoop/MachineLoop.php:1637
+msgid "Enable this if you want to link each loop layout to the single post."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1627
+msgid "Open to External URL?"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1641
+msgid "External ACF Text Field"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1648
+msgid "Choose the ACF you want to use to tell the system where to link to"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1665
+msgid "Show Detail in the Same page"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1679
+#: includes/modules/MachineLoop/MachineLoop.php:1707
+msgid ""
+"Enable this if you want to show post detail to the specific section in same "
+"page."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1682
+msgid "Content Wrapper Selector"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1684
+msgid ""
+"Input the selector(id/class selector) to show the post detail in the page."
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1691
+msgid "Post Detail Layout"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1696
+msgid "Select layout for Post Detail"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1700
+msgid "Show in the Same Row on Mobile"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1723
+msgid "Choose how you want your posts to be shown"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1877
+msgid "Button Alignment"
+msgstr ""
+
+#: includes/modules/MachineLoop/MachineLoop.php:1878
+msgid "Align your button to the left, right or center of the module."
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:32
+msgid "PL Title - Product Page / Loop Layout"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:36
+msgid "Post Title - Divi Machine"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:40
+msgid "Post Title - Archive Pages"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:87
+msgid "Product Title"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:110
+msgid "Box Shadow"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:222
+msgid "Title HTML Tag"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:234
+msgid ""
+"Set the title tag. For example you may want it to be h3 or h4 on the custom "
+"layout."
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:237
+msgid "Link Title to Single Page"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:248
+msgid ""
+"Enable this if you want to allow the user to click on the title to go to the "
+"single/product page."
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:252
+#: includes/modules/Thumbnail/Thumbnail.php:306
+msgid "Open In New Tab?"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:262
+#: includes/modules/Thumbnail/Thumbnail.php:316
+msgid "Enable this if you want the link to open in a new tab."
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:265
+msgid "Get Title From"
+msgstr ""
+
+#: includes/modules/PostTitle/PostTitle.php:269
+msgid ""
+"Post is default. But if you are using Divi Machine or BodyCommerce and using "
+"category loop layout for example, choose \"Category\"."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:39
+msgid "Search/Filter Item"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:40
+msgid "New Search/Filter Item"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:41
+msgid "Search/Filter Item Settings"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:46
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:52
+msgid "New Filter Item"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:47
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:53
+msgid "Filter Item Settings"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:79
+msgid "Main"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:80
+msgid "Empty Options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:81
+msgid "Layout"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:83
+msgid "Select"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:84
+msgid "Category, Tags &amp; Taxonomy"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:85
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:106
+msgid "Checkbox / Radio"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:86
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:133
+msgid "Range"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:87
+msgid "True/False"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:121
+msgid "Checkbox Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:145
+msgid "Limit Height"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:156
+msgid "Select Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:157
+msgid "Swatch"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:158
+msgid "Collapsible Toggle icon"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:175
+msgid "Inputs"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:210
+msgid "Radio / Checkbox Post Count"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:225
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1625
+msgid "Checkbox / Radio Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:240
+msgid "Checkbox / Radio Checked Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:255
+msgid "Range Primary"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:270
+msgid "Range Secondary"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:285
+msgid "Limit Show More"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:300
+msgid "Limit Show Less"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:323
+msgid "Radio / Checkbox Button"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:342
+msgid "Active Radio / Checkbox Button"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:428
+msgid "Filter Items"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:578
+msgid "Admin Filter Name"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:580
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1447
+msgid ""
+"Change the name of the filter for admin purposes ONLY, this is just used so "
+"you can see what the filter is."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:587
+msgid "What do you want to search/filter?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:618
+msgid ""
+"Select the type of filter you want to enable for your visitors. This setting "
+"determines what filter options will be available to users, such as "
+"checkboxes, select dropdowns, price ranges, and custom ACF fields."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:622
+msgid "Typing delay to filter"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:634
+msgid ""
+"Choose the delay it takes for the person to stop typing, for the filter to "
+"start searching."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:649
+msgid "Add Post Types"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:653
+msgid "Add the post types(slug) you want to filter(Search Module only)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:662
+msgid "Choose the post type that you want to filter"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:674
+msgid "Custom Meta Name for filtering."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:678
+msgid "ACF Name"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:687
+msgid ""
+"Choose the ACF item that you want to filter by. Make sure it belongs to the "
+"post type you have/want to filter. It cannot be inside a group or repeater "
+"type. "
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:691
+msgid "Categorizing Posts(Post Object ACF Field only) by taxonomy?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:703
+msgid ""
+"Please Enable this option if you want to categorizing Posts by its taxonomy "
+"terms."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:707
+msgid "Taxonomy to categorizing Posts"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:713
+msgid "Choose the Taxonomy that you want to categorize."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:717
+msgid "ACF Map Name"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:723
+msgid ""
+"Choose the ACF Map item that you want to filter by. Make sure it belongs to "
+"the post type you have/want to filter. It cannot be inside a group or "
+"repeater type. "
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:727
+msgid "Radius Field Placeholder"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:732
+msgid "Input the placeholder text for your radius field."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:736
+msgid "Default Radius Field Value"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:741
+msgid ""
+"Add the default radius field value. If you have it as select, make sure you "
+"have the value in \"Radius Field Dropdown Values\"."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:745
+msgid "ACF Map Radius Unit"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:748
+msgid "Km"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:749
+msgid "Mile"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:754
+msgid "Choose the Unit of the radius for search by address or zip code."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:758
+msgid "Place Map Search Fields inline?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:767
+msgid ""
+"If you want to display Address Field and Radius Field in one row, enable "
+"this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:771
+msgid "Make Radius Field as Dropdown?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:780
+msgid "If you want to radius field in dropdown box, enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:787
+msgid "Radius Field Dropdown Values"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:792
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1019
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2175
+msgid "Enable this to show only subcategories of selected or current category."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:796
+msgid "Product Attributes"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:802
+msgid "Add the name of the Product Attribute you want to display here"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:806
+msgid "Show Attributes Swatches"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:817
+msgid ""
+"If you want to display swatches on the filter, check this option. Filter "
+"type will be ignored if this option is on."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:821
+msgid "Filter Type"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:839
+msgid "Choose how you want the filter to be displayed"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:843
+msgid "Show All for Taxonomy Categorizing?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:855
+msgid ""
+"Please Enable this option if you want to show All option for Taxonomy "
+"Categorizing."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:859
+msgid "Is Single Date?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:870
+msgid "If it is single date, enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:881
+msgid "Date format in input field. Full Year format is YYYY."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:885
+msgid "Date Field placeholder"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:892
+msgid "Placeholder for date range field."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:896
+msgid "Range Type"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:908
+msgid "Choose how the range type you want"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:911
+msgid "Disable Dates"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:915
+msgid "Select Options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:916
+msgid "Disable Past Days"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:917
+msgid "Disable Future Days"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:923
+msgid "Please select the dates to disable in date picker."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:927
+msgid "Deselect Included Options by Default?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:939
+msgid ""
+"When the loop module includes specific options (e.g., categories), they are "
+"auto-selected by default. Enable this option to default the selection to "
+"\"All\", preventing auto-selection of included options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:943
+msgid "Min Price Setting"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:955
+msgid "Choose how you want the get min price in price range."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:959
+msgid "Max Price Setting"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:971
+msgid "Choose how you want the get max price in price range."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:975
+msgid "Filter Value Type"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:989
+msgid ""
+"Select the type of filter you are using - for example if it is a select or "
+"radio filter - it should be a string. If you are using a range or number "
+"filter, you need to choose either numeric or with decimal depending on how "
+"you have your numbers formatted."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:994
+msgid "Term Order"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1007
+msgid ""
+"Choose the sort by for the Category/Tag/Taxonomy/ACF/Meta/Attribute Filter "
+"options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1012
+msgid "Sub Taxonomy Prefix"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1023
+msgid "Show Filter Parameters"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1032
+msgid ""
+"If you want to have the filter selections show up above the archive loop so "
+"the customer can see and remove them, enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1036
+msgid "Include Options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1049
+msgid ""
+"Input option values you want to include only for filter - comma seperated "
+"for multiple values."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1053
+msgid "Exclude Options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1066
+msgid ""
+"Input option values you want to exclude from filter - comma seperated for "
+"multiple values."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1070
+msgid "Display filter count?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1082
+msgid "Choose if you want to show the filter count for every option."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1087
+msgid "Allow duplication filter count for All option?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1098
+msgid ""
+"If enabled, filter count of All option will be sum of counts for sub options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1102
+msgid "Filter Count Distance from Top"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1111
+msgid "Specify the distance from the top for the count."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1116
+msgid "Show Label"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1127
+msgid "Enable or disable the label."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1132
+msgid "Custom label (leave blank for default label)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1136
+msgid "Add a custom label here or leave it blank to get the default label."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1140
+msgid "Show empty filter options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1152
+msgid ""
+"Enable this setting to display filter options that have no values. This "
+"applies only to select, radio, and checkbox fields. By default, empty "
+"options are hidden."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1157
+msgid "Hide empty options on page load"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1169
+msgid ""
+"Enable this setting to hide filter options that have no values when the page "
+"first loads. After an Ajax filter is applied, these options will be "
+"displayed again unless the \"Show empty filter options\" setting is disabled."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1174
+msgid ""
+"Display Terms only Available to the Current Category or Archive Page? "
+"(archive/category pages only)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1186
+msgid "Show terms specific to the current category or archive page"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1191
+msgid "Hide filter when it has no options"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1203
+msgid ""
+" Enable this setting to automatically hide filter items that have no "
+"available options. When this setting is active, any filter with no options "
+"will be hidden from view."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1212
+msgid "Filter Width"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1224
+msgid "Choose the width of the filter"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1234
+msgid "Range Hide Min and Max Labels"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1249
+msgid "Range Hide From and To Labels"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1264
+msgid "Range Values Type"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1267
+msgid "Default (From and To)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1268
+msgid "From ACF Value (From and To)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1269
+msgid "Custom Values"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1276
+msgid ""
+"Most will be default - but if you want to set your own numbers and pattern, "
+"enable custom"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1280
+msgid "Range From Number"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1285
+msgid "Choose the default from number."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1289
+msgid "Range To Number"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1294
+msgid "Choose the default to number."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1298
+msgid "Set your Custom Values"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1302
+msgid ""
+"Add your custom values steps - comma seperated. BE CAREFUL - You have to "
+"have the from and to numbers above as one of these numbers in the comma "
+"seperated list for us to add the default values"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1307
+msgid "Range Breakpointer"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1311
+msgid ""
+"Input the number to break the range slider(Other max values will be "
+"represented to Breakpoint value +, ex:50+)."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1315
+msgid "Number / Range Step"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1319
+msgid "Choose the number it steps up."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1323
+msgid "Number / Range Appearance Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1326
+msgid "Flat"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1327
+msgid "Big"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1328
+msgid "Modern"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1329
+msgid "Sharp"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1330
+msgid "Round"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1331
+msgid "Square"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1335
+msgid "Choose the appearance style of the slider"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1338
+msgid "Range Primary Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1353
+msgid "Range Secondary Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1369
+msgid "Number / Range Prettify"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1381
+msgid ""
+"Enable this if you want to pretify your text, improve readibility of long "
+"numbers. 10000000 → 10 000 000"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1385
+msgid "Number / Range Prettify Separator"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1389
+msgid "Set up your own separator for long numbers. 10 000, 10.000, 10-000 etc."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1393
+msgid "Number / Range Before Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1397
+msgid "Set the text for values. Will be set up right before the number: $100"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1401
+msgid "Number / Range After Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1405
+msgid "Set the text for values. Will be set up right after the number: 100k"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1409
+msgid "True Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1413
+msgid "Set the text you want to appear when it is \"true\""
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1420
+msgid "False Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1424
+msgid "Set the text you want to appear when it is \"false\""
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1437
+msgid "Logic ID"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1439
+msgid ""
+"Define the unique ID of this field. You should use only English characters "
+"without special characters and spaces."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1445
+msgid "Logic Title"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1453
+msgid "Enable"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1465
+msgid ""
+"Enabling conditional logic makes this field only visible when any or all of "
+"the rules below are fulfilled<br><strong>Note:</strong> Only fields with an "
+"unique and non-empty field ID can be used"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1469
+msgid "Relation"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1474
+msgid "Any"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1481
+msgid "Choose whether any or all of the rules should be fulfilled"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1485
+msgid "Rules"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1500
+msgid "Placeholder Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1507
+msgid "Add the placeholder for the text input."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1511
+msgid "Make text a number input?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1522
+msgid ""
+"If you want the text input to be a number input (only numeric) - enable this"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1531
+msgid "Enable Select2? (make sure to enable in Filter Module too)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1539
+msgid "If you want this filter to have Select2 - enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1552
+msgid "First Option Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1555
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1723
+msgid "-- Select Option --"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1564
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1725
+msgid "Choose what the first option of the select option will be."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1573
+msgid "Checkbox / Radio Button Functionality"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1576
+msgid "Choose One"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1577
+msgid "Multiple Select"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1588
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1643
+msgid "Choose the style of your radio buttons"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1592
+msgid "Enable Deselect of Radio Button?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1608
+msgid ""
+"If you are using radio buttons you cannot deselect it by default, enable "
+"this to disable the radio when you click the checked one."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1612
+msgid "Filter combination option for Multiple selection"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1615
+msgid "OR"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1616
+msgid "AND"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1621
+msgid "Filter option for multiselected options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1629
+msgid "Divi Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1630
+msgid "Buttons"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1631
+msgid "Select Drop Down"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1632
+msgid "Image Swatches (Taxonomy/Term Only)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1647
+msgid "Image Swatch Source"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1651
+msgid "WooCommerce Category Image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1658
+msgid ""
+"If you have chosen to display image swatches, you can choose the source. For "
+"example if you want the image from the categories that WooCommerce adds, "
+"choose \"WooCommerce Category Image\". If you want to get the image from an "
+"ACF field that you assigned to the particular taxonomy/term - choose ACF "
+"Field."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1662
+msgid "ACF Image Field Name"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1670
+msgid ""
+"Choose the ACF field that you have assigned to the taxonomy/term that you "
+"want to use for the swatch image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1673
+msgid "All Option Image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1677
+#: includes/modules/Thumbnail/Thumbnail.php:275
+msgid "Upload an image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1678
+#: includes/modules/Thumbnail/Thumbnail.php:276
+msgid "Choose an Image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1679
+#: includes/modules/Thumbnail/Thumbnail.php:277
+msgid "Set As Image"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1681
+msgid "Upload or choose the image for the \"all\" option if you have this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1689
+msgid "Enable Swatch Name?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1700
+msgid ""
+"If you have chosen swatches for your categories or taxonomies and also want "
+"the name of the term to be displayed, enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1705
+msgid "Swatch Name Position"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1708
+msgid "Above"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1709
+msgid "Below"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1716
+msgid "Choose where you want the name of the term to be displayed."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1720
+msgid "Select Label Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1729
+msgid "Checkbox or Radio?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1732
+msgid "Radio"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1733
+msgid "Check"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1741
+msgid "Choose whether you want radio or checkboxes"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1745
+msgid "Display Checkbox / Radio Inline?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1760
+msgid "Choose if you want the checkboxes to be inline or on their own line"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1765
+msgid "Gap Between each item"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1770
+msgid "Specify the gap you want between each item that is inline."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1774
+msgid "Hide All option"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1786
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1794
+msgid ""
+"Define the text you want to be shown as the \"all\" checkbox to show all the "
+"values."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1790
+msgid "All Label Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1803
+msgid "Limit Height of Radio/Checkbox filters?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1814
+msgid ""
+"If you want to limit the height of the filters with an option to toggle "
+"more, enable this."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1819
+msgid "Max Height of the Filter Item"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1836
+msgid "Show More Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1842
+msgid "Enter the text you want to appear to toggle more"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1847
+msgid "Show Less Text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1853
+msgid "Enter the text you want to appear to toggle less"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1856
+msgid "Show More Icon"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1857
+msgid "Define the icon that appears after the show more text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1868
+msgid "Show Less Icon"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1869
+msgid "Define the icon that appears after the show less text"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1880
+msgid "Show More/Less Icon Size"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1888
+msgid "Change the size of the icon."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1891
+msgid "Show More/Less Icon Position Top"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1904
+msgid "Change the position from the top of the icon."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1907
+msgid "Show More/Less Icon Position Right"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1920
+msgid "Change the position from the right of the icon."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1938
+msgid "Checkbox Background Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1943
+msgid ""
+"This will change the fill color for the checkbox or radio button background."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1950
+msgid "Checkbox Background Color Selected"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1955
+msgid ""
+"This will change the fill color for the checkbox or radio button background "
+"when selected/clicked."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1972
+msgid "Swatch Style"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1982
+msgid "When using a color, image or label swatch - choose the style here."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1987
+msgid "Swatch Width"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1991
+msgid "Specify the swatch width."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:1996
+msgid "Swatch Height"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2000
+msgid "Specify the swatch height."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2004
+msgid "Swatch Background Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2007
+msgid "Change the color of the swatch background."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2012
+msgid "Swatch Border Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2015
+msgid "Change the color of the swatch border."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2020
+msgid "Active Swatch Background Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2023
+msgid "Change the color of the swatch background when active."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2028
+msgid "Active Swatch Border Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2031
+msgid "Change the color of the swatch border when active."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2037
+msgid "Swatch Border Width"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2041
+msgid "Change the width of the border."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2045
+msgid "Star Background Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2048
+msgid "Change the color of the star background."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2057
+msgid "Star Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2060
+msgid "Change the color of the star rating."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2070
+msgid "Star Color Active"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2074
+msgid "Change the color of the star rating when active."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2087
+msgid "Category/Taxonomy Display Mode"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2091
+msgid "Only Parent Terms"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2092
+msgid "Only Sub Terms of Selected Term"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2093
+msgid "Sub Terms of Current Term (Category/Taxonomy page only)"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2094
+msgid "All Parent and Sub terms"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2097
+msgid "Select option which categories you want to display."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2108
+msgid "Parent Category/Taxonomy Term"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2112
+msgid ""
+"Input a parent category slug of the categories that you want to display."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2119
+msgid "Disable Hierarchical?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2130
+msgid ""
+"Enable this to show only sub categories of selected or current category (do "
+"not show grandchildren)."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2134
+msgid "Sub Category Identification"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2137
+msgid "Prefix"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2138
+msgid "Indent"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2145
+msgid ""
+"Choose how you want your sub categories to appear, so the user knows it is a "
+"child."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2150
+msgid "Indent Spacing"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2167
+msgid "Sub Category Prefix"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2179
+msgid "Collapsible Sub Categories?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2190
+msgid ""
+"Enable this if you want to have the sub-categories expand and collapse when "
+"clicking."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2194
+msgid "Disable Filter on Parent?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2205
+msgid ""
+"Enable this if you want to disable the filter of the posts when clicking on "
+"the parent, this will expand the list without filtering."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2210
+msgid "Show All Option for Sub Categories?"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2221
+msgid ""
+"Enable this if you want to show an \"All\" option in the sub categories."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2224
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2237
+msgid "Category Collapse Toggle Icon"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2225
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2238
+msgid "Define the icon for toggling categories collapse"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2250
+msgid "Category Collapse Toggle Color"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2255
+msgid ""
+"This will change the fill color of the chevron icon to toggle the sub-"
+"categories."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2272
+msgid "Filter Option Padding"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2274
+msgid "This defines the padding for the container of all the options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2282
+msgid "Filter Option Margin"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:2284
+msgid "This defines the margin for the container of all the options."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:6018
+msgid "This taxonomy contains non numeric value."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:6130
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:6160
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7014
+msgid "Remove Filter"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:6552
+msgid "This attribute contains non numeric value."
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7054
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7106
+msgid "No Rating"
+msgstr ""
+
+#: includes/modules/SearchPostsItem/SearchPostsItem.php:7054
+msgid "%d Rating(s)"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:30
+msgid "LL Thumbnail - Loop Layout"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:34
+msgid "Thumbnail - Divi Machine"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:38
+msgid "Thumbnail - Divi Ajax Filter"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:77
+msgid "Thumbnail Box Shadow"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:193
+#: includes/modules/Thumbnail/Thumbnail.php:200
+#: includes/modules/Thumbnail/Thumbnail.php:206
+msgid "Image Only (no overlay)"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:194
+#: includes/modules/Thumbnail/Thumbnail.php:201
+msgid "Flip Image"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:224
+msgid "Thumbnail Image Size"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:231
+msgid "Pick a size for the thumbnail image from the list."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:234
+msgid "Link Image to Single Page"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:244
+msgid ""
+"Enable this if you want to allow the user to click on the image to go to the "
+"single page.)"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:248
+msgid "Enable placeholder image (ACF)?"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:258
+msgid ""
+"Enable this if you want a placeholder incase no one uploads a featured "
+"image. If using WooCommerce it will look for the default WooCommerce "
+"placeholder and not this setting.)"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:261
+msgid "Variation Image Change?"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:269
+msgid ""
+"Enable this if you want the thumbnail to change to the variation if you have "
+"images set for each variation. This used alongside the add to cart module, "
+"with the setting \"show variation on archive page\"."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:272
+msgid "Placeholder Image"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:279
+msgid ""
+"Upload your desired image, or type in the URL to the image you would like to "
+"display."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:286
+msgid "Image Alternative Text"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:293
+msgid ""
+"This defines the HTML ALT text. A short description of your image can be "
+"placed here."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:296
+msgid "Image Title Text"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:303
+msgid "This defines the HTML Title text."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:319
+msgid "Enable Title Tag?"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:328
+msgid "Enable this if you want to have a title tag on the image."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:331
+msgid "Image Style"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:338
+msgid ""
+"Choose what style of thumbnail you want, for example if you want the first "
+"image of your gallery to flip to when hovering over the thumbnail, select "
+"\"Flip Hover\". Flip image only works with BodyCommerce or ACF installed"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:341
+msgid ""
+"Choose Second Image (ACF Only), leave blank for WooCommerce gallery 2nd image"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:346
+msgid ""
+"For WooCommerce, leave blank if you want the second image int he gallery to "
+"show. Choose the second image you want to show when hovered (flip) if you "
+"want an ACF image to show"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:349
+msgid "Icon Hover Color"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:356
+msgid "Hover Overlay Color"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:363
+msgid "Hover Icon Picker"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:373
+msgid "Here you can define a custom icon for the overlay"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:376
+msgid "Image Alignment"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:385
+msgid "Here you can choose the image alignment."
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:389
+msgid "Force Fullwidth"
+msgstr ""
+
+#: includes/modules/Thumbnail/Thumbnail.php:404
+msgid "Always Center Image On Mobile"
+msgstr ""
+
+#: lib/loop-templates/divi-blog.php:65
+#: lib/loop-templates/image-background.php:65
+msgid "by %s"
+msgstr ""
+
+#: lib/loop-templates/divi-blog.php:79
+#: lib/loop-templates/image-background.php:74
+msgid "%s"
+msgstr ""
+
+#: lib/loop-templates/image-background.php:132
+msgid "read more"
+msgstr ""
+
+#: lib/variation-swatches.php:24 lib/variation-swatches.php:108
+msgid "Color"
+msgstr ""
+
+#: lib/variation-swatches.php:30 lib/variation-swatches.php:117
+msgid "Image"
+msgstr ""
+
+#: lib/variation-swatches.php:36
+msgid "Label"
+msgstr ""
+
+#: lib/variation-swatches.php:109
+msgid "Enter in the color code"
+msgstr ""
+
+#: lib/variation-swatches.php:118 lib/variation-swatches.php:826
+msgid "Enter Image URL Here"
+msgstr ""
+
+#: lib/variation-swatches.php:255
+msgid "Select terms"
+msgstr ""
+
+#: lib/variation-swatches.php:266
+msgid "Select all"
+msgstr ""
+
+#: lib/variation-swatches.php:267
+msgid "Select none"
+msgstr ""
+
+#: lib/variation-swatches.php:273
+msgid "Add new %s"
+msgstr ""
+
+#: lib/variation-swatches.php:273 lib/variation-swatches.php:275
+msgid "Add new"
+msgstr ""
+
+#: lib/variation-swatches.php:427 lib/variation-swatches.php:438
+#: lib/variation-swatches.php:496 lib/variation-swatches.php:507
+#: lib/variation-swatches.php:565 lib/variation-swatches.php:576
+#: lib/variation-swatches.php:633 lib/variation-swatches.php:644
+msgid "Choose an option"
+msgstr ""
+
+#: lib/variation-swatches.php:725
+msgid "Swatches Settings"
+msgstr ""
+
+#: lib/variation-swatches.php:827
+msgid "Add Attribute"
+msgstr ""
+
+#: lib/variation-swatches.php:828
+msgid "Add"
+msgstr ""
+
+#: lib/variation-swatches.php:829
+msgid "Cancel"
+msgstr ""
+
+#: lib/variation-swatches.php:830
+msgid "Use Image"
+msgstr ""
+
+#: lib/variation-swatches.php:831
+msgid "Add Media"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Divi Ajax Filters"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Create Ajax Filters for WooCommerce & ACF. Best used with one of our plugins "
+"BodyCommerce or Machine."
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://diviengine.com"
+msgstr ""
+
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4689
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:4979
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:5971
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6084
+#: includes/modules/ArchiveLoop/ArchiveLoop.php:6150
+msgctxt "with first and last result"
+msgid "Showing %1$d&ndash;%2$d of %3$d result"
+msgid_plural "Showing %1$d&ndash;%2$d of %3$d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/loop-templates/divi-blog.php:115
+#: lib/loop-templates/image-background.php:91
+msgctxt "number of comments"
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] ""
+msgstr[1] ""

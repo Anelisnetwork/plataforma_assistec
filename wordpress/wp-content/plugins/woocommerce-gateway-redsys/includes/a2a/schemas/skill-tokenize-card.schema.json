@@ -1,0 +1,40 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-tokenize-card.schema.json",
+    "title": "tokenize_card input",
+    "description": "Inputs accepted by the tokenize_card A2A skill. Starts Redsys card tokenization (reference creation). The first tokenization always requires the real cardholder to complete SCA on the gateway page, so the skill returns an input-required task carrying the redirect URL. The resulting token can later be charged with recurrent_charge.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "order_reference": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Merchant-facing reference shown on the verification order."
+        },
+        "amount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional verification amount in minor units (cents). 0 (default) requests a zero-amount tokenization where the gateway supports it."
+        },
+        "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO-4217 currency code for the verification amount."
+        },
+        "return_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "HTTPS URL the shopper is sent to after completing the verification."
+        },
+        "customer": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "email": { "type": "string", "format": "email", "maxLength": 254 },
+                "first_name": { "type": "string", "maxLength": 80 },
+                "last_name": { "type": "string", "maxLength": 80 }
+            }
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "_comment": "!!! THIS IS AN AUTOMATICALLY GENERATED FILE - DO NOT EDIT !!!",
+  "advanced": {
+    "animation": "animation",
+    "box_shadow": {
+      "default": "boxShadow",
+      "product": "product.boxShadow"
+    },
+    "disabled_on": "disabledOn",
+    "module": "module",
+    "overflow": "overflow",
+    "position_fields": "position",
+    "scroll": "scroll",
+    "sticky": "sticky",
+    "text_shadow": {
+      "default": "text.textShadow"
+    },
+    "transform": "transform",
+    "transition": "transition",
+    "z_index": "zIndex",
+    "fonts": {
+      "title": "titleFont",
+      "header": "titleFont"
+    },
+    "background": "background",
+    "button": {},
+    "margin_padding": "spacing",
+    "borders": {
+      "default": "border"
+    },
+    "text": "text",
+    "max_width": "sizing",
+    "height": "sizing",
+    "filters": {
+      "default": "filters"
+    },
+    "link_options": "link"
+  },
+  "css": {
+    "before": "css.*.before",
+    "main_element": "css.*.mainElement",
+    "after": "css.*.after",
+    "free_form": "css.*.freeForm"
+  },
+  "module": {
+    "old_setting_id": "newSettingElement.advanced.newSettingTag.*"
+  }
+}

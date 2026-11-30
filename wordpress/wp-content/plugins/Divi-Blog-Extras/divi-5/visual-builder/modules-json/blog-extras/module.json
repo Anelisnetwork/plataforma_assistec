@@ -1,0 +1,243 @@
+{
+    "name": "et-pb/blog-extras",
+    "d4Shortcode": "et_pb_blog_extras",
+    "title": "Divi Blog Extras",
+    "titles": "Divi Blog Extras",
+    "category": "module",
+    "attributes": {
+        "module": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra",
+            "styleProps": {
+                "background": {
+                    "selector": "{{selector}} .et_pb_post.et_pb_post_extra:not(.el_dbe_box_extended), {{selector}} .et_pb_post.et_pb_post_extra:not(.image-background) .post-content, {{selector}} .et_pb_post.et_pb_post_extra.el_dbe_block_extended:not(.image-background) .post-meta"
+                },
+                "spacing": {
+                    "important": {
+                        "desktop": {
+                            "value": {
+                                "margin-left": true,
+                                "margin-right": true,
+                                "margin-top": true,
+                                "margin-bottom": true,
+                                "padding-left": true,
+                                "padding-right": true,
+                                "padding-top": true,
+                                "padding-bottom": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "posts": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post_extra"
+        },
+        "category": {
+            "type": "object",
+            "selector": "{{selector}} .el-dbe-post-categories a"
+        },
+        "overlay": {
+            "type": "object",
+            "selector": "{{selector}} .el-dbe-post-categories a"
+        },
+        "filterableCategory": {
+            "type": "object",
+            "selector": "{{selector}} .el-dbe-post-categories a:not(.el-dbe-active-category)",
+            "styleProps": {
+                "spacing": {
+                    "propertySelectors": {
+                        "desktop": {
+                            "value": {
+                                "padding": "{{selector}} .el-dbe-post-categories li a",
+                                "margin": "{{selector}} .el-dbe-post-categories li"
+                            }
+                        }
+                    },
+                    "important": {
+                        "desktop": {
+                            "value": {
+                                "margin-left": true,
+                                "margin-right": true,
+                                "margin-top": true,
+                                "margin-bottom": true,
+                                "padding-left": true,
+                                "padding-right": true,
+                                "padding-top": true,
+                                "padding-bottom": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "activeFilterableCategory": {
+            "type": "object",
+            "selector": "{{selector}} .el-dbe-post-categories a.el-dbe-active-category, {{selector}} .el-dbe-mobile-active-category"
+        },
+        "masonry": {
+            "type": "object"
+        },
+        "pagination": {
+            "type": "object",
+            "selector": "{{selector}} .el-blog-pagination ul .page-numbers"
+        },
+        "loadMore": {
+            "type": "object",
+            "selector": "{{selector}} .el-dbe-blog-extra .el-pagination-button"
+        },
+        "readMore": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .el-read-more-btn .et_pb_button",
+            "styleProps": {
+                "font": {
+                    "important": {
+                        "font": {
+                            "desktop": {
+                                "value": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "button": {
+                    "propertySelectors": {
+                        "desktop": {
+                            "value": {
+                                "text-align": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .el-read-more-btn, {{selector}} .et_pb_post.et_pb_post_extra .post-content p.el-read-more-link"
+                            }
+                        }
+                    }
+                },
+                "alignment": {
+                     "propertySelectors": {
+                        "desktop": {
+                            "value": {
+                                "text-align": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .el-read-more-btn, {{selector}} .et_pb_post.et_pb_post_extra .post-content p.el-read-more-link"
+                            }
+                        }
+                    }
+                },
+                "spacing": {
+                    "propertySelectors": {
+                        "desktop": {
+                            "value": {
+                                "padding": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .el-read-more-btn .et_pb_button",
+                                "margin": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .el-read-more-btn"
+                            }
+                        }
+                    },
+                    "important": {
+                        "desktop": {
+                            "value": {
+                                "padding": true,
+                                "margin": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "slider": {
+            "type": "object"
+        },
+        "arrows": {
+            "type": "object",
+            "selector": "{{selector}} .swiper-button-prev::after, {{selector}} .swiper-button-next::after",
+            "styleProps": {
+                "spacing": {
+                    "important": {
+                        "desktop": {
+                            "value": {
+                                "padding": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "dots": {
+            "type": "object"
+        },
+        "title": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .entry-title, {{selector}} .et_pb_post.et_pb_post_extra .entry-title a",
+            "styleProps": {
+                "font": {
+                    "important": {
+                        "font": {
+                            "desktop": {
+                                "value": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "body": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .post-data, {{selector}} .et_pb_post.et_pb_post_extra .post-content .post-data p",
+            "styleProps": {
+                "bodyFont": {
+                    "propertySelectors": {
+                        "link": {
+                            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .post-content .more-link, {{selector}} .et_pb_post.et_pb_post_extra .post-content .post-data a"
+                        }
+                    },
+                    "important": {
+                        "body": {
+                            "font": {
+                                "desktop": {
+                                    "value": {
+                                        "font-family": true,
+                                        "font-size": true,
+                                        "font-weight": true,
+                                        "line-height": true,
+                                        "letter-spacing": true,
+                                        "color": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "meta": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .post-meta, {{selector}} .et_pb_post.et_pb_post_extra .post-meta a, {{selector}} .et_pb_post.et_pb_post_extra .post-meta span, {{selector}} .et_pb_post.et_pb_post_extra .post-date"
+        },
+        "fullWidthDate": {
+            "type": "object",
+            "selector": "{{selector}} .et_pb_post.et_pb_post_extra .post-date em"
+        }
+    },
+    "customCssFields": {
+        "title": {
+            "subName": "title",
+            "selectorSuffix": " .entry_title"
+        },
+        "postMeta": {
+            "subName": "postMeta",
+            "selectorSuffix": " .post_meta"
+        },
+        "readMoreLink": {
+            "subName": "readMoreLink",
+            "selectorSuffix": " .post_content .more_link"
+        },
+        "readMoreButton": {
+            "subName": "readMoreButton",
+            "selectorSuffix": " .post_content .et_pb_button"
+        }
+    },
+    "script": [
+        "divi-blog-extras"
+    ],
+    "style": [
+        "divi-blog-extras"
+    ]
+}

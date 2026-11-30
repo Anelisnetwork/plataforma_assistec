@@ -1,0 +1,46 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://woocommerce-redsys.local/a2a/schemas/skill-create-payment.schema.json",
+    "title": "create_payment input",
+    "description": "Inputs accepted by the create_payment A2A skill. Amounts are integer cents to avoid float ambiguity.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["amount", "currency"],
+    "properties": {
+        "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount to charge, in minor units (cents)."
+        },
+        "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO-4217 currency code."
+        },
+        "order_reference": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Merchant-facing reference shown on the order."
+        },
+        "mode": {
+            "type": "string",
+            "enum": ["redirect", "insite", "bizum"],
+            "description": "Which gateway flow to use. Must be enabled by the merchant for A2A."
+        },
+        "return_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "HTTPS URL the shopper is sent to after completing the payment."
+        },
+        "customer": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "email": { "type": "string", "format": "email", "maxLength": 254 },
+                "first_name": { "type": "string", "maxLength": 80 },
+                "last_name": { "type": "string", "maxLength": 80 }
+            }
+        }
+    }
+}

@@ -1,0 +1,1464 @@
+*** Redsys Gateway Change Log ***
+
+2026.07.02 - version 31.0.5
+
+* FIX: Subscription renewals could still get stuck in an endless SIS0051 ("número de pedido repetido") loop after 31.0.4. The 31.0.4 fix released the stored order number only when the decline arrived as a signed Ds_Response without an authorisation code, but Redsys reports a duplicate order number as a plain errorCode (SIS0051) in the trataPeticion response, which the plugin handles through the request-error path — so the stored number was never released and every retry resent the exact same DS_MERCHANT_ORDER (already burned at Redsys by attempts made before updating), failing again with SIS0051 forever. Renewal charges now ALWAYS generate a brand-new order number at the start of every attempt and never read a previously stored one: the iniciaPeticion/trataPeticion pair of the attempt shares that freshly generated number (so they cannot mismatch, SIS0502), duplicate concurrent workers are stopped by the renewal lock before the number is generated, and the last number sent is still persisted to order meta so refunds and the payment notification (IPN) resolve the right order. Stores stuck in the SIS0051 loop self-heal on the next scheduled retry after updating, with no manual action needed. Applies to the Redirection and InSite gateways and every subscription plugin routing through them (Google Pay / Apple Pay delegate to Redirection).
+
+2026.07.01 - version 31.0.4
+
+* FIX: Subscription renewals (with any subscription plugin) now respect the configured Redsys order-number type and no longer fail on retry with "número de pedido repetido" (SIS0051). Two problems are fixed. First, the renewal charge generated the Redsys order number ignoring the "Type of order number" setting (redsysordertype/subfix): it always fell back to the default random scheme instead of the type configured for the gateway, unlike the initial checkout payment. It now passes the gateway so renewals honour the same order-number type as checkout. Second, the order number was persisted for the whole order lifetime, so when a renewal charge was declined and the subscription plugin retried it on the same renewal order, the exact same DS_MERCHANT_ORDER was resent and Redsys blocked the legitimate retry as a duplicate. The distinction between a "flow" and a "retry" is now explicit: a single payment flow (its iniciaPeticion/trataPeticion pair, concurrent renewal workers, and any Action-Scheduler re-run of a process that died mid-charge) keeps the same order number to avoid crossing Id Opers (SIS0502) and to stay idempotent against double charges; but once Redsys confirms a decline (a signed response with no authorisation code, i.e. no money moved), the number is released so the next retry generates a fresh, unique one honouring the configured type. The reset fires ONLY on a confirmed decline, never on transport/timeout errors where the outcome is unknown, so a lost-response re-run can never double charge. Applies to the Redirection and InSite gateways and to every subscription plugin that routes through them (WooCommerce Subscriptions, Subscriptions for WooCommerce, YITH, WebToffee, SUMO, Advanced Subscriptions; Google Pay and Apple Pay delegate to the Redirection gateway). As a safety net, whenever no valid order-number type is configured (empty or a legacy/unrecognised value) the generator now ALWAYS falls back to the default "3 random digits + zeros + order id" scheme, the only one that never collides on retries. Note: the "simple order number" type has no random component, so it is incompatible with subscription retries by design and should not be used when subscriptions are active.
+
+2026.06.27 - version 31.0.3
+
+* SECURITY: Removed a notification signature-bypass that could let an anonymous request mark an order as paid when the SHA-256 secret was left empty/misconfigured. The Redsys IPN listener (public wc-api endpoint) had a legacy fallback that, when no secret was configured, accepted a notification solely because the posted Ds_MerchantCode matched the merchant FUC - a public, non-secret value an attacker can supply. That merchant-code-only acceptance has been removed from every gateway (Redirection, Bizum, Bizum InSite, Google Pay checkout and redirection, Apple Pay, PayGold, Direct Debit, MasterPass and Bank Transfer): when there is no secret to verify the HMAC, the request now fails closed (HTTP rejection) instead of being trusted. In addition, the shared verification routine (WooRedsysAPI::verify_signature_notif) now returns false whenever the merchant key or the received signature is empty, so neither check_ipn_request_is_valid() nor successful_request() can complete a payment on an attacker-computable empty-key HMAC. InSite already required a valid signature (no merchant-code fallback) and Inespay is unaffected (it matches orders by its own payin id). Real stores are unaffected because a configured secret is mandatory to take payments in the first place.
+* NEW: "Apps and Plugins" section under Redsys Advanced -> Redsys Advanced Settings. A read-only landing page that showcases the native macOS management app (with download, requirements and "coming soon" platforms) and lists the rest of the free and premium plugins, websites and portals, Claude skills and developer profiles by José Conti, each grouped by type with a link. Every list is filterable (redsys_apps_plugins_mac_app, redsys_apps_plugins_free, redsys_apps_plugins_premium, redsys_apps_plugins_webs, redsys_apps_plugins_skills, redsys_apps_plugins_profiles).
+* FIX: Bizum notifications were rejected with a signature verification error, leaving the order unpaid even though the payment had been authorized at Redsys. The merchant key and the order number were correct (the request signature matched perfectly), but the notification signature is an HMAC computed over the Ds_MerchantParameters string exactly as received, and Bizum notifications arrive with the trailing base64 "=" padding stripped while Redsys signs over the canonically padded value, so the locally computed HMAC never matched. The shared notification routine (create_merchant_signature_notif in WooRedsysAPI) now re-pads the payload to a multiple of four before hashing, and the verification (verify_signature_notif) now compares both signatures ignoring the trailing "=" padding (which carries no entropy, so the comparison stays constant-time). Card payloads are already canonical and are left untouched, so every other gateway keeps working unchanged. This routine is shared by all notification handlers (Redirection, Bizum, InSite, PayGold, Google Pay, Apple Pay, Direct Debit, Bank Transfer and the REST/A2A clients).
+* FIX: Card and wallet notifications could be rejected with a "signature mismatch", so the customer returning to the thank-you page (and the server-to-server IPN) failed to mark the order as paid until a later IPN retry happened to succeed; refunds and PayGold links paid later could stay unconfirmed. Two padding issues are involved: besides the Bizum payload padding above, Redsys delivers the notification signature (Ds_Signature) in URL-safe base64 with the trailing "=" stripped, while the locally computed signature keeps it - so a strict comparison fails for ordinary card payments too. The padding-tolerant comparison lives in verify_signature_notif(), but most handlers were still comparing the signature inline with a strict hash_equals()/!== that re-introduced the sensitivity. Every handler now delegates to verify_signature_notif(), so the fix reaches all of them: card Redirection (both IPN validators and the capture/refund REST-SOAP response checks), Bizum, Bizum InSite, InSite (IPN, successful_request and the two REST-response validators), PayGold, Google Pay (checkout and redirection), Apple Pay, Direct Debit, Bank Transfer, MasterPass and the InSite REST client. Regression introduced when the per-gateway signature checks were unified onto verify_signature_notif() with a strict, padding-sensitive comparison.
+* FIX: Bizum notifications on multi-currency / dual-terminal stores (those routing each order to a different terminal through the bizum_modify_data_to_send filter or a conditional rule) now resolve the real per-order signing key before verifying the signature (the customer-adjusted settings key, the transient saved when the payment form was generated, or the _redsys_secretsha256 order meta), and an unverifiable notification is rejected with HTTP 400.
+* FIX: InSite card payments that required a 3DS challenge showed a blank verification screen in Safari (iPhone/Mac), so the customer could not enter the SMS code/PIN and the payment failed (the same flow worked in Chrome). The challenge itself was already a full-page, top-level navigation, but before it the plugin redirected the browser to the issuer's 3DS Method URL (threeDSMethodURL) to fingerprint the browser, and Safari's Intelligent Tracking Prevention blocks the third-party cookies that step needs, leaving a blank ACS page (symptom: the ACS URL arrives with ";jsessionidpa=" because the cookies are not flowing). The 3DS Method browser step is optional, so the plugin no longer redirects the browser to threeDSMethodURL: it always sends threeDSCompInd = 'N' and continues straight to authentication. Applied to every InSite flow - new card and saved card (one-click/token), on both block and classic (shortcode) checkouts - and to the Redirection gateway's REST/token flows (pay_with_token_c, receipt_page and successful_request), since the same blank screen could appear when charging a saved-card token.
+* FIX: When an InSite card payment failed because a required checkout field was missing or its data did not match (for example an empty surname produced a "signature mismatch"), the error message blamed the card ("...enter your card details again"), so customers thought their card had been rejected and abandoned the order. The message is now neutral and points to the checkout fields first: it asks the customer to check that all the checkout fields (name, surname, address, etc.) and the card details are filled in correctly before trying again. Applied to both the classic and block (Blocks) checkouts.
+* FIX: Refunds and delayed payments of orders with large order IDs (the "1 billion bug" already fixed for instant checkout) were recorded against the wrong order, or not recorded at all. The Redsys notification (IPN) recovers the WooCommerce order ID from the order number through clean_order_number(), which first looks up a transient saved when the order number was generated and otherwise fell back to a substr/ltrim heuristic that drops the high-order digits of IDs with 10 or more digits. That transient has a 1h TTL, so the fallback was hit whenever the notification arrives more than an hour after the order number was generated: every refund (processed days or weeks later) and PayGold payment links (paid by the customer later), among others. Three changes make this robust for every payment method: (1) the shared refund routine (ask_for_refund) now re-saves the order-number to real-order-ID mapping at refund time with a 24h TTL; (2) clean_order_number() now, when the transient is gone, reverse-looks up the order by the persisted order-number meta (_payment_order_number_redsys / _redsys_transaction_id2) before ever using the lossy heuristic; and (3) PayGold now persists the order number to meta when the link is created, so a link paid much later still resolves to the exact order. Applies to every gateway (Redirection, InSite, Bizum, Bizum InSite, Google Pay, Apple Pay, PayGold and Direct Debit). Inespay is unaffected (it matches orders by its own payin id).
+* DEV: Removed the noisy debug console.log output from the production (minified) frontend scripts (Apple Pay, Google Pay, capture-order-id and the express-checkout modals). The Apple Pay express script in particular logged on every DOM change (it watches the whole document for its button), which flooded the browser console on the Blocks checkout. The minified files now strip console.log/console.warn/console.info/console.debug while keeping console.error; the un-minified sources are unchanged for development.
+* FIX: InSite card payments on the block-based (Blocks) checkout failed the FIRST time with "msg18" (the customer saw "check that the checkout/card fields are filled in") and only worked on the second attempt. The Redsys InSite SDK requires the page to send a "domain" message to the card iframe so Redsys can validate the merchant; the SDK does this through an inline onload="setMerchantDomain(0)" on the iframe. The block script overwrote that handler with its own iframe.onload (used to size the iframe) right after the first render, so the merchant domain was never sent and Redsys rejected the tokenisation with msg18 ("incorrect validation by the commerce"). On the automatic form refresh the overwrite did not run, so the second attempt worked. The plugin now calls setMerchantDomain explicitly after building the form (as the SDK's own pay-button integration does) and no longer overwrites the iframe onload, so the first attempt works.
+* FIX/DEV: InSite Blocks checkout - made the Redsys postMessage handling more robust and added end-to-end diagnostics. The handler now accepts messages from any Redsys subdomain (sis.redsys.es, sis-t.redsys.es, sis-d.redsys.es) instead of requiring an exact host/port match (Redsys posts from more than one host), removes any listener left by a previous render so a single token cannot trigger multiple submissions, and clears the token/error fields after reading them so a stale re-fire cannot resend. When InSite debug logging is enabled, the whole client-side tokenisation step (order number, Redsys postMessage, token/error code, save and place-order) is mirrored into the "insite" WooCommerce log, so first-attempt failures that never reach PHP can be diagnosed.
+* FIX: InSite card payments on the block-based (Blocks) checkout were rejected by Redsys with SIS0574 ("EMV3DS authentication operation rejected, browserUserAgent not indicated"): the 3DS browser fingerprint (user agent, screen size, language, colour depth, timezone) never reached the order, because the hook that normally copies it onto the order (woocommerce_checkout_create_order) does not run on the Store API (Blocks) checkout. The InSite Blocks form now collects the fingerprint and sends it together with the operation token, and it is written onto the real order (next to the token) before process_payment runs, so the EMV3DS authentication has the data it needs.
+* FIX: InSite card payments on the block-based (Blocks) checkout were rejected with an "error code without token" (shown to the customer as "check that the checkout/card fields are filled in"), so the card could not even be tokenised after a few attempts. Because the order does not exist yet on the Blocks checkout (order id 0), the prepared Redsys order number was generated from id 0, which produced an almost constant value - only ~999 possible numbers, all ending in nine zeros - and Redsys rejects a reused order number ("pedido repetido", SIS0051). When the draft order id is not yet available, the InSite Blocks form now uses the same temporary order number as the InSite shortcode checkout (create_checkout_insite_number: always starts with 1, globally unique through a shared incremental counter), so it never collides; when the draft order id is available, the Redsys number is built from it. The number is re-linked to the real order id when the order is placed.
+* FIX: InSite card payments on the block-based (Blocks) checkout failed: the customer saw a misleading "check that the checkout/card fields are filled in" error and the order was never paid (the browser console showed a 404 on the save_order_data request). The cause is that current WooCommerce no longer creates the order until the customer presses "Place order" - during card entry the Blocks checkout store returns order id 0 - so the InSite operation token (idOper) and the prepared Redsys order number could not be persisted: the previous flow posted them to a REST route (save_order_data) that tried to attach them to order 0 and returned "Invalid order" (404), and the generated order number was mapped to order 0 (so even a later notification could not find the order). Now, when the card is tokenised, the token and the prepared order number are stored in the WooCommerce session via admin-ajax (the WC session is not available on custom REST routes, which is why the prior REST approach could not use it), and they are moved onto the real order while WooCommerce is creating it from the checkout request (woocommerce_store_api_checkout_update_order_from_request), before process_payment runs, so process_payment_block() finds _insite_token and _payment_order_number_redsys as it does on the classic checkout. The order-number transient is also re-mapped to the real order id so the notification (IPN) resolves the order. The browser-fingerprint (3DS) data already used this same session route. The classic/shortcode checkout is unaffected.
+
+2026.06.16 - version 31.0.2
+
+* UPDATE: The redsys_modify_data_to_send filter now receives 'context' => 'add_payment_method' and 'user_id' in the data array for the "Add payment method" flow, so custom snippets and conditional rules can route the tokenization to the right terminal (terminal + SHA256) without relying on an order that does not exist in this flow.
+* FIX: Adding a card from My Account ("Add payment method") on multicurrency stores could be rejected by Redsys with a currency error. The request was sent with the customer's session currency (e.g. ARS, 32) but the default terminal, which is configured for another currency (e.g. EUR, 978). Card tokenization is a zero-amount operation with no order behind it, so if no filter or conditional rule routes the request to another terminal, the store base currency is now sent, always matching the default terminal configuration.
+* FIX: Adding a card from My Account (or via the profile email link) always registered the card at Redsys as one-click (DS_MERCHANT_COF_TYPE 'C'), even when the customer selected the subscriptions option. The token type was read from the wrong internal key, so 'R' was never sent. The token was stored correctly as R in WooCommerce, but the COF agreement was created as C at Redsys, which could cause some issuers to decline later subscription renewals (MIT) made with those tokens. Cards added with the subscriptions option now correctly send DS_MERCHANT_COF_TYPE 'R'. Tokens created while the bug was present cannot be reclassified; if a renewal is declined, ask the customer to re-add the card.
+* FIX: Payments made with a saved card (token R) and subscription renewals did not honor the preauthorization settings. With "Preauthorize all orders" enabled (or a product marked for preauthorization), the charge was executed as a regular sale (type 0) but the order was still marked as "Preauthorized", so confirming the preauthorization later failed at Redsys with SIS0059 ("No operation exists on which to perform the confirmation"). Both flows now send a real type 1 preauthorization that can be confirmed later, and an order is only marked as "Preauthorized" when a real preauthorization was executed. This also enables preauthorized subscription renewals (for example goods sold by weight, where each renewal is adjusted before the final charge).
+* UPDATE: Updated all translations.
+* SECURITY: The merchant SHA-256 secret key is no longer written in plain text to the WooCommerce debug logs. All debug entries now mask the key, showing only its last 4 characters, via the new WCRed()->mask_secret() helper. Applied across all gateways (Redirection, InSite, Bizum, Google Pay, Apple Pay, PayGold, Direct Debit and the Blocks support classes).
+* SECURITY: Redsys notification (IPN) signatures are now verified with hash_equals() (constant-time comparison) in all notification handlers, unifying them with the verification already used by InSite and the REST client. Hardening against timing attacks.
+* SECURITY: The single-token delete AJAX handler in the tokens management screen now requires the manage_woocommerce capability in addition to the nonce, matching the bulk-delete handler.
+
+2026.06.09 - version 31.0.1
+
+* FIX: Bizum on the payment page (Bizum InSite) did not send the description to Redsys. The actual charge from the modal is made through the REST API (trataPeticionREST), and that request did not include the DS_MERCHANT_PRODUCTDESCRIPTION parameter, so the configured "Redsys Description" (for example "Order ID") reached the Redsys panel empty. The description is now computed from the selected setting and sent in the REST request.
+* UPDATE: The countdown in the Bizum payment-page modal showed 7 minutes. It now correctly shows 5 minutes, and the server-side time control that redirects to the checkout has been adjusted accordingly (60 iterations * 5 seconds = 5 minutes).
+
+2026.06.06 - version 31.0.0
+
+* NEW: A2A (Agent2Agent) protocol surface. Opt-in (disabled by default). Publishes an Agent Card at /.well-known/agent-card.json and a JSON-RPC 2.0 endpoint at /wp-json/wc-redsys-a2a/v1/rpc with seven skills: query_payment_status, create_payment, capture_payment, refund_payment, list_payments, tokenize_card and recurrent_charge. Authentication reuses the UCP OAuth 2.1 + PKCE authorization server with a2a:payments:* scopes (and an optional sandbox bearer for testing under WP_DEBUG).
+* NEW: Resumable Server-Sent Events stream at /wp-json/wc-redsys-a2a/v1/tasks/{taskId}/stream for live task updates, with Last-Event-ID resume and 15s heartbeats.
+* NEW: Signed outbound push notifications to a client-registered push_url. X-A2A-Signature: sha256=<hmac> over <timestamp>.<body>, retries 1m/5m/30m/2h (4 max), delivered via Action Scheduler.
+* NEW: Admin tab "A2A (Agent2Agent)" under Redsys Advanced -> Agentic Commerce, with Status / Clients (create / revoke / rotate sandbox bearers) / Limits & modes (max_amount, sensitive_threshold and exposed payment modes) / Confirmaciones (approve refunds or recurrent charges parked at input-required).
+* NEW: Per-skill ceilings - max_amount is a hard cap that fails the task with limit_exceeded; sensitive_threshold parks the task at input-required until an admin confirms it. Both default to no cap (opt-in).
+* NEW: Append-only audit log at wp_redsys_a2a_audit_log. Raw payloads are never stored - only a SHA-256 hash plus a sanitized one-line summary that masks PAN, tokens, secrets and email local-parts.
+* NEW: Self-healing storage. The four A2A tables are recreated on demand by every store's ensure_table() so a dropped table never fatally errors.
+* NEW: Support for AI shopping agents (ChatGPT, Claude, Gemini, Perplexity and others). AI agents can now discover your products, build carts, complete checkouts and receive order updates from your store. Both the OpenAI/Stripe ACP standard and the open UCP standard (backed by Google, Shopify and others) are supported, and each one can be enabled or disabled independently.
+* NOTE: Enabling this support does NOT mean AI assistants will start completing purchases in your store from day one. The full agent-driven checkout flow is still rolling out, especially in Europe, where SCA/3DS, PSD2 and GDPR consent requirements mean that most agents today stop at product discovery or pre-cart and hand the final payment back to the customer. Your store is ready for the day each agent activates the full flow in your market.
+* NEW: New "Agentic Commerce" subsection under Redsys Advanced settings, with per-feature toggles (carts, discounts, fulfillment, buyer consent, dynamic client registration, etc.) and one-click buttons to test the agent discovery, OAuth and webhook flows.
+* NEW: Webhook signing with a "Rotate signing key" button. Rotated keys remain valid for 7 days so existing integrations keep working during the rollover.
+* NEW: Express custom fields modal (Apple Pay / Google Pay) now also picks up fields registered through the Blocks API on classic checkouts, so NIF/DNI and similar fields always appear regardless of which checkout you use.
+* UPDATE: Express custom fields modal now prefetches its configuration when the page loads and starts Apple Pay synchronously on click, fixing cases where iOS Safari aborted the payment sheet.
+* UPDATE: Product page Express custom fields use the modal again by default. The inline form introduced in 30.4.1 is now opt-in via a filter.
+* FIX [Critical]: Subscription renewals could fail with Redsys SIS0502 ("Id Oper not matching") on hosts running Redis, Memcached or other persistent object caches. Two parallel renewal workers could send two different order references to Redsys for the same subscription, causing the renewal to fail and to be retried many times. The duplicate-payment lock and the order reference are now stored in a way that is reliable regardless of the cache backend. Affects the Redsys Redirection and InSite gateways.
+* FIX: InSite subscription renewals had no concurrency guard at all (the lock was deleted on errors but never created). The same protection used by the redirect gateway is now applied to InSite renewals too.
+* FIX: Internal cached state used during checkout (3DS data, saved-card identifier, signature cache, OAuth state, IMAP scratch state, etc.) is now stored in a way that works correctly on hosts with persistent object caches. Previously, on misbehaving caches this state could silently disappear mid-checkout and cause SIS0502 errors.
+* FIX: Apple Pay and Google Pay Express buttons (block checkout and product page) failed on iOS Safari with "Must create a new ApplePaySession from a user gesture handler" when the Express custom fields modal was enabled. The modal no longer consumes the user's click before launching Apple Pay.
+* FIX: Autonomos Premium IRPF was being miscalculated in Express Payment (Apple Pay / Google Pay) on the product page when the customer chose the user type in the Express modal, because the modal save raced against Apple Pay's first server callback. The user type is now sent in-band with every Express Pay request so totals are always correct.
+* FIX: On product pages with virtual products, the Apple Pay sheet briefly displayed the correct total (subtotal + tax) and then reverted to the pre-tax product price. The shipping callback now keeps the latest total returned by the server.
+* FIX: Saving the Agentic Commerce settings used to silently discard the WooCommerce "Save changes" submit because of nested HTML forms. The settings page has been restructured and all single-action buttons (test discovery, test OAuth, webhook actions, etc.) now work correctly alongside the main Save button.
+* FIX: Apple Pay and Google Pay Express buttons on the product page assigned the wrong shipping zone when the customer's region was restricted by province. Apple/Google Pay send the localized state name (e.g. "Barcelona") in `administrativeArea`, but WooCommerce shipping zones match by state code (e.g. "B"); the country-by-state zone failed to match and the cart fell through to a more expensive zone (e.g. "Rest of Europe"). State names are now normalized to WooCommerce state codes before the shipping zone lookup and order creation.
+* NEW: Optional "Approve Pre-authorization" bulk action for the orders list (Redsys Redirection). Disabled by default for security; enable it under the gateway settings only if you need to confirm preauthorized orders in bulk.
+* FIX: InSite Blocks checkout could create duplicate orders when Redsys emitted the same payment token postMessage more than once (or when the save ran concurrently). A guard now prevents duplicate/concurrent order creation and is reset if the payment form is refreshed after an error.
+* FIX: InSite REST debug logging referenced the wrong object to read the debug flag, so the "REST trataPeticion" payload could be logged (or skipped) regardless of the gateway's own debug setting. It now uses the gateway's own debug flag.
+
+2026.05.05 - version 30.4.1
+
+* NEW: "Redsys email to customer" toggle in Redsys Advanced Settings → General to control whether DS_MERCHANT_EMAIL_TITULAR is sent to Redsys. When enabled and the Redsys terminal is configured to notify customers, Redsys sends its own purchase confirmation email to the buyer. Disabled by default — WooCommerce already sends its own order email, so existing installations stop forwarding the customer email to Redsys after the update. Applied to both Redsys Redirection and InSite gateways (classic and Blocks checkouts).
+* FIX: Apple Pay Express button on the product page failed to open the payment sheet on iOS Safari mobile when the Express custom fields feature was enabled. The pre-payment AJAX call (modal lookup or modal save) ran between the click handler and ApplePaySession.begin(), invalidating the iOS user-activation gesture so Safari silently aborted the session. The button still worked on desktop because desktop Safari is more permissive about gesture propagation.
+* NEW: Inline Express custom fields on the product page. When the feature is enabled and there are fields to collect, the form is now rendered above the Apple Pay / Google Pay buttons instead of in a post-click modal, with debounced auto-save to session. The click handler validates locally and starts ApplePaySession.begin() synchronously, preserving the iOS user gesture.
+* FIX: Express custom fields modal AJAX no longer fires when there are no fields to collect on the current page. The product page now precomputes whether any classic or Blocks-registered additional fields exist and disables the modal lookup entirely when the field set is empty, avoiding the gesture-breaking AJAX even on pages where the feature is enabled but no fields apply.
+* FIX: Inline Express custom fields on the product page now try both Blocks and Classic contexts when reading additional fields, so fields registered through the Blocks API are also rendered on classic product pages.
+* NEW: Inespay periodic mandate now sends the recurring amount of the subscription instead of the parent order total. The gateway reads the recurring price from WooCommerce Subscriptions, SUMO Subscriptions, YITH WooCommerce Subscriptions, Subscriptions for WooCommerce (WP Swings) and Advanced Subscriptions for WooCommerce, and falls back to the order total only when no subscription amount can be detected. The order note created on mandate creation now includes the recurring amount that was actually sent to Inespay.
+* NEW: Advanced Subscriptions for WooCommerce (ASWC) support in Inespay — the gateway detects the subscription id from order meta (aswc_subscription) and reads frequency, next payment date, end date and recurring amount via aswc_get_meta_data() to build the periodic mandate.
+* FIX: Inespay return handler now keeps the intermediate "Creating the mandate…" screen visible for a few seconds even when the periodic mandate link is already known on first load, so customers can read what is happening before being redirected back to Inespay to authorize the recurring mandate.
+* FIX: Limited Inespay and Google Pay Redirection gateway icons to the same maximum size as Google Pay (max-width 110px, max-height 40px) in the classic checkout, preventing oversized logos when the bank-supplied image is too large.
+* FIX: PHP warnings "Undefined variable $ship_address_usage / $ship_address_usage_ind" in class-wc-gateway-redsys-psd2.php when a guest customer (not logged in and no user id) checked out with a shipping address. Both variables were only initialized inside the logged-in branch but read in the outer block; they now default to first-use today, matching the existing else-branch behavior.
+
+2026.04.21 - version 30.4.0
+
+* NEW: Subscriptions section in Redsys Advanced settings to configure credentials and behavior for subscription renewal payments.
+* SECURITY [High]: Added missing cryptographic signature verification in successful_request() for 9 payment gateways: Apple Pay, Bizum Checkout, Bizum Redirect, Google Pay Checkout, Google Pay Redirect, Direct Debit, MasterPass, PayGold, and Bank Transfer. Without this check, payment notifications could be forged to complete orders without actual payment.
+* FIX: SUMO Subscriptions renewal orders failed because sumo_save_subscription_payment_info() was called with 'payment_method' => 'insite' instead of 'redsys' in the redirect gateway callback. This caused SUMO to set the wrong payment method on renewal orders, triggering the wrong gateway filter and using incorrect credentials.
+* FIX: YITH WooCommerce Subscriptions were being cancelled prematurely on failed renewals for the Redsys Redirect, InSite, Apple Pay Checkout and Google Pay Checkout gateways. The "no token / expired card" path in doing_scheduled_subscription_payment() (class-wc-gateway-redsys.php and class-wc-gateway-insite-redsys.php) called ywsbs_register_failed_payment() and then returned false, causing the YITH wrapper renew_yith_subscription() to call it again. The double increment of failed_attempts cancelled subscriptions after 1–2 real failures instead of the configured 3 retries. Apple Pay and Google Pay Checkout are also fixed since they delegate to the main Redsys handler.
+
+2026.03.xx - version 30.3.1
+
+* SECURITY [Medium]: Fixed an authenticated account takeover vulnerability that could allow an attacker to assume any user account, including administrators.
+* SECURITY [Low]: Fixed unauthenticated access to order status and user data.
+* FIX: PayGold link generated from admin order metabox was never saved correctly due to an impossible response code condition in send_paygold_link(). The function now uses the same validation logic as the checkout flow (response code 9998).
+* FIX: Fixed undefined $description variable in paygold_metabox_save() when sending a PayGold link from the order edit screen.
+* FIX: Custom notification domain (redsys_url_notify) was broken by check_url() prepending home_url() to URLs that already had a different domain. check_url() now detects absolute URLs and preserves them as-is.
+* FIX: get_notify_home_url() now automatically adds https:// when the custom notification domain is saved without a scheme.
+* FIX: PHP 8.3+ compatibility — Fixed deprecated warnings for passing null/false to string functions (trim, strlen) from get_option() calls in get_txnid(), get_token_type(), and connect_standard_imap().
+* FIX: PHP 8.3+ compatibility — Fixed add_submenu_page(null,...) in setup guide causing strpos()/str_replace() deprecation warnings.
+
+2026.03.07 - version 30.3.0
+
+* NEW: Virtual / Downloadable Products order status override in Advanced Settings. When all products in an order are virtual or downloadable, the order status can be automatically set to Completed instead of Processing.
+* NEW: Redsys response code 0115 (card cancelled or account closed) now automatically deletes the stored card token, notifies the customer with instructions to add a new payment method (My account > Payment Methods), and notifies the admin.
+* NEW: Admin email notification when a customer's credit card is automatically removed due to Redsys hard-decline response codes (0115, 0172, 0173).
+* NEW: Improved customer email when a card is removed — now includes the last 4 digits of the card, the error code, and a direct link to add a new payment method.
+* NEW: COF_INI (Credential on File initial) flag is now saved to order meta (_redsys_cof_ini) for all COF transaction types (R and C), preventing duplicate token creation when COF_INI=N.
+* FIX: Conditional Rules test mode now correctly applies to the Redsys gateway URL. Previously, orders with conditional rules overriding test mode still used the default gateway URL.
+* FIX: Fixed duplicate token creation when customer already has a saved card and COF_INI=N is sent to Redsys.
+* FIX: Fixed undefined array key warnings in save_field_update_order_meta() when conditional rules data is incomplete.
+* FIX: Fixed $redsys->debug reference using wrong variable in preauthorization logging (now uses $this->debug).
+* FIX: Fixed sanitize_text_field applied before substr for HTTP_ACCEPT_LANGUAGE in Google Pay and Apple Pay Checkout, ensuring correct sanitization order.
+* FIX: Google Pay Checkout now ensures WooCommerce transactional emails are initialized before calling payment_complete() in payment callbacks.
+
+2026.02.27 - version 30.2.1
+
+* FIX: Google Pay Express Checkout now triggers WooCommerce transactional emails after successful payment (customer and admin).
+
+2026.02.26 - version 30.2.0
+
+* NEW: Full support for WBTE WC Subscriptions plugin across all payment gateways.
+* NEW: Subscriptions settings section in Advanced Settings to choose credentials for renewal payments.
+* NEW: PayGold auto-cancellation when the payment link expires, with cleanup of metadata and scheduled events.
+* NEW: SOAP endpoint connectivity checks (test and live) in WooCommerce System Status report.
+* NEW: Automatic deactivation of conflicting plugins (including Woo Redsys Gateway Light) on activation.
+* FIX: Fixed WooCommerce System Status report showing empty values and incorrect export format.
+* FIX: Fixed Apple Pay Block checkout stability issues (event handler timing, error handling, and shipping updates).
+* FIX: Fixed Apple Pay and Google Pay Express Pay not working correctly with FSE block themes.
+* FIX: Fixed Apple Pay and Google Pay country codes not normalized to uppercase, causing shipping calculation failures.
+* FIX: Fixed PayGold reading expiration setting from wrong option key and incorrect cancellation message.
+* FIX: Fixed subscription renewal errors not being properly handled, logged, or reported to YITH/SUMO Subscriptions.
+* FIX: Fixed Redsys REST API error responses with errorCode not being properly detected.
+* UPDATE: Improved error logging for Apple Pay, Google Pay and subscription renewal payments.
+
+2026.02.16 - version 30.1.0
+
+* NEW: Conditional Rules — visual rule builder to override payment parameters (terminal, merchant code, SHA256, transaction type, test mode, etc.) based on order conditions (category, tag, amount, currency, language, user role).
+* NEW: Added preauthorization support for Google Pay and Apple Pay.
+* NEW: Google Pay and Apple Pay now save merchant code to order meta for preauthorization operations.
+* UPDATE: Refactored InSite payment form error handling with AJAX-based refresh instead of full page reload.
+* NEW: Added post_payment_complete hooks for Bank Transfer, IMAP email processing and Inespay gateways.
+* FIX: Fixed InSite COF_TYPE detection that caused incorrect credential-on-file type in REST payments.
+* FIX: Fixed Ds_Card_PSD2 using wrong variable in REST payment path.
+* FIX: Fixed InSite orders being marked as paid without Redsys authorization when a third-party plugin filters woocommerce_cart_needs_payment.
+* FIX: Improved InSite checkout routing using REST_REQUEST instead of checkout_use_block() for reliable shortcode/block detection.
+* SECURITY: Masked secret SHA256 key in debug logs.
+
+2026.02.11 - version 30.0.1
+
+* FIX: Fixed Express Payment (Google Pay / Apple Pay) not applying IRPF correctly when using Autonomos Premium. Totals now reflect the correct amount including retention.
+* FIX: Improved compatibility between Express Payment custom fields and Autonomos Premium surcharge calculation.
+* FIX: Fixed EMV 3DS timezone fields not being saved for users in UTC+0 timezone (e.g. Canary Islands), which could cause errors in 3D Secure authentication.
+
+2026.02.11 - version 30.0.0
+
+* NEW: Added test environment URL selector (SIS-T / SIS-I) to all payment gateways with configurable test mode (Redsys Redirection, InSite, Bizum, Bizum Checkout, Google Pay Redirection, Google Pay Checkout, Apple Pay Checkout, Direct Debit, Masterpass).
+* NEW: Added Apple Pay and Google Pay express checkout buttons on product pages (simple and variable products).
+* NEW: Apple Pay and Google Pay product buttons now support subscription products.
+* NEW: Apple Pay and Google Pay express checkout on product pages now detect custom checkout fields and prompt for them before payment (NIF/DNI, date of birth, etc.).
+* NEW: Full compatibility with Advanced Subscriptions for WooCommerce.
+* NEW: Full compatibility with Autonomos Premium in Express Payments (Google Pay / Apple Pay) on product, cart and checkout pages. IRPF retention is now correctly applied based on user type selection (particular, autonomo, empresa).
+* FIX: Fixed IRPF retention being applied for all user types in Express Payment (Google/Apple Pay). Now correctly applies only for "business" and "self_employed" users, not for "particular". Affects product, cart (Blocks), and checkout (classic and Blocks) pages.
+* FIX: Fixed stale Autonomos user type session not being overridden when user selects a different type in Express Payment custom fields modal.
+* FIX: Google Pay checkout-price endpoint now recalculates totals instead of using cached values, ensuring correct IRPF amounts.
+* FIX: Added missing save_express_fields_to_order() in Apple Pay Blocks support, ensuring custom fields (user type, DNI) are saved to orders.
+* FIX: Fixed race condition in subscription renewal payments that could trigger duplicate payment_complete() calls. The _redsys_done meta is now saved immediately after payment_complete() instead of at the end of the function, closing a window where a simultaneous IPN notification could process the same payment again.
+* FIX: Added transient lock to doing_scheduled_subscription_payment() to prevent duplicate processing of the same renewal order.
+* FIX: Removed excessive logging from Inespay gateway is_available() function.
+* FIX: Fixed PHP 8.2+ deprecation notice for dynamic property creation in Inespay gateway (notify_url).
+* FIX: PayGold now sets order status to on-hold (like bank transfer) so Pay/Cancel buttons are not shown on the order-received page, stock is reduced immediately, and customers see an informational message instead.
+
+2026.01.20 - version 29.1.2
+
+* FIX: Google Pay Redirection now uses strict equality check to prevent it from appearing in checkout block when disabled.
+* FIX: Fixed YITH Subscriptions renewal payments not processing - added missing return false when customer has no saved token (Redsys and InSite gateways).
+* FIX: Fixed YITH Subscriptions renewal payments staying on-hold - added missing return false when Redsys returns an error response (Redsys and InSite gateways).
+* FIX: Added ywsbs_register_failed_payment() call when token is missing to properly notify YITH Subscriptions of the failure.
+
+2026.01.14 - version 29.1.1
+
+* FIX: Fixed PHP 8.4 compatibility - nullable parameters are now explicitly declared in REST controller methods.
+* FIX: Fixed "$this" usage in static methods for Apple Pay Checkout and Redsys gateway subscription renewal processing.
+* FIX: Apple Pay and Google Pay Express Checkout no longer appear as regular payment methods in the checkout block (they only appear in the Express Checkout section as intended).
+
+2026.01.14 - version 29.1.0
+
+* NEW: Added subscription renewal support for Apple Pay Checkout gateway (WooCommerce Subscriptions, YITH Subscriptions, SUMO Subscriptions, Advanced Subscriptions for WooCommerce).
+* NEW: Added subscription renewal support for Google Pay Checkout gateway (WooCommerce Subscriptions, YITH Subscriptions, SUMO Subscriptions, Advanced Subscriptions for WooCommerce).
+* NEW: Added subscription renewal support for Inespay gateway (WooCommerce Subscriptions, YITH Subscriptions, SUMO Subscriptions, Advanced Subscriptions for WooCommerce).
+* NEW: Added subscription renewal support for InSite gateway (WooCommerce Subscriptions, YITH Subscriptions, SUMO Subscriptions, Advanced Subscriptions for WooCommerce).
+* NEW: Added Autonomos Premium IRPF compatibility - Apple Pay and Google Pay Express Checkout buttons are automatically hidden when the cart contains products that require IRPF retention.
+* FIX: Google Pay Redirection is now available in the Checkout Block without requiring Google Pay Checkout to be enabled.
+* FIX: Standard IMAP email processing now works on servers without the PHP IMAP extension (ext-imap) by using a bundled fallback IMAP client.
+* FIX: Prevented update checks from triggering warnings when the update server is unreachable or returns invalid data.
+* FIX: Fixed the "Card payment problem" customer email to always use the correct order object and avoid WooCommerce email structured-data fatal errors when the order date is missing.
+* SECURITY: Updated node dependencies to fix vulnerabilities (qs, express, react-router, react-router-dom, @remix-run/router, node-forge, cipher-base, sha.js, tar-fs, validator, tmp, inquirer, js-yaml, playwright, pbkdf2, form-data, on-headers, compression).
+
+2025.12.21 - version 29.0.0
+
+* NEW: Added Google Pay Express Checkout for the Checkout Block.
+* NEW: Added Apple Pay and Google Pay Express Checkout for the Cart Block.
+* FIX: Apple Pay Express Checkout orders are now correctly marked as Apple Pay (instead of Redsys).
+* FIX: Apple Pay Express Checkout now triggers WooCommerce transactional emails after successful payment (customer and admin).
+* UPDATE: Agentic Commerce flow aligned with WooCommerce core (wc/agentic/v1 routes, bearer auth registry, provider/payment-method metadata for supported Redsys gateways).
+
+2025.12.15 - version 28.0.1
+
+* FIX: Load Redsys IMAP support before scheduling the email checker cron, avoiding “no callbacks registered” warnings for `redsys_check_emails_cron`.
+* FIX: Hid the development-only “App & Push” settings section so it no longer appears in production admin menus.
+
+2025.12.10 - version 28.0.0
+
+* NEW: Added Inespay (Transferencia Online) gateway with sandbox/production toggle, callbacks, refunds API, and direct redirect/modal flow.
+* NEW: Inespay now supports subscription flows with two-step (single + periodic mandate) handling and customer redirection.
+* NEW: Inespay refunds implemented via official REST endpoint with callbacks for success/error.
+* NEW: Redsys and Inespay notifications are now WooCommerce email classes that can be configured in WooCommerce > Emails (payment error alerts, missing tokenization data, unpaid thank-you warning, card reminder/request, card expiry/removal, Inespay transfer review, and periodic mandate failure).
+* NEW: The Inespay transfer review email includes a direct link to the management screen (`redsys-inespay-subscriptions&tab=review`) and allows choosing the recipient from WooCommerce > Emails.
+* FIX: PayGold link generation and storage corrected so admin actions send the proper URL.
+
+2025.12.01 - version 27.1.4
+
+* FIX: Only register/schedule the Redsys email IMAP cron when the Redsys_Imap_Connection class is available, preventing missing-callback warnings on sites without Gmail/IMAP support (e.g., PHP < 8.1).
+* FIX: Token C COF/renewal REST flows no longer send `DS_MERCHANT_DIRECTPAYMENT`; it is still sent for token R.
+* FIX: Block checkout now procesa tokens C directamente (REST) respetando 3DS, en vez de redirigir a Redsys para pedir una tarjeta nueva.
+* FIX: Persist 3DS transients/context for token C so CRes callbacks finish en sitio sin caer en la pantalla “There is nothing to see here”.
+* TEMP: InSite uses SOAP again while the newly introduced REST flow issues are fixed.
+* UPDATE: One-click product button now disables after click and shows a processing spinner to prevent duplicate submissions.
+
+2025.11.29 - version 27.1.3
+
+* FIX: Redsys redirection token payments (C and R) now send complete EMV3DS browser data (accept header, JavaScript enabled, etc.) to avoid SIS0573/SIS0653 authentication rejects, and force `DS_MERCHANT_DIRECTPAYMENT` to true for COF flows.
+* FIX: Improved token payment debug logs to include saved meta and order status when finishing the flow, making troubleshooting clearer.
+
+2025.11.28 - version 27.1.2
+
+* FIX: Fixed InSite checkout fatal error by removing static `$this` usage in token validation (check_token_insite_from_action_checkout).
+
+2025.11.28 - version 27.1.1
+
+* FIX: Fixed Redsys redirection subscription renewals by forcing the correct DirectPayment flow and avoiding SIS0644 errors.
+
+2025.11.28 - version 27.1.0
+
+* UPDATE: Migrated InSite payment flow from SOAP to REST using the unified Redsys REST client, keeping token/COF handling, preauthorizations, and step-by-step debug logs intact for Apple/Google Pay and subscriptions reuse.
+* NEW: Added terminal type selection (Mixed/Secure) for Apple Pay and Google Pay to choose the proper flow (direct vs. secure redirect).
+* FIX: Prevented PHP 8.1+ deprecation notices in the onboarding/setup page by validating the menu slug before calling add_submenu_page().
+
+2025.11.18 - version 27.0.0
+
+* NEW: Added Agentic Commerce Protocol integration with product feed export (including OpenAI format) and checkout/payment delegation services.
+* NEW: Added compatibility for Subscriptions for WooCommerce and Advanced Subscriptions recurring payments.
+* UPDATE: Refreshed the onboarding/setup wizard with clearer basic configuration steps, logging/test guidance, and modernized styling for payment method selection.
+* UPDATE: Refactored Redsys gateway helpers to streamline URL handling and logging; bumped Playwright, axios, tar-fs, and related dependencies.
+* FIX: Get token with InSite in the checkout block only when it is checked.
+* FIX: Applied domain validation to url_ok redirects in Apple Pay, Google Pay, and PayGold flows using WCRed()->check_url().
+* FIX: Prevented duplicate scheduled actions from being registered repeatedly.
+* FIX: Guarded payment method rendering with check_user_show_payment_method to avoid undefined method errors.
+* FIX: Applied domain validation to url_ok redirects in Apple Pay, Google Pay, and PayGold flows using WCRed()->check_url().
+* NEW: Added Bizum in the Checkout (Bizum sin salir del sitio) compatibility with the Checkout Block, including the phone field and in-page modal flow.
+
+2025.07.10 - version 26.2.3
+
+* UPDATE: Corrected automatic user login flow after account creation by replacing wp_set_current_user() and wp_set_auth_cookie() with wp_signon().
+* UPDATE: Added username existence check to avoid conflicts when generating usernames from email addresses.
+* UPDATE: Sanitized $_POST['apple-token-redsys'] input variable.
+* UPDATE: Secured wp_remote_*() calls with host validation to prevent SSRF vulnerabilities.
+* UPDATE: Added permission_callback checks for REST endpoints using referer validation to avoid public access.
+* UPDATE: Enabled CURLOPT_SSL_VERIFYHOST = 2 and CURLOPT_SSL_VERIFYPEER = 1 in Redsys API library to enforce proper SSL certificate validation and prevent MITM attacks.
+* UPDATE: Justified use of wp_redirect() for external OAuth flow with proper comment.
+* UPDATE: Escaped dynamic CSS output for safe rendering.
+
+2025.07.02 - version 26.2.2
+
+* FIX: Prevented fatal error with SimplePie by storing only feed item data arrays instead of serializing objects in Dashboard widgets.
+
+2025.07.01 - version 26.2.1
+
+* UPDATE: Dashboard widgets optimization and disabled by Default.
+* FIX: Undefined variable $imap_enabled 
+
+2025.06.26 - version 26.2.0
+
+* FIX: Apple Pay now correctly recognizes the province from Apple shipping data, allowing WooCommerce to load the corresponding shipping methods.
+* UPDATE: Improved IMAP integration and email parsing reliability for Redsys email processing, with better logging.
+* UPDATE: get_last_four() now supports card numbers with masking characters (e.g., *****1234) or shortened versions (e.g., 2345).
+
+2025.06.07 - version 26.1.0
+
+* NEW: Apple Pay is now compatible with buttons configured in the Checkout Block settings.
+* NEW: Support for accepting terms and conditions with Apple Pay.
+* NEW: Option to display only the card form in Redsys or all available payment methods.
+* UPDATE: Improved checkout_use_block() and cart_use_block() functions.
+* UPDATE: Enhanced the get_order() method in the Redsys API.
+* FIX: Resolved an issue when editing the Checkout page using a shortcode.
+* FIX: Only valid shipping methods are now displayed during Apple Pay Express Checkout.
+* FIX: Corrected the final price display when using Apple Pay with the Checkout shortcode.
+
+2025.05.19 - version 26.0.0
+
+* NEW: Full compatibity with Apple Pay Express Block Checkout.
+* UPDATE: get_user_id() to get_customer_id().
+* FIX: Warning Undefined variable $textthabks.
+* FIX: Warning $redsys NULL.
+
+2025.05.05 - version 25.9.1
+
+* FIX: Custom URL notification field.
+
+2025.05.02 - version 25.9.0
+
+* UPDATE: Added ability to deactivate Dashboard widgets.
+* UPDATE: Now the orders from all methods are refunded via REST.
+* FIX: removed get_data_credit_cards( $has_methods = false ) log.
+* FIX: Deprecated $notify_url_checkout and $notify_url_not_https_checkout in logs.
+* FIX: Fixed duplicate card saving when using URL parameters.
+
+2025.04.22 - version 25.8.0
+
+* NEW: Orders are marked as paid with URL Params with Modal.
+* NEW: New field to add a custom domain where Redsys will send its notifications.
+* UPDATE: The plugin is fully translated into Spanish (Spain).
+* UPDATE: Improved Pay with 1click.
+
+2025.04.10 - version 25.7.2
+
+* FIX: Fatal error adding credit card when URL and IPN works together
+* FIX: Mapped taxonomies in Redsys emails.
+
+2025.04.09 - version 25.7.1
+
+* FIX: The bulk email for add a subscriptions credit card has an error.
+* FIX: No use wp_head for mark orders as paid.
+
+2025.04.07 - version 25.7.0
+
+* UPDATE: Credit Cards added from My Account by URL Parms.
+* UPDATE: Change from filter to action.
+
+2025.04.01 - version 25.6.2
+
+* FIX: InSite payments. With some creedit cards, the user get a white screen.
+* FIX: PHP Deprecated:  Creation of dynamic property
+
+2025.03.24 - version 25.6.1
+
+* FIX: Removed some debug codes that had been left in the plugin.
+
+2025.03.23 - version 25.6.0
+
+* NEW: A Bulk action has been added in WooCommerce Subscriptions to change the selected subscriptions to Redsys.
+* NEW: A Bulk action has been added in the user list to send an email to each selected user with a link to add their card for subscriptions.
+* UPDATE: The verification order has now been corrected on the Thank You page so that if the order is marked via URL, the notice indicating it hasn’t been marked as paid no longer appears.
+* UPDATE: When changing the payment method in My Account for a subscription, no charge is made and everything works correctly.
+* UPDATE: Refunds in Redsys redirection now are made with rest.
+* FIX: Fixed the InSite CSS, as part of the form was hidden depending on the screen width.
+* FIX: The Order is not marked as paid with Redsys emnails when is gmail.
+
+2025.03.16 - version 25.5.0
+
+* NEW: Added payment verification via URL parameters. It requires configuration in the Redsys terminal (Web Canales) and in the plugin.
+
+2025.03.15 - version 25.4.3
+
+* FIX: Now the Bizum logo in the checkout has a default size.
+
+2025.03.14 - version 25.4.2
+
+* FIX: The Order is not marked as paid with Redsys emnails when is gmail.
+
+2025.03.14 - version 25.4.1
+
+* FIX: Conflict with WooCommerce Paypal Payments. WooCommerce PayPal Payment use an old Logger.
+
+2025.03.14 - version 25.4.0
+
+* NEW: Added new column TxnID to Redsys Tokens Page.
+* NEW: Cancel preauthorizations from order page.
+* NEW: Fallback to Redsys email for mark orders as paid.
+* UPDATE: If the plugin License is acquired in https://plugins.joseconti.com, the WooCommerce.com license notice is not displayed.
+* UPDATE: Updated function from get_current_user() (vanilla PHP) to get_current_user_id() (WordPress function).
+* UPDATE: New URL for Tutorials.
+* UPDATE: Now Payment with credit card only allows credit card in Redsys.
+* UPDATE: Updated code from Base64 to Base64 URL in InSite.
+* UPDATE: Updated confirm preauthorizations to rest.
+
+
+2024.12.19 - version 25.3.5
+
+* UPDATE: Added a check to the generated return URL by WooCommerce functions because Elementor Pro often removes the domain due to a bug, causing a 404 error. I’ve had to add it because this bug has been present for months and is getting worse.
+
+2024.12.06 - version 25.3.4
+
+* FIX: Load test-users.min.js
+
+2024.11.28 - version 25.3.3
+
+* UPDATE: Now Orders can be refunded if  there were made by Lite version.
+* FIX: InSite in Checkout Block
+
+2024.11.28 - version 25.3.2
+
+* FIX: Authorize preathorizations from Order.
+
+2024.11.27 - version 25.3.1
+
+* FIX: At some websites, blocks are not defined.
+
+2024.11.27 - version 25.3.0
+
+* NEW: Tokens are now deleted from Redsys when they are removed in WooCommerce.
+* NEW: Token Management Screen.
+* UPDATE: Removed DS_MERCHANT_MODULE.
+* UPDATE: All checkout file methods are now loaded only if they are enabled.
+* UPDATE: Minified all JavaScript files to improve performance and reduce file size.
+* UPDATE: Added $_POST validation in all IPN methods.
+* UPDATE: Replaced plugins_loaded by woocommerce_loaded.
+
+2024.11.12 - version 25.2.0
+
+* NEW: InSite for Checkout Block with preauthorizartions, Subscripiton & pay with one clic.
+* NEW: Select all logo modes of payment methods from Redsys advanced (Checkout Block only).
+* UPDATE: Now the token with the highest ID is used for subscriptions.
+* UPDATE: Removed all code for multisite.
+* UPDATE: Improved performance functions.
+* FIX: Undefined variable.
+
+2024.11.07 - version 25.1.5
+
+* FIX: InSite
+
+2024.11.05 - version 25.1.4
+
+* FIX: Bizum redirection in Checkout Block.
+
+2024.11.04 - version 25.1.3
+
+* UPDATE: Added block control for execute some block functions.
+* UPDATE: Added block control in checkout submit.
+* UPDATE: Methods blocks are only loaded if are enabled.
+* FIX: Creation of dynamic property.
+
+2024.10.22 - version 25.1.2
+
+* FIX: Two paths for loading files.
+
+2024.10.22 - version 25.1.1
+
+* UPDATE: Updated wp_set_current_user() and wp_set_auth_cookie() to wc_set_customer_auth_cookie().
+* UPDATE: Code is Poetry
+* FIX: Undefined variable $final_notify_url (InSite).
+* FIX: Ds_Card_Number Email is always send if it's enabled.
+
+2024.10.17 - version 25.1.0
+
+* DEV: Filter redsys_order_number.
+* NEW: Apple Pay Express Checkout (Checkout Block) for virtual products.
+* DEV: New filter redsys_thankyou_page_text.
+* UPDATE: PHP 8.2 & 8.3 compatibility, many notices fixed.
+* UPDATE: New WooCommerce Debug API.
+* UPDATE: Updated URLs to WooCommerce.com and plugins.joseconti.com.
+* UPDATE: Updated Redsys Errors.
+* UPDATE: Code is Poetry.
+* FIXED: Problem with WordPress Multisite.
+* FIXED: A log always written with InSite.
+* FIXED: Bulk refunds in new installations.
+* FIXED: Variable products with SUMO Subscriptions.
+* FIXED: Preauthorizations could only be used if the one-click payment is active or if it’s an InSite subscription.
+* FIXED: Many PHP Warning:  Undefined.
+
+2024.04.16 - 25.0.2
+
+* FIXED: 1clic payment
+
+2024.03.14 - version 25.0.1
+
+* NEW: Ability to hide Checkout logos.
+* UPDATE: Declared compatibility with WooCommerce 8.7
+* UPDATE: Declared compatibility with WordPress 6.5
+* FIX: Under some circumstances, an error occurs when editing some pages.
+
+2024.03.14 - version 25.0.0
+
+* NEW: Redsys redirection added to Checkout Block
+* NEW: Google Pay redirection added to Checkout Block
+* UPDATE: Updated print_overlay_image().
+* UPDATE: Updated spinner.
+* UPDATE: The option to hide by country has been removed from Redsys redirection and InSite. The limitation that apparently existed has been overcome worldwide.
+* UPDATE: All checkout payments methods logos are customizable.
+* FIX: Many notices.
+* FIX: Text domain in email strings (credit Card expiration & deletion).
+* FIX: Paygold was always displayed in the checkout block regardless of the settings.
+
+2024.02.21 - version 24.3.4
+
+* UPDATE: Some URLS to woo.com.
+* FIX: Fatal error in thank you page introduced in v24.3.3
+
+2024.02.21 - version 24.3.3
+
+* UPDATE: Removed deprecatd CSS.
+* UPDATE: If the server takes too long to process the order, Apple Pay will report an error even if the payment is made correctly.
+* UPDATE: A query that used to be performed everywhere is now only executed on the front-end when necessary.
+* FIX: Undefined array key "wc_actions" class-redsys-advanced-settings.php
+* FIX: Many lines Undefined $order_id with Redsys redirection.
+* FIX: Under some circumstances, it redirects to Redsys even though the modal is active.
+* FIX: If SNI compatibility is enabled, it produces a security error in the redirection to Redsys.
+
+2024.02.07 - version 24.3.2
+
+* FIX: No subscription tokens were being saved.
+
+2024.02.05 - version 24.3.1
+
+* FIX: Fixed an issue where an error would occur if a purchase was made through Bizum in the checkout while simultaneously creating an account.
+* FIX: Fatal error when Woo Subscriptions is not installed.
+
+2024.02.04 - version 24.3.0
+
+* UPDATE: More sanitization.
+* UPDATE: Updated some URLs.
+* UPDATE: Now, there is no charge when changing the method in a subscription in Woo Subscriptions.
+* FIX: Notice _billing_first_name & _billing_last_name wc_doing_it_wrong.
+* FIX: Fatal error in Site Health when SOAP cannot connect to Redsys addresses.
+* FIX: PHP Warning:  Attempt to read property "total" on null (Paygold).
+* FIX: Fixed an issue where an error would occur if a purchase was made through InSite while simultaneously creating an account.
+* FIX: The subscriptions through the one-click payment button were set as manual renewal.
+* FIX: The script for the checkout button was showing up in all the footers of the site.
+* FIX: In some cases, the Redsys order number was not being saved in the order.
+* FIX: Fixed an issue with the TZ field on some servers.
+* FIX: Now the payment method can be switched without incurring an extra charge.
+
+
+2023.12.18 - version 24.2.1
+
+* UPDATE: Copyrigth date.
+* UPDATE: Added more logs.
+* UPDATE: Temporal disabled Banner Live.
+* FIX: Some notices.
+* FIX: Undefined variable $all_redsys_data.
+
+2023.11.26 - version 24.2.0
+
+* NEW: Pay with one click using a button for non-virtual products (Shipping).
+* NEW: Hooks redsys_before_shipping_dropdown_product, redsys_after_shipping_dropdown_product, redsys_before_buy_now_button_product, and redsys_after_buy_now_button_product.
+* NEW: Now you can select if the order is marked as processing or complete when confirming a preauthorization. Go to WooCommerce > Settings > Redsys Advanced > General.
+* DEV: Filter to accept shipping methods not registered in WooCommerce > redsys_accepted_shipping_methods.
+* UPDATE: Improved Subscriptions. Added descriptions and customer names.
+* UPDATE: Increased the duration of redsys_signature_transient from 600 to 3600 seconds.
+* UPDATE: Renamed the default title for GPay from 'GPay' to 'Google Pay'.
+* FIX: Numerous notices.
+
+2023.11.06 - version 24.1.0
+
+* NEW: Virtual Subscriptions products Pay with one clic button compatibility.
+* UPDATE: Temporary removal of the specific code for WordPress Multisite to perform a refactoring that does not affect page load.
+* FIX: Fixed two save terminal numbers with InSite when the order is paid.
+
+2023.10.30 - version 24.0.1
+
+* FIX: Arrive to thank you page when modal is not active with redirection.
+
+2023.10.27 - version 24.0.0
+
+* NEW: Pay with one click from products. Only virtual products. It will be improved in next versions.
+* NEW: Now the plugin check for errors 172, 173 and 174. Mandatory by Visa and MasterCard. With Errors 172 & 173, credir card are removed from WooCommerce.
+* UPDATE: Improved Redsys modal.
+* UPDATE: Improved Redsys methods reload.
+* FIX: Typo error in x-www-form-urlencoded
+
+2023.10.26 - version 23.0.3
+
+* FIX: Problem with Yith Subscriptions >3.0 caused by woocommerce_order_button_text hook.
+
+2023.10.20 - version 23.0.2
+
+* FIX: Something happened between October 18-19 that caused some SOAP servers to stop functioning correctly, regardless of the plugin version. I have applied a fix provided by the Redsys developer department (which I greatly appreciate) and it worked, so this version incorporates it. It's a mandatory update if you are experiencing problems with SOAP.
+
+2023.10.14 - version 23.0.1
+
+* UPDATE: Added more text sanitization.
+* UPDATE: Enhance jQuery checkout reload.
+* UPDATE: GET price from checkout refactoring.
+* FIX: Removed debug log that allways is saved.
+
+2023.10.13 - version 23.0.0
+
+* NEW: Added Apple Pay
+* DEV: Added filter redsys_allow_preauth.
+* DEV: Added filter redsys_allow_token_r.
+* UPDATE: Get price from rest API.
+* UPDATE: If in "Bizum in the Checkout" the customer does not add the +34 prefix, it will now be added automatically. In a percentage that is close to 100%, the numbers will be Spanish, so this should help address the oversight of many customers.
+
+2023.09.19 - version 22.2.1
+
+* FIX: Fixed the terminal saving issue in one of the processes. It was causing issues with returns through InSite.
+* FIX: Fixed an issue with sending COF_TYPE in one of the processes with InSite.
+
+2023.09.05 - version 22.2.0
+
+* NEW: Preauthorizations with InSite
+
+2023.08.19 - version 22.1.1
+
+* FIX: InSite compatibility with SUMO Subscriptions.
+* FIX: New Subscripiton paid with Subscription Token.
+* UPDATE: String in General settings, Redsys Advanced.
+
+2023.08.18 - version 22.1.0
+
+* NEW: Added compatibility to Redsys redirecttion & InSite with SUMO Subscriptions.
+* NEW: Send an email when the credit card is about to expire.
+* NEW: Remove expired credit cards.
+* NEW: Send an email when the credit card is deleted because it has expired.
+* UPDATE: Refactoring Redsys admin Tabs.
+* UPDATE: Some JavaScript variables have been customized using the name "Redsys" to prevent conflicts with other plugins.
+* UPDATE: Removed code that was no longer necessary and that caused a subscription renewal issue on some servers.
+* FIX: SVG Image QR Codes.
+
+2023.07.16 - version 22.0.0
+
+* NEW: Google Pay in Checkout.
+* NEW: Added pay.google.com to dns-prefetch
+* NEW: Added GPay logo to Payments methods block.
+* UPDATE: Updated GPay redirection Strings.
+* UPDATE: Updated GPay redirection Logo.
+* FIX: Undefined variable $redsys.
+* FIX: Attempt to read property "debug" on null.
+* FIX: Undefined property: WC_Gateway_Bizum_Checkout_Redsys::$orderdo.
+
+2023.07.12 - version 21.2.1
+
+* FIX: Fix enctype in creq form (InSite).
+
+2023.06.30 - version 21.2.0
+
+* NEW: Google Pay redirection.
+* UPDATE: Updated all endpoint menssages when are visited.
+* UPDATE: Added subscriptions into checkout modal.
+* FIX: Credit card v2.1 with InSIte.
+
+2023.06.19 - version 21.1.0
+
+* NEW: Bizum in the Checkout.
+* UPDATE: InSite was not redirecting to the checkout under certain error flows.
+* UPDATE: Translated many strings.
+
+2023.06.18 - version 21.0.2
+
+* UPDATE: Declared compatibility with WooCommerce 7.8.
+* FIX: Fixed refunds with InSite.
+* FIX: Fixed TRA with InSite.
+
+2023.06.15 - version 21.0.1
+
+* FIX: Fixed a problem with Italy. This update is mandatory!
+
+2023.05.30 - version 21.0.0
+
+* NEW: Added Catalan front translation for InSite.
+* NEW: Added Galician front translation for InSite.
+* NEW: Added Basque front translation for InSite.
+* NEW: Added Gutenberg Block for Credit Card Image.
+* NEW: Added Checkout Block for Bizum.
+* NEW: Added Checkout Block for PayGold.
+* NEW: Added Checkout Block for MasterPass.
+* NEW: Added Checkout Block for Redsys Bank Transfer.
+* NEW: Added Checkout Block for Redsys Direct Debit.
+* FIX: InSite tokenization. Now only save the token when it is indicated to save the card at checkout.
+
+2023.05.14 - version 20.4.0
+
+* NEW: The InSite form is now always displayed. Filling in some fields is no longer necessary. Thanks to the new API, there's no need to wait anymore.
+* NEW: The website URL is now displayed on the Thank You page (new Redsys requirement).
+* UPDATE: Improved HPOS metadata.
+* UPDATE: Enhanced InSite for v1 credit cards.
+* UPDATE: Refined states in EMV3DS.
+* UPDATE: Declared compatibility with WooCommerce 7.7.
+* UPDATE: Removed old code.
+* UPDATE: Improved state in EMV3DS.
+* UPDATE: Improved Phone (CC) in EMV3DS.
+* UPDATE: Updated browserColorDepth in EMV3DS.
+* FIX: Fixed a comma in the global class. On some servers, this comma can cause a fatal error.
+* FIX: Corrected a string in InSite.
+* FIX: Now, Yith Subscriptions with InSite work again.
+* FIX: Resolved notice in Site Health Class.
+
+2023.04.02 - version 20.3.0
+
+* UPDATE: Improved InSite with authenticators.
+* UPDATE: Added more non-english caracters to sanitization.
+* UPDATE: Now if the customer language is not in plugin array, the plugin use English language.
+* UPDATE: Improved redirection with modal. Now the modal is closed when the customer press cancel bitton in Redsys.
+* FIX: Fixed an error when Pay with 1click is not active in InSite.
+* FIX: Fixed many Notices and some Warnings.
+
+2023.03.01 - version 20.2.1
+
+* FIX: Temp disabled function for hide Bizum. I have to check what changed in WooCommerce.
+
+2023.02.27 - version 20.2.0
+
+* NEW: New modal options for Redsys redirection.
+* NEW: Added InSite API V3.
+* NEW: New option for disable the action by the plugin of mark as paid the renewal subscriptions in Redirections and InSite.
+* NEW: Declared compatibility with WooCommerce 7.4
+* UPDATE: Redesign of InSite Separate fields (Stripe Clone).
+* UPDATE: Updated function create_add_payment_method_number() for delete WP cache for "number_ad_paymnt_mehod" before get the option.
+* UPDATE: Updated function create_checkout_insite_number() for delete WP cache for "number_insite_checkout" before get the option.
+* FIX: Fixed many Notices and some Warnings.
+* FIX: In "The Call 5" with InSite, the customer name and last name was not send to Redsys.
+* FIX: Show tokens in Admin user Edit screen.
+
+2023.02.09 - version 20.1.0
+
+* NEW: a dedicated logo for PayGold and the ability to custimize it from admin settings.
+* NEW: Now you can see the send Link for add credit card in Edit User Screen.
+* NEW: Declared compatibility with WooCommerce 7.4.
+* NEW: Declared compatibility with WordPress 6.2.
+* UPDATE: Now InSite Description allow HTML.
+* UPDATE: Recovered orders now works redirecting to Redsys if it is "redsys" Order.
+* FIX: Fixed a duplicated "mark as paid" with Subscription renewal. This was because the Redsys plugin and WooCommerce Subscriptions both marked the order as paid.
+* FIX: Fixed Reload checkout if the customer is not identificated and an account is created.
+
+2023.01.25 - version 20.0.3
+
+* FIX: Fixed an error with Pay button from My account when WooCommerce Subscriptions is not installed.
+
+2023.01.19 - version 20.0.2
+
+* FIX: Fixed a function that in some servers can cause a fatal error.
+
+2023.01.18 - version 20.0.1
+
+* FIX: Now the QR Code metabox only is shown in products edit screen if QR Codes is active.
+
+2023.01.18 - version 20.0.0
+
+* NEW: Added QR Codes (starting with Products).
+* NEW: New option/check for preautorize all Orders in Redsys redirection.
+* NEW: Added "redsys_kses_descripcion" for modify allowed HTML in Redsys redirection checkout description.
+* DELETE: Specific Gateway for Preauthorizations, now use Redsys redirection (by Jose Conti).
+* UPDATE: Improved Subscriptions in Card.
+* UPDATE: Now Description allow HTML.
+* FIX: Fixed an error when the customer pay with the WooCommerce Pay Link.
+* FIX: Fixed text "Add a credit card for Pay with 1click" in "Add payment method" Screen.
+* FIX: Fixed error in Bizum saving a meta value.
+
+2023.01.13 - version 19.1.0
+
+* NEW: Added Scheduled Action to delete expired transients.
+* NEW: Added Scheduled Action to delete information related to removed tokens.
+* DEV: Added new filter for Bulk Refunds "redsys_refund_filter".
+* NEW: Added Redsys integration by iframe with Redsys redirection.
+* NEW: Removed support for PHP 5.x
+* NEW: Declared compatibility with WordPress 6.2
+* NEW: Declared compatibility with WooCommerce 7.3
+* NEW: New Constant "REDSYS_LICENSE_SITE_ID" for WordPress Multisite. Default "1".
+* UPDATE: Checking Redsys Licence in WordPress Multisite.
+* FIX: Two HPOS metas.
+* FIX: Customer name send to Bizum.
+* FIX: Removed a log code that echo a $_POST.
+* FIX: Fixed test mode in MasterPass.
+
+2022.12.23 - version 19.0.1
+
+* FIX: Fixed Typo in Global function get_last_four()
+* FIX: Fixed pay with 1click in redirection.
+
+2022.12.19 - version 19.0.0
+
+* NEW: Requieres WC >= 7.0
+* NEW: Declared compatibility with WordPress 6.1
+* NEW: Declared compatibility with WooCommerce 7.1
+* NEW: (BETA) Added compatibility with HPOS.
+* NEW: Now you can send a link to add a credit card from the user edit screen.
+* NEW: Now you can select in Edit product > Redsys that a product has to be preauthorized.
+* New: Now hide all methods not compatibles with Preauthotizations when in Edit product > Redsys is preauthorize active.
+* New: New options at Redsys redirections and Redsys in the Checkout. Now you can select if the method is shown for all countries or related to Banking redsys Network.
+* DEV: New filter for adding a custom message when a link for adding a credit card is sent: "redsys_mail_add_token"
+* DEV: New filter for adding a custom message in the Checkout when a credit card is needed: "redsys_text_get_token"
+* DEV: New filter for modifying description in Redsys website: "redsys_product_description"
+* DEV: New filter for modifying text add cards in My Account > Payment Method  > Payment Method: "text_add_card_my_account"
+* NEW: New action "redsys_payment_fields"
+* NEW: New action "save_field_update_order_meta"
+* NEW: New action "redsys_post_payment_complete"
+* NEW: New action "bizum_post_payment_complete"
+* NEW: New action "directdeb_post_payment_complete"
+* NEW: New action "insite_post_payment_complete"
+* NEW: New action "masterpass_post_payment_complete"
+* NEW: New action "paygold_post_payment_complete"
+* NEW: New action "redsys_post_payment_error"
+* NEW: New action "bizum_post_payment_error"
+* NEW: New action "directdeb_post_payment_error"
+* NEW: New action "insite_post_payment_error"
+* NEW: New action "masterpass_post_payment_error"
+* NEW: New action "paygold_post_payment_error"
+* NEW: Declared compatibility with WooCommerce 7.1.
+* NEW: Declared compatibility with WordPress 6.1.
+* NEW: Now, PSD2 & Global Classes generate its own logs when WP_DEBUG is set to true.
+* NEW: Renamed WooRedsysAPIWS to WooRedsysAPIWs to avoid Classes Conflict.
+* NEW: Renamed RedsysAPI to WooRedsysAPI to avoid Classes Conflict.
+* NEW: If WP_DEBUG is defined as true, you will get more logs from different special classes and files.
+* NEW: Added new Redsys Transactions response.
+* NEW: Deprecation global function get_post_edit_url(), update it to get_order_edit_url().
+* UPDATE: InSite now accepts Fallback authentication.
+* UPDATE: InSite now accepts non-PSD2 Credit Cards.
+* UPDATE: Now Redsys get a subscription token in Edit products Redsys tab works with all product types.
+* UPDATE: Now hide all methods incompatible with the Subscriptions token when Edit product > Redsys gets the token active.
+* UPDATE: Updated string "Order Payment refunded" to "Order Payment refunded by Redsys".
+* UPDATE: Added "failed" Status as not paid.
+* UPDATE: The redirection to Redsys has been updated from a custom URL to Redsys WooCommerce Endpoint. I have made this change so that plugins that break custom endpoints take care of the endpoint gateways generated by WooCommerce.
+* UPDATE: Transaction Errors are now shown in Checkout.
+* FIX: Now, the customer Name is sent again with Bizum.
+* FIX: Fixed a fatal error when there is a pay error.
+* FIX: Fixed a fatal error sending an error email with Preauthorizations.
+* FIX: Now the Tokens fields are not shown in Network > User Edit.
+* FIX: It now saves the Redsys order number in some processes that previously did not.
+* FIX: Fixed HTML code that breaks the Add Method Page when there is more than one method.
+* FIX: Fixed a notice about permission_callback endpoint API needing definition __return_true.
+* FIX: Fixed email sent to customers when there is a credit card payment.
+* FIX: Now the customer name is sent to Redsys with Subscriptions renew.
+* FIX: Renamed class Plugin_List_Links() to Plugin_List_Links_Redsys_Premium() because the new version of the official Redsys plugin has copied my plugin code to their plugin and causes a fatal error when both are active.
+
+2022.03.24 - version 18.1.1
+
+* UPDATE: Improved compatibility with the generated payment link by WooCommerce (Redsys redirection).
+* FIX: Fixed an error with Redsys in the Checkout (InSite). Using $this when not in object context.
+
+2022.03.21 - version 18.1.0
+
+* NEW: Added a custom status for Redsys Orders. Pending Redsys Payment
+* UPDATE: Added more push notifications.
+* UPDATE: Now Orders can be flagged as paid even though were marked as Cancelled.
+* FIX: The Errors check in Redsys Push Notifications now remain checked.
+* FIX: Added "cancelled" as not paid statuses.
+
+2022.03.14 - version 18.0.0
+
+* FIX: Resolved 1-click payments with token C so authentication returns correctly when using Checkout blocks.
+* FIX: Fixed bulk admin “charge now” action to collect orders using subscription tokens (R) over REST.
+* NEW: Mobile Push Notification. Needs Catapush service.
+* NEW: Now, an Order Subscription Note is added if the Credit Card doesn't exist or expired.
+* NEW: Errors are added to Order Notes.
+* NEW: New global function push().
+* NEW: New global function get_post_edit_url().
+* NEW: New global function get_last_four().
+* NEW: Declared compatibility with WooCommerce 6.3.
+* NEW: Now you can customize an email for notifications.
+* UPDATE: Now is only allowed to add a Subscription credit card in My Account > Add payment method when 1clic is disabled.
+* UPDATE: The SCA LWV is now an option in Redsys redirection && Redsys in ths Checkout. You need to ask Redsys to enable it.
+* UPDATE: Now DS_MERCHANT_GROUP is sent with PayGold.
+* UPDATE: Removed several logs that were annoying and not useful.
+* UPDATE: Now the plugin check Ds_Card_Number & Ds_CardNumber. Redsys is sending both fields.
+* UPDATE: Removed many pre PDS2 deprecated code.
+* UPDATE: Updated some strings.
+* FIX: InSite DS_MERCHANT_PRODUCTDESCRIPTION Works again.
+* FIX: If a subscription is not renewed, WooCommerce Subscriptions will retry it.
+* FIX: Refunds with InSite, works again.
+* FIX: Removed InSite debug line in checkout.
+* FIX: Removed deprecated code on Global Class $get_token.
+
+2022.02.19 - version 17.1.1
+
+* UPDATE: More information about token are shown in user edit.
+* FIX: Two notices ($debug & $testmode).
+* FIX: fallback compatibility with tokens.
+* FIX: Add Payment Method from My Account.
+
+2022.02.15 - version 17.1.0
+
+* NEW: Now, you can send a Pay Gold link to all your users through the Bulk Actions of the user list to request a token for Subscriptions or payment with one click. Merchant Group is recommended.
+* NEW: Added new Live Banner for notices.
+* NEW: Added SOLES Peruanos currency.
+* NEW: Addded compatibility with "All Products for WooCommerce Subscriptions".
+* UPDATE: Removed WC_Loggger() from Global Class.
+* UPDATE: In some installations, all products Subscriptions are not correctly detected. Now it is recognized.
+* UPDATE: Now, you can send a payment link from WooCommerce to your customer, and your user is allowed to pay.
+* UPDATE: Now, the plugin Check if the Order is already marked as paid before mark it as paid (again).
+* FIX: Fixed an issue where an error was displayed if the user had a subscription token and tried to purchase a subscription of cost 0. 
+* FIX: Some HTML tweaks in checkout.
+* FIX: Now only show test gateway to selected users works again.
+* FIX: Fixed some translations.
+* FIX: Fixed a screen message in the InSite endpoint.
+* FIX: removed a deprecated log that was causing a notice.
+* FIX: removed deprecated fields from Sequential Invoice Number.
+* FIX: fixed an InSite settings description field. It had the wrong description.
+* FIX: Updated a Redsys field. Now the Credit Card Number is again saved.
+
+2021.12.04 - version 17.0.3
+
+* NEW: New option for move Terms checkout check above Gateways. Set in Redsys in the Checkout settings.
+* FIX: Fixed some translations strings.
+
+2021.11.11 - version 17.0.2
+
+* UPDATE: When no user data are collected in the checkout, now is not sent as 3DS to Redsys.
+* FIX: Now, when in Redsys redirection is selected using a new credit card and is a subscription, the customer is redirected to Redsys.
+* FIX: There were wrong quotes.
+
+2021.11.07 - version 17.0.1
+
+* UPDATE: CSS in Redsys redirection checkout.
+* FIX: Some notices.
+* FIX: Version 17.0.0 has some problems with some servers with mod_security active. This version fixes all these problems.
+* FIX: There was one PHP open tag, and this make problems on some servers.
+
+2021.10.25 - version 17.0.0
+
+* NEW: Now you can add a subfix.
+* NEW: Declared compatibility with WooCommerce 5.9.
+* NEW: Now the user can select a credit card or if he want to save a credit card in the checkout with Redsys redirection.
+* NEW: Now you can send a Pay Gold Link to a customer for get a Subscription or 1clic Token. WooCommerce > Pay Gold Tools
+* UPDATE: Now the plugin recognize the 2.1 & 2.2 credit cards.
+* FIX: Now Payment Methods in My Account is shown With Redsys in the checkout.
+
+2021.09.13 - version 16.1.1
+
+* FIX: Fixed Warning in admin WC_Helper_Options 
+
+2021.09.12 - version 16.1.0
+
+* NEW: Now you can select Order Number format in Redsys redirection.
+* NEW: Multisite deep compatibility. Now you have specific options for WordPress Multisite.
+* NEW: You can see Redsys new guides and posts in WordPress Dashboard.
+* NEW: Now you can add a custom logo for InSite.
+* NEW: Now you can select between InSite (Redsys in the checkout) Independent Elements credit card form (default) or Integrated credit card form.
+* UPDATE: String translation.
+* UPDATE: Webservice.
+* UPDATE: Now Paygold check for SOAP and SimpleXML.
+* FIX: Removed a debug line in Redsys redirection screen settings.
+* FIX: Now you can make a InSite refund.
+* FIX: Now you can make a Subscription refund.
+* FIX: Fixed an error telling to subscriptions that is a Fail order.
+* FIX: Fixed a problem with payments with free subscriptions and with users with token.
+* FIX: Fixed a problem in My Account > Payment Methods, where in some cases when there are not Redsys Tokens an error are screened.
+
+2021.07.05 - version 16.0.1
+
+* FIX: Fixed a problem with PayGold, the metabox was trying to load in other post types
+* UPDATE: Updated all new translations
+
+2021.07.04 - version 16.0.0
+
+* NEW: Added PayGold Method
+* DEV: Added new Bizum Filter. Now you can use infinite terminals with bizum_modify_data_to_send filter.
+* NEW: Added all new Redsys errors to the plugins. Now recognizes more that 1.370 Redsys errors.
+
+2021.06.21 - version 15.2.2
+
+* FIX: In v15.2.1 I introduced a bug that prevented the return of orders prior to v15.2.1. 
+
+2021.06.21 - version 15.2.1
+
+* DEV: Improved filter redsys_modify_data_to_send. Now FUC is saved as meta, so refunds work correctly.
+* REMOVE: Removed a Redsys Method not ready. Sorry, I forget to comment a line, and a not ready Redsys method was loaded on the WooCommerce Payment settings page.
+
+2021.06.19 - version 15.2.0
+
+* NEW: Now InSite is hidden in the Add Method page.
+* NEW: Now you can activate Redsys redirection only in Add Method page.
+* FIX: Fixed an issue where data could not be copied to the admin profile page.
+* FIX: Fixed the order "1 billion".
+
+2021.06.09 - version 15.1.2
+
+* Fixed: Problem with Bizum.
+
+2021.06.01 - version 15.1.1
+
+* Fixed: Replacing a jQuery that I had accidentally deleted.
+
+2021.06.01 - version 15.1.0
+
+* NEW: Added Pay with 1click to Redsys in Checkout (by Jose Conti) - InSite
+* NEW: Added an API function that can be called by passing the $order_id and in this way charge it WCRed()->collect_invoice_by_id( $order_id )
+* NEW: Added a column in the Payments method for know is the token is for Pay with 1click or Subscriptions.
+* NEW: Now you can you tell to InSite the checkout field billing_first_name if it is customized.
+* NEW: Now InSite is reloaded if the Checkout field billing_first_name is updated.
+* NEW: Now you can set a limit cart amount for use Bizum.
+* NEW: Added dns-prefetch for InSite JS.
+* NEW: Added InSite compatibility with SNI.
+* NEW: Now, you can hide a payment method in the checkout when it is in test mode and select who can view it.
+* UPDATE: Improved Site Health.
+* UPDATE: Now Checkout is only reloaded when there is an error when InSite is active.
+* UPDATE: All JS plugin files minified.
+* UPDATE: Now a finger pointer is show when cursor is over InSite Pay button.
+* UPDATE: Updated the email send to admin when Ds_Card_Number is not send by Redsys.
+* FIX: TRA and LWV in standard payment.
+* FIX: Fixed a Bizum payment problem over some servers configuration.
+* FIX: Fixed a problem with flush rules (Thanks to @frantorres)
+* FIX: Fixed some Undefined variables & properties.
+
+2021.03.26 - version 15.0.3
+
+* NEW: Added more customizations to Redsys in Checkout (by Jose Conti) - InSite.
+* NEW: Updated title and description of Redsys in Checkout (by Jose Conti) - InSite
+* FIX: Fixed 4 PHP Warnings.
+* FIX: Fixed Fixed a problem with card with amounts over 30€
+
+2021.03.03 - version 15.0.2
+
+* REFACTORING: InSite Refactoring to charge after abandoning the checkout page.
+* NEW: Added WooCommerce Errors to checkout about credit card payments.
+
+2021.02.23 - version 15.0.0
+
+* NEW: Refactoring InSite
+* NEW: Added Credit card form on the checkout page
+* NEW: TRA for InSite
+* NEW: Added SHA256 test settings to InSite
+* NEW: Added User test to InSite
+* NEW: Added Redsys order number meta in every Redsys plugin edit Order.
+* FIX: KO Return from Redsys when is Add Method.
+* FIX: Now PSD2 use numeric code indeed Alpha-2
+
+2021.01.28 - version 14.0.3
+
+* FIX: Workaround with the Ds_ExpiryDate because Redsys stop to send it by default.
+* FIX: Fixed Redsys (by Jose Conti) checkout description.
+
+2021.01.18 - version 14.0.2
+
+* FIX: fixed a problem with refunds introduced in version 14.0.0.
+
+2021.01.18 - version 14.0.1
+
+* REMOVE: Removed a debug line in Global Class which caused a fatal error. 
+
+2020.01.14 - version 14.0.0
+
+* NEW: Added compatibility with Yith WooCommerce Subscriptions Premium.
+* NEW: Added WooCommerce Add Payment Method feature.
+* NEW: Added the ability to see all user tokens from the User Edit administration page.
+* NEW: Added TRA SCA with a max price. WARNING: Your bank has to activate it in your terminal.
+* NEW: The receipt page has been removed from Redsys (by Jose Conti) so after press the Pay button, the customer directly arrives at Redsys. This functionality will be added to the other forms of payment throughout future versions.
+* NEW: Now the plugin deactivates other Redsys Plugins on activation. It causes too many problems that other Redsys plugins are active, and many people do not read the warnings or instructions.
+* NEW: Added more checks to mark renewal subscriptions as paid. For some reason, Redsys does not always respond via Webservice even if the renewal is done correctly.
+* FIX: Fixed a problem with BIZUM where the orders have not been marked as paid in test mode.
+* FIX: Problem with TXNID.
+* Declared compatibility with WooCommerce 4.9
+* Fixed a problem with Preauthorization Logs
+
+2020.12.28 - version 13.0.0
+
+* Full compatibility with PSD2.
+* Declared compatibility with WordPress 5.6
+* Full translation to Spanish. Thanks to Fernando Tellado https://twitter.com/fernandot
+
+
+2020.12.06 - version 12.2.0
+
+* Added compatibility Bulk charge Invoices with PSD2.
+* Declared compatibility with WooCommerce 4.8
+
+2020.12.04 - version 12.1.1
+
+* Fixed a problem with subscription renewal under PDS2.
+
+2020.11.30 - version 12.1.0
+
+* NEW: Added official InSite plugin to Health Check.
+* NEW: Added a warning if WooCommerce is not connected to WooCommerce.com.
+* NEW: Added date, hour, Commerce name, and FUC to the thank you page.
+* NEW: Added a Redsys meta tab to the product edit page with options. Now you can get a Token for some products. 
+
+2020.11.14 - version 12.0.3
+
+* Removed ghost button at the receipt page when is Browser iFrame.
+* Fixed a problem related to Tokenization and Pay with 1 clic.
+
+2020.11.11 - version 12.0.2
+
+* Extended explanations in Health Site to better explain the problems that cause the errors.
+* Fixed a bug in Credit card Widget with "height"
+* Fixed a problem related to receip page
+* Fixed a problem related to Subscriptions
+* Fixed a problem related to old tokens and PSD2
+* Declared compatibility with WooCommerce 4.7
+
+2020.11.10 - version 12.0.1
+
+* Fixed a problem with PSD2 when a user has never bought in the store.
+* Fixed a strange problem in some servers where there is a 500 server error in the notification end-point.
+* Fixed a problem with an array() in logs.
+* Updated a variable name from capital letters to lowercase
+
+2020.11.06 - version 12.0.0
+
+* NEW: Now is PSD2 Ready. Check Redsys (by Jose Conti) settings.
+* NEW: Added items to Site Health.
+* Redsys Browser iframe. Check Redsys (by Jose Conti) settings.
+* Declared compatibility with WooCommerce 4.6
+
+
+2020.08.06 - version 9.4.0
+
+* NEW: Now you can select what to show in Redsys Description
+* NEW: Added a very big Notice Warning when other Redsys plugin is in use.
+* Declared compatibility with WooCommerce 4.4
+
+2020.07.24 - version 9.3.0
+
+* Added new languages
+* Added more priority to WCRed() function
+
+2020.07.16 - version 9.2.3
+
+* Fixed InSite.
+
+2020.07.13 - version 9.2.2
+
+* Fixed Charge Orders Bulk Action.
+
+2020.07.12 - version 9.2.1
+
+* Fixed all Bulk Actions.
+* Removed many notices, included in Redsys API files.
+* Fixed a Ghost column when Invoices is active.
+* Updated po/mo files
+
+2020.07.09 - version 9.2.0
+
+* NEW: Now there is a Gateway for Direct Debit so you can use plugins for Gateway Logic for use it.
+* NEW: Now you can customize the button text at the checkout by Gateway
+* NEW: Now you can customize the button colors at the checkout by Gateway
+* NEW: Added Redsys authorization number to Thank you page. Activate from Redsys (by Jose Conti)
+* Removed dimisible Scripts
+* Fixed: Missing default inSite Logo at the checkout
+* Fixed: Fatal error at Redsys Endpoint when Subscriptions don't save token is active.
+* Fixed: Fixed an error with MasterPass End Point.
+* Fixed: authorize preauthorizartions error if Redsys (by Jose Conti) is empty.
+* Fixed: Many annotations in preauthorizations order.
+* Fixed: Compatibility with Custom User Registration Fields for WooCommerce
+* Declared compatibility with WooCommerce 4.3
+* Updated po/mo files
+
+2020.06.10 - version 9.1.1
+
+* Fixed: Forgot to add InSite file.
+
+2020.06.09 - version 9.1.0
+
+* NEW: Added InSite
+
+2020.06.02 - version 9.0.2
+
+* Improved Tokens Check
+
+2020.05.31 - version 9.0.1
+
+* Improved notice in the Checkout about Gateways in Test Mode.
+* Fixed a problem with Webservice. A deprecated field was causing errors with the signature.
+
+
+2020.05.25 - version 9.0.0
+
+* NEW: Added Redsys Bank Transfer
+* NEW: Added Checkout Notice for know when a Gateway is in Test Mode
+* Updated where to find Gateways Logs
+
+2020.05.22 - version 8.0.0
+
+* NEW: Added exclusive gateway for pre-authorizations through Redsys.
+* NEW: Now the customer name is sent to Redsys.
+* Added more functions to WooCommerce Redsys Gateway API.
+* Fixed an error with language selections at MasterPass settings.
+* Fixed a notice that caused a header already send.
+
+2020.04.23 - version 7.1.0
+
+* NEW: Added bulk Refund action.
+* Fixed problem approving pre-authorization at some servers.
+
+2020.04.22 - version 7.0.2
+
+* Fixed error at product screen > Private Product tab.
+* Fixed including email file.
+
+2020.04.21 - version 7.0.1
+
+* Fixed ALL Official Redsys API Files. The oficial API files there were causing header already sent
+
+2020.04.21 - version 7.0.0
+
+* NEW: Added MasterPass
+* New check of tokens. Before use a token, the plugin check if it is a Redsys token (specially for Subscriptions).
+* New Year/Date token check before use it. Now, the plugin check if the Token is currently active, if it is not active, the Token is removed and a new token is requested.
+* Now you can disable tokenization for WooCommerce Subscriptions. Tokenization is enabled by default (Enable Pay with One Click is not needed).
+* Now, all Payment methods are in WooCommerce Gateways list.
+* Refactoring allowed currencies check.
+* Added more languages support
+* Removed Orders Export.
+* General refactoring code & adding tools for developers with magic global function WCRed()
+* Date, hour, auth Data unification in order admin page.
+* Removed iUpay
+* Declared compatibility with WooCommerce 4.0
+* Declared compatibility with WordPress 5.4
+
+2020.02.07 - version 6.1.0
+
+* NEW: Refunds Bizum
+* NEW: Test mode by User (Bizum).
+* NEW: Test SHA256 at settings (Credit card & Bizum)
+* Improvement: Now you don't have to activate 1-click payment to get the token if the order is a subscription.
+* Improvement: Better update notice.
+* Fixed: Now a log is not saved that was saved even if the Redsys log was not activated.
+
+
+2020.01.01 - version 6.0.0
+
+* NEW: Added Bizum
+* NEW: Added compatibility with WooCommerce Deposits.
+* Fixed a problema with Redsys Credit Card Image Widget. It was inadvertently removed in the previous version.
+* Now ALL Webservice connections are forced without verification.
+* Now, all new tokens are forced as default,
+
+2019.11.06 - version 5.4.5
+
+* Added more debug code.
+* Updated some deprecated subscriptions functions.
+
+2019.11.05 - version 5.4.4.1
+
+* Refactoring
+
+2019.11.05 - version 5.4.4
+
+* Fixed a bug inherited by a refactoring whereby currencies were not loaded correctly.
+* Fixed a typo in a sanitization function
+
+2019.10.30 - version 5.4.3
+
+* Fixed a bug where the invoice numbers were not shown in the order list.
+* Added a check on the than you page in case someone arrives directly without being redirected by an order.
+* Fixed a bug where if there was a user in the list of user test mode, that user always used the gateway in test mode even if the test mode was not activated.
+* I have eliminated the possibility for users to change their payment method, as WooCommerce charges the subscription fee again. I will look for a way that does not charge anything.
+* Improved the design of the administration notice about updates.
+
+2019.10.15 - version 5.4.2
+
+* Fixed a strange problem where in some shops a development filter was loaded and caused the thankyou page to go blank.
+
+2019.10.14 - version 5.4.1
+
+* I've hidden the option of adding payment methods through Redsys because I didn't get a valid solution from the developers of WooCommerce.
+* I have fixed the problem with 0 amount payments when there is a user token.
+
+2019.10.07 - version 5.4.0
+
+* NEW: Added test mode for specific users.
+* NEW: Added a Widget for Credit cards.
+* NEW; Now, when a subscription fails, scheduled woocommerce_scheduled_subscription_payment_retry is created.
+* NEW: If there is a problem renewing a subscription, an email is now sent to the site administrator.
+* NEW: Added Order comments with the error when there is a problem renewing a subscription 
+* Added a separate file for currencies.
+* Added more debug lines
+* Fixed the double email by Subscription renewal.
+
+2019.09.18 - version 5.3.1
+
+* NEW: Added Fake data when Redsys doesn't send some fields.
+* Fixed a rare problem with Subscription renewals.
+
+2019.09.11 - version 5.3.0
+
+* NEW: Added Redsys Bulk Action: "Approve Pre-authorization".
+
+2019.09.09 - version 5.2.0
+
+* NEW: Added Redsys Bulk Action: "Immediate Redsys Charge".
+* Fixed a string.
+
+2019.09.06 - version 5.1.3
+
+* NEW: Added a notice linking to PSD2 / SCA. Post.
+* NEW: Added +230 new currencies supported by Redsys.
+
+2019.08.25 - version 5.1.2
+
+* Fixed a problem when the when the price is less than 1
+
+2019.07.23 - version 5.1.1
+
+* Fixed a Notice in the dashboard
+
+2019.07.22 - version 5.1.0
+
+* NEW: Added a Check at Thank you page. If a customer arrive to Thank you page, and the order has not been market as paid, and email is send to administrator. Go to settings for activate it and/or modify text.
+* Added many index.php
+* NEW: Added a notification to explain all the improvements that have been made in the new version.
+
+2019.07.15 - version 5.0.1
+
+* Fixed a problem with redirection related to new Subscription feature.
+* Refactoring
+
+2019.07.15 - version 5.0.0
+
+* NEW: Added compatibility with WooCommerce Subscriptions
+
+2019.07.12 - version 4.7.0
+
+* NEW: Payment with 1 click without leaving the website
+* NEW: Now the plugin recognizes new credit cards added by Redsys.
+* More debug information
+
+2019.03.07 - version 4.6.2
+
+* Fixed a random problem with some themes related to a redirection option
+
+2019.03.04 - version 4.6.1.1
+
+* Fixed dismissible admin_notices
+
+2019.03.04 - version 4.6.1
+
+* NEW: Added a notice in the WordPress Dashboard for remember that you can contact if there is a problem with the plugin.
+* Fixed Translation strings.
+* Updated mo/po files
+
+2019.03.04 - version 4.6.0
+
+* NEW: Now you can enable an email to be sent to the customer when he has a problem paying at Redsys. This helps the recovery of abandoned carts due to customer frustration with payment.
+* NEW: Added a filter to modify email text.
+* NEW: Added a link to make a twit if you like the plugin.
+* Fixed some notices.
+* Updated deprecated function.
+* Updated mo/po files
+
+2019.02.25 - version 4.5.1
+
+* Now you can select what to do after payment. Mark as Processing (WooCommerce Default) or Mark as Complete.
+
+2019.01.15 - version 4.5.0
+
+* NEW: Added currency Redsys Code to filter
+* NEW: Added more info to emails when a customer has a problem in Redsys.
+* NEW: Added email when Pay with one click (Tokenization) is active but Redsys is not sending all needed data in the callback.
+* NEW: Now SHA256, currency and terminal are saved as Order Metadata.
+* NEW: Added 3 helpful support link in Redsys Settings (Plugin documentation, FAQ & Open a Ticket)
+
+2018.06.22 - version 4.4.1
+
+* Fixed a multiform on order-pay
+* Fixed a problem with Microsoft Edge Browser, in some cases, Redsys can respond with order already send.
+
+2018.06.18 - version 4.4.0
+
+* NEW: Added a filter for modify Redsys valors from a third plugins or Theme.
+* Fixed a problem with the redirection to Redsys with some Chrome versions.
+
+2018.05.14 - version 4.3.0
+
+* NEW: Added Type of payment Dropdown.
+* NEW: Added Direct Debit payment
+* NEW: Added Private Products
+* updated po/mo
+
+2018.05.10 - version 4.2.0
+
+* WANRNING: Renamed main file (New WooCommerce Marked Place requeriment). YOU WILL NEED TO REACTIVATE THE PLUGIN
+* NEW: Added Preauthorizations.
+* NEW: Added Approve preauthorization from orders page.
+* NEW: Added option for redirect to checkout after add a product to the cart.
+* Updated po/mo.
+* Fixed Notice: prueba not defined.
+* Added Woo header
+
+2018.03.09 - version 4.1.0
+
+* NEW: Added ability to send emails when a payment fails with information about the payment errors. Check extension setting.
+* Updated po/mo
+
+2018.03.05 - version 4.0.1
+
+* Added more allowed currencies.
+* Improved credit cards identification.
+* Updated Headers extension
+* Updated po/mo
+
+2018.02.21 - version 4.0.0
+
+* NEW: Added refund.
+* NEW: Added Tokenization (Pay with 1 click).
+* NEW: Added ability for customize checkout logo.
+* NEW: Added Redsys API for PHP 7.x
+* Updated deprecated code.
+
+2017.02.20 - version 3.2.0
+
+* NEW: Added compatibility with SNI Certificates (ex: Let's Encrypt). You need to activate SNI compatibility in Redsys Settings.
+
+2016.02.17 - version 3.1.1
+
+* Fixed language selection
+* Removing obsolete SHA-1 code
+* Fixed Iupay message
+* Updated some messages
+* Updated language files
+
+2015.11.03 - version 3.0.0
+
+* NEW: Added new SHA-256 API to Redsys.
+* NEW: Added new SHA-256 API to Iupay.
+* NEW: Added check for if the admin added the new secret SHA-256 Redsys settings.
+* NEW: Added check for if the admin added the new secret SHA-256 for Iupay settings.
+* NEW: Added Check for mcrypt_encrypt needed for the new SHA-256 API.
+* Updated translation files.
+
+2015.08.05 - Version 2.1.0
+
+* Fixed a bug in Sequential Invoice number.
+
+2015.06.02 - Version 2.0.0
+
+* NEW: Added Iupay!.
+* NEW: Added Sequential Invoice number.
+* NEW: Added Export Orders to CSV.
+* Updated Redsys URL
+* Fixed code for some test Banks.
+* Added Ds_Merchant_MerchantName
+
+2015.2.11 - version 1.9.0
+* Added compatibility with WooCommerce 2.3
+
+2014.08.08 - version 1.8.0
+ * Added some meta to Orders
+ * Ds_AuthorisationCode
+ * Ds_Date
+ * Ds_Hour
+ * Ds_AuthorisationCode
+ * Ds_Card_Country
+
+2014.06.21 - version 1.7.0
+ * NEW: Added compatibility with WPML. Now, the Redsys Gateway is shown in the customer language if WPML is installed.
+
+2014.06.15 - version 1.6.0
+ * NEW: Added compatibility with "WooCommerce Sequential Order Numbers Pro"
+
+2014.05.06 - version 1.5.1
+ * Fixed Terminal number.
+
+2014.04.30 - version 1.5.0
+ * NEW: Added ability for select the language for Redsys Gateway from admin panel.
+ * NEW: Added a Second Terminal, now the Admins can set a second terminal.
+ * Fixed a problem with shops under HTTPS
+
+2014.04.23 - version 1.4.0
+ * Fixed return url when the payment fails
+
+2014.01.10 - version 1.3.0
+ * Compatibility fix with WooCommerce 2.1
+
+2013.10.09 - version 1.2.0
+ * Fix a posible problem with duplicated orders number and Redsys Gateway if the customer go back.
+
+2013.06.25 - version 1.1.0
+ * Fixed odd caracter
+ * Added BRL currency
+
+2013.03.21 - version 1.0.0
+ * First Release
