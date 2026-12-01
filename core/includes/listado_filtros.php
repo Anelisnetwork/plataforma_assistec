@@ -1,5 +1,5 @@
 <?php
-$tipo_informes=array('Ocupación', 'Eficacia/Productividad', 'Eficiencia/Rendimiento', 'Margen vta. PR', 'Nº de entradas', 'Tiempo por entrada', 'Importe medio por OR', 'Importe de MO por OR', 'Importe PR por OR', 'Coste personal');
+$tipo_informes=array('Ocupación', 'Eficacia/Productividad', 'Eficiencia/Rendimiento', 'Margen vta. PR', 'Nº de entradas', 'Tiempo por entrada', 'Ticket medio', 'Importe de MO por OR', 'Importe PR por OR', 'Coste hora real');
 
 $prov_todas='ALL';
 $filtro_prov='';
@@ -121,7 +121,7 @@ foreach ($talleres as $key => $taller) {
 			$res_7='';
 			$dato_8=round($mediapr,2);
 			$res_8='';
-			$dato_9=round($dato_mes[0]->da_costepersonal,2);
+			$dato_9=$hfacturadas==0?'':round(($dato_mes[0]->da_costepersonal+$dato_mes[0]->da_costeestructura)/$hfacturadas,2);
 			$res_9='';
 		}
 		else{
@@ -151,7 +151,7 @@ foreach ($talleres as $key => $taller) {
 			$idn==0?'':$col++;
 			//echo $t_inf.'<br>';
 			valor_celda($col.$cell,${'dato_'.$t_inf});
-			$t_inf==6||$t_inf==7||$t_inf==8?f_euro($col.$cell):'';
+			$t_inf==6||$t_inf==7||$t_inf==8||$t_inf==9?f_euro($col.$cell):'';
 			centrado($col.$cell);
 			ancho_col_auto($col);
 			color_bg($col.$cell,$color_bg);

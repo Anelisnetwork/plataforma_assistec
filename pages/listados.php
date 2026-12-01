@@ -19,12 +19,12 @@
             3=Margen vta. PR
             4=Nº de entradas
             5=Tiempo por entrada
-            6=Importe medio por OR
+            6=Ticket medio
             7=Importe de MO por OR
             8=Importe PR por OR
-            9=Coste personal
+            9=Coste hora real
             */
-            $tipo_informes=array('Ocupación', 'Eficacia/Productividad', 'Eficiencia/Rendimiento', 'Margen vta. PR', 'Nº de entradas', 'Tiempo por entrada', 'Importe medio por OR', 'Importe de MO por OR', 'Importe PR por OR', 'Coste personal');
+            $tipo_informes=array('Ocupación', 'Eficacia/Productividad', 'Eficiencia/Rendimiento', 'Margen vta. PR', 'Nº de entradas', 'Tiempo por entrada', 'Ticket medio', 'Importe de MO por OR', 'Importe PR por OR', 'Coste hora real');
             ?>
 
             <?php foreach($tipo_informes as $key=>$tipo_informe){?>
