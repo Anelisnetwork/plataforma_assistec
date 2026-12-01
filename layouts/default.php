@@ -51,6 +51,16 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
 
                 <!-- app sidebar menu -->
                 <div id="app-sidebar-menu" class="app-sidebar-menu">
+                    <?php if($_SESSION['datos_'._ID_PAG_]['datos_user']['rango']==2){
+                        $red_talleres=dame_red_talleres();?>
+                    <div class="mb-3" style="min-width:0;max-width:100%">
+                        <select name="admin_taller" id="admin_taller" class="form-select form-select-sm w-100" onchange="cambia_taller(this.value)">
+                            <?php foreach ($red_talleres as $red_taller){?>
+                                <option value="<?=$red_taller->ta_idtaller?>"<?=$red_taller->ta_idtaller==$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']?' selected="selected"':''?>><?=u8d_($red_taller->ta_nombre)?></option>
+                            <?php }?>
+                        </select>
+                    </div>
+                    <?php }?>
                     <ul>
                         <?php foreach($lista_pages as $npage){
                         $seccpage = dame_secciones($npage->mo_url);
@@ -114,6 +124,12 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
                             </ul>
                         </li>
                     </ul>
+                    <?php if($_SESSION['datos_'._ID_PAG_]['datos_user']['rango']==2){?>
+                    <form action="<?=_RAIZ_?>descarga_excel/" method="post" name="excel_taller_ID" id="excel_taller_ID" class="mb-2">
+                        <input type="hidden" name="tipo_archivo" id="tipo_archivo_ids" value="listado_excel_talleres_ids" />
+                        <button type="submit" class="btn btn-sm btn-light w-100">Descargar listado de IDs</button>
+                    </form>
+                    <?php }?>
                     <a href="https://assistec.es/club-re-evolution/" class="btn btn-sm btn-secondary w-100">Volver a Assitec</a>
                 </div>
                 <!-- app sidebar menu end -->
