@@ -94,7 +94,7 @@ if($seccion=='listado_talleres'){
 	$filtro_busq.=$tall_busq==''?'':' and (ta_nombre like "%'.$tall_busq.'%" or ta_contacto like "%'.$tall_busq.'%" or ta_socio like "%'.$tall_busq.'%" or ta_email like "%'.$tall_busq.'%" or ta_localidad like "%'.$tall_busq.'%" or ta_provincia like "%'.$tall_busq.'%" or uf_denomsoc like "%'.$tall_busq.'%" or uf_cifnif like "%'.$tall_busq.'%" or uf_nomcom like "%'.$tall_busq.'%" or uf_contacto like "%'.$tall_busq.'%" or uf_email like "%'.$tall_busq.'%" or uf_localidad like "%'.$tall_busq.'%" or uf_provincia like "%'.$tall_busq.'%")';
 
 	//echo 'select distinct ta_idtaller from talleres, usuarios_facturacion where 1 and ta_idtaller=uf_idtaller'.$filtro_busq.$filtro_tipo.$filtro_datos.' order by ta_nombre asc';
-	$lista_ids=array_comas('select distinct ta_idtaller from talleres, usuarios_facturacion where 1 and ta_idtaller=uf_idtaller'.$filtro_busq.$filtro_tipo.$filtro_datos.' order by ta_nombre asc');
+	$lista_ids=array_comas('select distinct ta_idtaller from talleres left join usuarios_facturacion on ta_idtaller=uf_idtaller where 1'.$filtro_busq.$filtro_tipo.$filtro_datos.' order by ta_nombre asc');
 
 	$ids_talleres=explode(',',$lista_ids);
 	
@@ -133,7 +133,6 @@ else if($seccion=='editar_taller'){
 	$d_tall=dame_datos_taller($idtaller);
 	count($d_tall)==0||$d_tall==''||$d_tall==NULL?fuera_de_aqui(_RAIZ_.'talleres'):null;
 	$d_tall_fac=dame_datos_facturacion($d_tall[0]->ta_iddirfac);
-	count($d_tall_fac)==0||$d_tall_fac==''||$d_tall_fac==NULL?fuera_de_aqui(_RAIZ_.'talleres'):null;
 	$token=$d_tall[0]->ta_log_token==''?md5('idtaller='.$d_tall[0]->ta_idtaller.' momento='.time()):$d_tall[0]->ta_log_token;
 	$d_tall[0]->ta_log_token==''?query("update talleres set ta_log_token='".$token."' where ta_idtaller=".$idtaller):null;
 }

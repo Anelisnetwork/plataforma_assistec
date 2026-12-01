@@ -1,4 +1,4 @@
-<?php 
+<?php
 if(isset($_SESSION['datos_'._ID_PAG_]['emitir_factura']['hayerrores'])){
 	$mensaje=$_SESSION['datos_'._ID_PAG_]['emitir_factura']['mensaje'];
 	if($_SESSION['datos_'._ID_PAG_]['emitir_factura']['hayerrores']==1){
@@ -17,22 +17,23 @@ if(isset($_SESSION['datos_'._ID_PAG_]['emitir_factura']['hayerrores'])){
 unset ($_SESSION['datos_'._ID_PAG_]['emitir_factura']);
 ?>
 <div class="table-responsive w-100">
-    <table class="table table-sm table-striped table-bordered">
+    <table class="table table-sm table-striped table-bordered align-middle">
         <thead>
             <tr>
-                <th style="">&nbsp;</th>
-                <th style="">TALLER</th>
-                <th style="">TELEFONO</th>
-                <th style="">CONTRATO</th>
-                <th style="">VENCIMIENTO</th>
-                <th style="; text-align:center">ABONADOS</th>
-                <th style="; text-align:center; border:0px">FACTURAR</th>
+                <th>Número</th>
+                <th>Importe</th>
+                <th>Cliente</th>
+                <th>Emisión</th>
+                <th>Vencimiento</th>
+                <th class="text-center">Estado</th>
+                <th class="text-center"></th>
+                <th class="text-center"></th>
             </tr>
         </thead>
         <tbody>
         <?php
         if(count($facturas)>0){
-            foreach($facturas as $key=>$factura){
+            foreach($facturas as $factura){
                 $estado=$factura->estado;
                 $idfactura=$factura->idfactura;?>
                 <tr>
@@ -41,26 +42,23 @@ unset ($_SESSION['datos_'._ID_PAG_]['emitir_factura']);
                     <td><?=$factura->cliente_nombre?></td>
                     <td><?=fecha($factura->fecha_emision)?></td>
                     <td><?=fecha($factura->fecha_vencimiento)?></td>
-                    <td style="text-align: center" id="estado_fac_<?=$idfactura?>"><?php include 'includes/f_est_'.$estado.'.php';?></td>
-                    <td style="text-align: center">
-                        <a target="_blank" href="<?=_RAIZ_.'pdf/'.en__('pdf_factura%%guardar%%'.$idfactura.'%%'.$factura->idcli.'').'/'?>"><img src="<?=_RAIZ_?>imagenes/mail_send.png" title="Enviar factura" ></a>
+                    <td class="text-center" id="estado_fac_<?=$idfactura?>"><?php include 'includes/f_est_'.$estado.'.php';?></td>
+                    <td class="text-center">
+                        <a target="_blank" href="<?=_RAIZ_.'pdf/'.en__('pdf_factura%%guardar%%'.$idfactura.'%%'.$factura->idcli.'').'/'?>"><img src="<?=_RAIZ_?>imagenes/mail_send.png" title="Enviar factura" alt=""></a>
                     </td>
-                    <td style="text-align: center">
-                        <a href="<?=_RAIZ_.$m.'/editar_factura/'.$idfactura.'/'?>"><img src="<?=_RAIZ_?>imagenes/editar.png" title="Editar factura" ></a>
+                    <td class="text-center">
+                        <a href="<?=_RAIZ_.$m.'/editar_factura/'.$idfactura.'/'?>"><img src="<?=_RAIZ_?>imagenes/editar.png" title="Editar factura" alt=""></a>
                     </td>
                 </tr>
             <?php }
         }
         else{?>
             <tr>
-                <td colspan="7" class="text-center">
-                    NO HAY RESULTADOS
-                </td>
+                <td colspan="8" class="text-center">NO HAY RESULTADOS</td>
             </tr>
         <?php }?>
         </tbody>
     </table>
 </div>
-    <?php $total_items=$total_filtrado;
+<?php $total_items=$total_filtrado;
 $npaginas>1?include('includes/paginador.php'):'';
-

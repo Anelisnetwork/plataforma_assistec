@@ -2,7 +2,7 @@
 <div class="d-flex flex-column align-items-center justify-content-start w-100 p-2 p-sm-5">
     <div class="d-flex flex-column flex-sm-row align-items-center justify-content-start w-100">
         <?php if($_SESSION['datos_'._ID_PAG_]['datos_user']['rango']!=1){?>
-        <a href="<?=_RAIZ_.$m.'/facturas/'?>" title="Facturas" class="fs_16 px-3 py-1 m-1 col-12 col-sm-auto btn btn-outline-secondary nav_seccion<?=$seccion=='facturas'?' actieo':''?>">Facturas</a>
+        <a href="<?=_RAIZ_.$m.'/facturas/'?>" title="Facturas" class="fs_16 px-3 py-1 m-1 col-12 col-sm-auto btn btn-outline-secondary<?=$seccion=='facturas'?' active':''?>">Facturas</a>
         <?php }
         else{?>
         <a href="<?=_RAIZ_.$m.'/vencimientos/'?>" title="Vencimientos" class="fs_16 px-3 py-1 m-1 col-12 col-sm-auto btn btn-outline-secondary nav_seccion<?=$seccion=='vencimientos'?' active':''?>">Vencimientos</a>
