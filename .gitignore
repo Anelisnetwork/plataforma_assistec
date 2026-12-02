@@ -1,3 +1,4 @@
 /chatbot/
 wordpress/wp-config.php
 docs/bbdd/
+.DS_Store

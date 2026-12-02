@@ -677,6 +677,253 @@ function assistec_redireccion_singular_procesos() {
 
 
 
+// Píldoras formativas: todas las publicadas, la más reciente primero.
+// También al filtrar un curso: el módulo reutiliza estos argumentos en el AJAX.
+add_filter( 'db_archive_module_args', 'assistec_pildoras_args_archivo', 99 );
+
+function assistec_pildoras_es_listado( $post_type ) {
+    if ( is_array( $post_type ) ) {
+        return count( $post_type ) === 1 && reset( $post_type ) === 'pildoras_formativas';
+    }
+    return $post_type === 'pildoras_formativas';
+}
+
+function assistec_pildoras_args_archivo( $args ) {
+    if ( ! is_array( $args ) || ! assistec_pildoras_es_listado( isset( $args['post_type'] ) ? $args['post_type'] : '' ) ) {
+        return $args;
+    }
+
+    $args['post_status']         = 'publish';
+    $args['orderby']             = 'date';
+    $args['order']               = 'DESC';
+    $args['posts_per_page']      = -1;
+    $args['paged']               = 1;
+    $args['offset']              = 0;
+    $args['ignore_sticky_posts'] = true;
+    unset( $args['meta_key'] );
+
+    return $args;
+}
+
+add_action( 'pre_get_posts', 'assistec_pildoras_listado_completo', PHP_INT_MAX );
+
+function assistec_pildoras_listado_completo( $query ) {
+    if ( ! $query instanceof WP_Query || ! assistec_pildoras_es_listado( $query->get( 'post_type' ) ) ) {
+        return;
+    }
+
+    if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return;
+    }
+
+    if ( (int) $query->get( 'posts_per_page' ) === 1 && ( $query->get( 'p' ) || $query->get( 'name' ) || $query->get( 'page_id' ) ) ) {
+        return;
+    }
+
+    if ( is_admin() && ! wp_doing_ajax() ) {
+        return;
+    }
+
+    $query->set( 'post_status', 'publish' );
+    $query->set( 'orderby', 'date' );
+    $query->set( 'order', 'DESC' );
+    $query->set( 'posts_per_page', -1 );
+    $query->set( 'paged', 1 );
+    $query->set( 'offset', 0 );
+    $query->set( 'meta_key', '' );
+    $query->set( 'ignore_sticky_posts', true );
+}
+
+add_filter( 'the_posts', 'assistec_pildoras_reordenar_resultados', PHP_INT_MAX, 2 );
+
+function assistec_pildoras_reordenar_resultados( $posts, $query ) {
+    if ( ! is_array( $posts ) || count( $posts ) < 2 ) {
+        return $posts;
+    }
+
+    if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return $posts;
+    }
+
+    if ( is_admin() && ! wp_doing_ajax() ) {
+        return $posts;
+    }
+
+    foreach ( $posts as $post ) {
+        if ( ! isset( $post->post_type ) || $post->post_type !== 'pildoras_formativas' ) {
+            return $posts;
+        }
+    }
+
+    usort(
+        $posts,
+        function ( $a, $b ) {
+            $fecha_a = strtotime( $a->post_date );
+            $fecha_b = strtotime( $b->post_date );
+
+            if ( $fecha_a === $fecha_b ) {
+                return (int) $b->ID - (int) $a->ID;
+            }
+
+            return ( $fecha_a > $fecha_b ) ? -1 : 1;
+        }
+    );
+
+    return $posts;
+}
+
+add_filter( 'posts_clauses', 'assistec_pildoras_ordenar_por_fecha', PHP_INT_MAX, 2 );
+
+function assistec_pildoras_ordenar_por_fecha( $clauses, $query ) {
+    if ( ! $query instanceof WP_Query || ! assistec_pildoras_es_listado( $query->get( 'post_type' ) ) ) {
+        return $clauses;
+    }
+
+    if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return $clauses;
+    }
+
+    if ( (int) $query->get( 'posts_per_page' ) === 1 && ( $query->get( 'p' ) || $query->get( 'name' ) || $query->get( 'page_id' ) ) ) {
+        return $clauses;
+    }
+
+    if ( is_admin() && ! wp_doing_ajax() ) {
+        return $clauses;
+    }
+
+    global $wpdb;
+    $clauses['orderby'] = "{$wpdb->posts}.post_date DESC";
+
+    return $clauses;
+}
+
+// Fecha de publicación en cada ficha y altura uniforme del listado.
+add_action( 'wp_footer', 'assistec_pildoras_fecha_y_altura' );
+
+function assistec_pildoras_fecha_y_altura() {
+    if ( is_admin() || isset( $_GET['et_fb'] ) ) {
+        return;
+    }
+
+    $uri_actual = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+    if ( strpos( $uri_actual, '/club-re-evolution/pildoras-formativas' ) === false ) {
+        return;
+    }
+
+    $posts_pildoras = get_posts( array(
+        'post_type'      => 'pildoras_formativas',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'orderby'        => 'date',
+        'order'          => 'DESC',
+    ) );
+
+    $fechas = array();
+    foreach ( $posts_pildoras as $pildora ) {
+        $fechas[ 'post-' . $pildora->ID ] = date_i18n( 'd/m/Y', strtotime( $pildora->post_date ) );
+    }
+    ?>
+    <style>
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .et_pb_column {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: auto;
+        }
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .et_pb_column > .et_pb_image:first-child .et_pb_image_wrap {
+            height: auto !important;
+            padding-bottom: 0 !important;
+            overflow: visible;
+        }
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .et_pb_column > .et_pb_image:first-child img {
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            object-position: center top;
+        }
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .dmach-post-title {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            min-height: 2.4em;
+            max-height: 2.4em;
+            line-height: 1.2em;
+        }
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .assistec-pildora-fecha {
+            margin: 8px 0 0 0 !important;
+        }
+        .dmach-grid-item[data-posttype="pildoras_formativas"] .assistec-pildora-fecha .dmach-acf-label {
+            font-weight: 600;
+            color: #212121;
+            margin-right: 6px;
+        }
+    </style>
+    <script type="text/javascript">
+    jQuery(document).ready(function($) {
+        var fechasPildoras = <?php echo wp_json_encode( $fechas ); ?>;
+
+        function marcaFecha(fecha) {
+            var partes = (fecha || '').split('/');
+            if (partes.length !== 3) {
+                return 0;
+            }
+            return (parseInt(partes[2], 10) * 10000) + (parseInt(partes[1], 10) * 100) + parseInt(partes[0], 10);
+        }
+
+        function ordenarRecientesPrimero() {
+            $('.divi-filter-archive-loop[data-posttype="pildoras_formativas"]')
+                .attr('data-sortorder', 'date')
+                .attr('data-sortasc', 'DESC');
+
+            $('.grid-posts').each(function() {
+                var grid = $(this);
+                var cards = grid.children('.dmach-grid-item[data-posttype="pildoras_formativas"]');
+                if (cards.length < 2) {
+                    return;
+                }
+
+                cards.get().sort(function(a, b) {
+                    var marcaA = marcaFecha(fechasPildoras['post-' + $(a).attr('data-id')]);
+                    var marcaB = marcaFecha(fechasPildoras['post-' + $(b).attr('data-id')]);
+                    return marcaB - marcaA;
+                }).forEach(function(card) {
+                    grid.append(card);
+                });
+            });
+        }
+
+        function pintarFechaPildoras() {
+            $('.dmach-grid-item[data-posttype="pildoras_formativas"]').each(function() {
+                var card = $(this);
+                if (card.hasClass('assistec-fecha-lista')) {
+                    return;
+                }
+
+                var fecha = fechasPildoras['post-' + card.attr('data-id')];
+                var destino = card.find('.et_pb_de_mach_acf_item').last();
+                if (fecha && destino.length) {
+                    destino.append(
+                        '<p class="dmach-acf-value assistec-pildora-fecha"><span class="dmach-acf-label">Fecha</span> ' + fecha + '</p>'
+                    );
+                }
+                card.addClass('assistec-fecha-lista');
+            });
+
+            ordenarRecientesPrimero();
+        }
+
+        pintarFechaPildoras();
+        $(document).ajaxComplete(function() {
+            setTimeout(pintarFechaPildoras, 300);
+        });
+    });
+    </script>
+    <?php
+}
+
 // Bucle masivo para recuperar tokens perdidos del Cuadro de Mando
 add_action( 'init', 'recuperar_tokens_b2b_masivamente' );
 
