@@ -335,6 +335,47 @@ add_action( 'user_register', 'assistec_profile_update_usuario_corporativo', 30 )
 add_action( 'profile_update', 'assistec_profile_update_usuario_corporativo', 30 );
 
 /**
+ * Al borrar en WP un usuario Red o Taller: baja lógica en plataforma y libera el email.
+ * No aplica a socios Club / otros roles.
+ */
+function assistec_borrar_usuario_corporativo( $user_id ) {
+	$user_id = absint( $user_id );
+	$user    = get_userdata( $user_id );
+	if ( ! $user ) {
+		return;
+	}
+
+	$es_red    = assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' );
+	$es_taller = assistec_usuario_tiene_rol( $user_id, 'um_taller' );
+	if ( ! $es_red && ! $es_taller ) {
+		return;
+	}
+
+	$respuesta = assistec_llamar_api_corporativa(
+		array(
+			'email'        => $user->user_email,
+			'first_name'   => $user->first_name,
+			'last_name'    => $user->last_name,
+			'parent_email' => $user->user_email,
+			'status'       => 'inactive',
+			'scope'        => 'delete',
+			'entity'       => $es_red ? 'red' : 'taller',
+			'source'       => 'wordpress_red_corporativa_delete',
+		)
+	);
+
+	delete_user_meta( $user_id, ASSISTEC_META_TOKEN_CORPORATIVO );
+
+	if ( is_wp_error( $respuesta ) ) {
+		assistec_log_corporativo( "Error al dar de baja en plataforma el usuario {$user_id}: " . $respuesta->get_error_message(), 'error' );
+		return;
+	}
+
+	assistec_log_corporativo( "Baja corporativa OK usuario WP {$user_id} ({$user->user_email})." );
+}
+add_action( 'delete_user', 'assistec_borrar_usuario_corporativo', 10, 1 );
+
+/**
  * Token corporativo usable ahora mismo.
  * - Red: meta + Estado Activa
  * - Taller: meta + Red padre con Estado Activa

@@ -4,6 +4,7 @@
  * - scope=red: crea/reactiva la propia Red (ta_idtipo=2, us_rango=2)
  * - scope=single: crea/reactiva taller hijo colgado de la Red
  * - scope=parent + inactive: revoca todos los hijos de la Red
+ * - scope=delete: baja lógica (us_estado=0) y libera el email para reutilizarlo
  */
 $clave_secreta = _SHARED_SECRET_;
 
@@ -45,6 +46,7 @@ $parent_email  = isset($datos['parent_email']) ? filter_var(trim($datos['parent_
 $nombre        = htmlspecialchars(strip_tags(trim(($datos['first_name'] ?? '') . ' ' . ($datos['last_name'] ?? ''))), ENT_QUOTES, 'UTF-8');
 $estado        = strtolower(htmlspecialchars(strip_tags(trim($datos['status'])), ENT_QUOTES, 'UTF-8'));
 $scope         = isset($datos['scope']) ? strtolower(htmlspecialchars(strip_tags(trim($datos['scope'])), ENT_QUOTES, 'UTF-8')) : 'single';
+$entity        = isset($datos['entity']) ? strtolower(htmlspecialchars(strip_tags(trim($datos['entity'])), ENT_QUOTES, 'UTF-8')) : '';
 
 if ($nombre === '') {
     $nombre = $email !== '' ? $email : $parent_email;
@@ -74,7 +76,8 @@ if (!function_exists('assistec_corporate_resolver_red')) {
     function assistec_corporate_resolver_red($parent_email) {
         $parent_email = addslashes($parent_email);
 
-        $q = "SELECT us_idtaller FROM usuarios WHERE (us_correo='$parent_email' OR us_nick='$parent_email') AND us_idtaller > 0 LIMIT 1";
+        // Solo usuarios activos: los dados de baja ya no ocupan el email.
+        $q = "SELECT us_idtaller FROM usuarios WHERE (us_correo='$parent_email' OR us_nick='$parent_email') AND us_idtaller > 0 AND us_estado='1' LIMIT 1";
         $id_taller = fetch_array($q, 'us_idtaller');
         if (!empty($id_taller)) {
             return (int) $id_taller;
@@ -92,6 +95,47 @@ if (!function_exists('assistec_corporate_resolver_red')) {
     }
 }
 
+if (!function_exists('assistec_corporate_soft_delete_by_email')) {
+    /**
+     * Baja lógica: us_estado=0, limpia token y libera correo/nick para poder reutilizarlos.
+     */
+    function assistec_corporate_soft_delete_by_email($email) {
+        if ($email === '') {
+            return array('error' => 'Email requerido para baja');
+        }
+
+        $email_sql = addslashes($email);
+        $q = "SELECT us_idusuario, us_idtaller, us_correo FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') LIMIT 1";
+        $dcli = fetch_assoc($q);
+        if (!$dcli) {
+            return array(
+                'id_usuario' => 0,
+                'mensaje'    => 'Usuario no encontrado en plataforma (nada que dar de baja): ' . $email,
+            );
+        }
+
+        $id_usuario = (int) $dcli['us_idusuario'];
+        $id_taller  = (int) $dcli['us_idtaller'];
+        $liberado   = 'baja_' . $id_usuario . '_' . $email;
+        if (strlen($liberado) > 190) {
+            $liberado = 'baja_' . $id_usuario . '_' . substr(md5($email), 0, 16);
+        }
+        $liberado_sql = addslashes($liberado);
+
+        query("UPDATE usuarios SET us_estado='0', wp_token='', us_correo='$liberado_sql', us_nick='$liberado_sql' WHERE us_idusuario='$id_usuario'");
+
+        if ($id_taller > 0) {
+            query("UPDATE talleres SET ta_email='$liberado_sql' WHERE ta_idtaller='$id_taller'");
+        }
+
+        return array(
+            'id_usuario' => $id_usuario,
+            'id_taller'  => $id_taller,
+            'mensaje'    => 'Baja lógica y email liberado: ' . $email . ' → ' . $liberado,
+        );
+    }
+}
+
 if (!function_exists('assistec_corporate_ensure_red')) {
     /**
      * Crea o reactiva la Red (taller tipo 2 + usuario rango 2).
@@ -106,7 +150,7 @@ if (!function_exists('assistec_corporate_ensure_red')) {
         $nombre_sql = addslashes($nombre !== '' ? $nombre : $email);
         $id_red     = assistec_corporate_resolver_red($email);
 
-        $q = "SELECT us_idusuario, us_estado, us_idtaller, us_rango, wp_token FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') LIMIT 1";
+        $q = "SELECT us_idusuario, us_estado, us_idtaller, us_rango, wp_token FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') AND us_estado='1' LIMIT 1";
         $dcli = fetch_assoc($q);
 
         if ($id_red <= 0) {
@@ -154,6 +198,42 @@ if (!function_exists('assistec_corporate_ensure_red')) {
             'mensaje' => $mensaje,
         );
     }
+}
+
+// ------------------------------------------------------------------
+// scope=delete: baja lógica + liberar email (solo corporativo WP)
+// ------------------------------------------------------------------
+if ($scope === 'delete') {
+    if ($email === '') {
+        http_response_code(400);
+        echo json_encode(array('error' => 'Datos inválidos: email requerido para delete'));
+        exit;
+    }
+
+    $resultado = assistec_corporate_soft_delete_by_email($email);
+    if (!empty($resultado['error'])) {
+        http_response_code(400);
+        echo json_encode(array('error' => $resultado['error'], 'success' => false, 'token' => ''));
+        exit;
+    }
+
+    // Si era una Red, desactivar hijos (sin liberar sus emails: pueden seguir en WP).
+    if ($entity === 'red' && !empty($resultado['id_taller'])) {
+        $id_red = (int) $resultado['id_taller'];
+        query("UPDATE usuarios u INNER JOIN talleres t ON u.us_idtaller = t.ta_idtaller SET u.us_estado='0' WHERE t.ta_idparent='$id_red'");
+        $resultado['mensaje'] .= '; hijos desactivados';
+    }
+
+    __log_error($resultado['mensaje'], 3, 'integracion-red-corporativa');
+
+    http_response_code(200);
+    echo json_encode(array(
+        'success' => true,
+        'mensaje' => $resultado['mensaje'],
+        'token'   => '',
+        'id_red'  => $resultado['id_taller'] ?? 0,
+    ));
+    exit;
 }
 
 // ------------------------------------------------------------------
@@ -234,7 +314,7 @@ if ($estado === 'active') {
     $email_sql = addslashes($email);
     $nombre_sql = addslashes($nombre);
 
-    $q = "SELECT us_idusuario, us_estado, us_idtaller, wp_token FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') LIMIT 1";
+    $q = "SELECT us_idusuario, us_estado, us_idtaller, wp_token FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') AND us_estado='1' LIMIT 1";
     $dcli = fetch_assoc($q);
 
     if ($dcli) {
@@ -249,7 +329,7 @@ if ($estado === 'active') {
             query("UPDATE usuarios SET us_idtaller='$id_taller_hijo' WHERE us_idusuario='$id_usuario'");
         }
 
-        if ($dcli['us_estado'] == '1' && !empty($dcli['wp_token'])) {
+        if (!empty($dcli['wp_token'])) {
             $token_usuario = $dcli['wp_token'];
             $mensaje = 'Usuario corporativo ya activo bajo la red ' . $id_red;
         } else {
@@ -285,9 +365,9 @@ if ($estado === 'active') {
             exit;
         }
         $email_sql = addslashes($email);
-        $q = "SELECT us_idusuario, us_estado FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') LIMIT 1";
+        $q = "SELECT us_idusuario, us_estado FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') AND us_estado='1' LIMIT 1";
         $dcli = fetch_assoc($q);
-        if ($dcli && $dcli['us_estado'] != '0') {
+        if ($dcli) {
             query("UPDATE usuarios SET us_estado='0' WHERE us_idusuario='{$dcli['us_idusuario']}'");
         }
         $mensaje = 'Usuario corporativo inactivado: ' . $email;
