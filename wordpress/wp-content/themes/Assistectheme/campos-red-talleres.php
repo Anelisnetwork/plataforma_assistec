@@ -114,6 +114,11 @@ function assistec_estilo_campos_licencia() {
 			width: 260px !important;
 			max-width: 260px !important;
 		}
+		[data-key="field_assistec_taller_id_padre"] .select2-container,
+		[data-key="field_assistec_taller_id_padre"] select {
+			width: 260px !important;
+			max-width: 260px !important;
+		}
 		.acf-field-field_assistec_red_precio_unitario input,
 		.acf-field-field_assistec_red_limite_licencias input,
 		.acf-field-field_assistec_red_fecha_compra input,
