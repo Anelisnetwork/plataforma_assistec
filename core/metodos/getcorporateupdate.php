@@ -1,7 +1,9 @@
 <?php
 /**
- * Sincronización corporativa Red → Taller (sin membresía Club).
- * Crea/reactiva el taller hijo colgado de la Red (ta_idparent) y emite wp_token.
+ * Sincronización corporativa Red / Taller (sin membresía Club).
+ * - scope=red: crea/reactiva la propia Red (ta_idtipo=2, us_rango=2)
+ * - scope=single: crea/reactiva taller hijo colgado de la Red
+ * - scope=parent + inactive: revoca todos los hijos de la Red
  */
 $clave_secreta = _SHARED_SECRET_;
 
@@ -32,14 +34,14 @@ if (empty($token_recibido) || !verify_token($token_recibido, $clave_secreta)) {
 $json_data = file_get_contents('php://input');
 $datos = json_decode($json_data, true);
 
-if (empty($datos) || empty($datos['parent_email']) || empty($datos['status'])) {
+if (empty($datos) || empty($datos['status'])) {
     http_response_code(400);
-    echo json_encode(array('error' => 'Datos inválidos: se requieren parent_email y status'));
+    echo json_encode(array('error' => 'Datos inválidos: se requiere status'));
     exit;
 }
 
 $email         = isset($datos['email']) ? filter_var(trim($datos['email']), FILTER_SANITIZE_EMAIL) : '';
-$parent_email  = filter_var(trim($datos['parent_email']), FILTER_SANITIZE_EMAIL);
+$parent_email  = isset($datos['parent_email']) ? filter_var(trim($datos['parent_email']), FILTER_SANITIZE_EMAIL) : '';
 $nombre        = htmlspecialchars(strip_tags(trim(($datos['first_name'] ?? '') . ' ' . ($datos['last_name'] ?? ''))), ENT_QUOTES, 'UTF-8');
 $estado        = strtolower(htmlspecialchars(strip_tags(trim($datos['status'])), ENT_QUOTES, 'UTF-8'));
 $scope         = isset($datos['scope']) ? strtolower(htmlspecialchars(strip_tags(trim($datos['scope'])), ENT_QUOTES, 'UTF-8')) : 'single';
@@ -50,6 +52,19 @@ if ($nombre === '') {
 
 $token_usuario = '';
 $mensaje = '';
+$id_red = 0;
+
+if (!function_exists('assistec_corporate_mint_token')) {
+    function assistec_corporate_mint_token() {
+        $token_usuario = generate_token();
+        $token_existe = num_rows("SELECT us_idusuario FROM usuarios WHERE wp_token='$token_usuario'");
+        while ($token_existe > 0) {
+            $token_usuario = generate_token();
+            $token_existe = num_rows("SELECT us_idusuario FROM usuarios WHERE wp_token='$token_usuario'");
+        }
+        return $token_usuario;
+    }
+}
 
 if (!function_exists('assistec_corporate_resolver_red')) {
     /**
@@ -77,27 +92,136 @@ if (!function_exists('assistec_corporate_resolver_red')) {
     }
 }
 
-if (!function_exists('assistec_corporate_mint_token')) {
-    function assistec_corporate_mint_token() {
-        $token_usuario = generate_token();
-        $token_existe = num_rows("SELECT us_idusuario FROM usuarios WHERE wp_token='$token_usuario'");
-        while ($token_existe > 0) {
-            $token_usuario = generate_token();
-            $token_existe = num_rows("SELECT us_idusuario FROM usuarios WHERE wp_token='$token_usuario'");
+if (!function_exists('assistec_corporate_ensure_red')) {
+    /**
+     * Crea o reactiva la Red (taller tipo 2 + usuario rango 2).
+     * Devuelve array(id_red, token, mensaje) o array con error.
+     */
+    function assistec_corporate_ensure_red($email, $nombre, $activar) {
+        if ($email === '') {
+            return array('error' => 'Email de la Red requerido');
         }
-        return $token_usuario;
+
+        $email_sql  = addslashes($email);
+        $nombre_sql = addslashes($nombre !== '' ? $nombre : $email);
+        $id_red     = assistec_corporate_resolver_red($email);
+
+        $q = "SELECT us_idusuario, us_estado, us_idtaller, us_rango, wp_token FROM usuarios WHERE (us_correo='$email_sql' OR us_nick='$email_sql') LIMIT 1";
+        $dcli = fetch_assoc($q);
+
+        if ($id_red <= 0) {
+            // Crear taller tipo Red
+            query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('2', '0', '0', '$nombre_sql', '$nombre_sql', '', '$email_sql', '', '', '', '', '0', '', '', 0)");
+            $id_red = (int) insertado();
+        } else {
+            query("UPDATE talleres SET ta_idtipo='2', ta_idparent='0', ta_nombre='$nombre_sql', ta_email='$email_sql' WHERE ta_idtaller='$id_red'");
+        }
+
+        $token_usuario = '';
+
+        if ($dcli) {
+            $id_usuario = (int) $dcli['us_idusuario'];
+            query("UPDATE usuarios SET us_idtaller='$id_red', us_rango='2' WHERE us_idusuario='$id_usuario'");
+
+            if ($activar) {
+                if ($dcli['us_estado'] == '1' && !empty($dcli['wp_token'])) {
+                    $token_usuario = $dcli['wp_token'];
+                } else {
+                    $token_usuario = assistec_corporate_mint_token();
+                    query("UPDATE usuarios SET us_estado='1', wp_token='$token_usuario' WHERE us_idusuario='$id_usuario'");
+                }
+                $mensaje = 'Red corporativa activa: ' . $id_red;
+            } else {
+                query("UPDATE usuarios SET us_estado='0' WHERE us_idusuario='$id_usuario'");
+                $mensaje = 'Red corporativa inactiva: ' . $id_red;
+            }
+        } else {
+            query("INSERT INTO usuarios (us_nick, us_correo, us_pass, us_fecha_alta, us_estado, us_rango, us_idtaller, wp_token) VALUES ('$email_sql', '$email_sql', '', '" . date('Y-m-d H:i:s') . "', '0', '2', '$id_red', 0)");
+            $id_usuario = insertado();
+
+            if ($activar) {
+                $token_usuario = assistec_corporate_mint_token();
+                query("UPDATE usuarios SET wp_token='$token_usuario', us_estado='1' WHERE us_idusuario='$id_usuario'");
+                $mensaje = 'Red corporativa creada: ' . $id_red;
+            } else {
+                $mensaje = 'Red corporativa creada inactiva: ' . $id_red;
+            }
+        }
+
+        return array(
+            'id_red'  => $id_red,
+            'token'   => $token_usuario,
+            'mensaje' => $mensaje,
+        );
     }
+}
+
+// ------------------------------------------------------------------
+// scope=red: alta / activación / desactivación de la propia Red
+// ------------------------------------------------------------------
+if ($scope === 'red') {
+    if ($email === '') {
+        http_response_code(400);
+        echo json_encode(array('error' => 'Datos inválidos: email de la Red requerido'));
+        exit;
+    }
+
+    $activar = ($estado === 'active');
+    if (!$activar && !in_array($estado, array('inactive', 'cancelled', 'expired', 'paused'), true)) {
+        http_response_code(400);
+        echo json_encode(array('error' => 'Status no reconocido: ' . $estado));
+        exit;
+    }
+
+    $resultado = assistec_corporate_ensure_red($email, $nombre, $activar);
+    if (!empty($resultado['error'])) {
+        http_response_code(400);
+        echo json_encode(array('error' => $resultado['error'], 'success' => false, 'token' => ''));
+        exit;
+    }
+
+    // Si se inactiva la Red, revocar también sus talleres hijos
+    if (!$activar && !empty($resultado['id_red'])) {
+        $id_red = (int) $resultado['id_red'];
+        query("UPDATE usuarios u INNER JOIN talleres t ON u.us_idtaller = t.ta_idtaller SET u.us_estado='0' WHERE t.ta_idparent='$id_red'");
+        $resultado['mensaje'] .= '; hijos revocados';
+    }
+
+    __log_error($resultado['mensaje'], 3, 'integracion-red-corporativa');
+
+    http_response_code(200);
+    echo json_encode(array(
+        'success' => true,
+        'mensaje' => $resultado['mensaje'],
+        'token'   => $resultado['token'],
+        'id_red'  => $resultado['id_red'],
+    ));
+    exit;
+}
+
+// ------------------------------------------------------------------
+// Talleres hijos: hace falta la Red padre (se crea si no existe)
+// ------------------------------------------------------------------
+if ($parent_email === '') {
+    http_response_code(400);
+    echo json_encode(array('error' => 'Datos inválidos: se requiere parent_email'));
+    exit;
 }
 
 $id_red = assistec_corporate_resolver_red($parent_email);
 if ($id_red <= 0) {
-    http_response_code(400);
-    echo json_encode(array(
-        'error'   => 'Red padre no encontrada en la plataforma. Cree antes la red en el cuadro de mando.',
-        'success' => false,
-        'token'   => '',
-    ));
-    exit;
+    // Crear la Red automáticamente a partir del email padre
+    $resultado_red = assistec_corporate_ensure_red($parent_email, $parent_email, true);
+    if (!empty($resultado_red['error']) || empty($resultado_red['id_red'])) {
+        http_response_code(400);
+        echo json_encode(array(
+            'error'   => $resultado_red['error'] ?? 'No se pudo crear la Red padre en la plataforma',
+            'success' => false,
+            'token'   => '',
+        ));
+        exit;
+    }
+    $id_red = (int) $resultado_red['id_red'];
 }
 
 if ($estado === 'active') {
@@ -125,13 +249,12 @@ if ($estado === 'active') {
             query("UPDATE usuarios SET us_idtaller='$id_taller_hijo' WHERE us_idusuario='$id_usuario'");
         }
 
-        // Si ya está activo y tiene token, lo reutilizamos (como el Club cuando no regenera).
         if ($dcli['us_estado'] == '1' && !empty($dcli['wp_token'])) {
             $token_usuario = $dcli['wp_token'];
             $mensaje = 'Usuario corporativo ya activo bajo la red ' . $id_red;
         } else {
             $token_usuario = assistec_corporate_mint_token();
-            query("UPDATE usuarios SET us_estado='1', wp_token='$token_usuario' WHERE us_idusuario='$id_usuario'");
+            query("UPDATE usuarios SET us_estado='1', wp_token='$token_usuario', us_rango='3' WHERE us_idusuario='$id_usuario'");
             $mensaje = 'Usuario corporativo reactivado bajo la red ' . $id_red;
         }
     } else {

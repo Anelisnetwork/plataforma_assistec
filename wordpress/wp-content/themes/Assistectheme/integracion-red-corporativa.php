@@ -191,6 +191,50 @@ function assistec_sync_taller_inactivo( $taller_user_id ) {
 }
 
 /**
+ * Crea o actualiza la propia Red en la plataforma (taller tipo 2 + usuario rango 2).
+ */
+function assistec_sync_red( $red_user_id ) {
+	$red_user_id = absint( $red_user_id );
+	if ( ! assistec_usuario_tiene_rol( $red_user_id, 'um_red-de-talleres' ) ) {
+		return false;
+	}
+
+	$red = get_userdata( $red_user_id );
+	if ( ! $red ) {
+		return false;
+	}
+
+	$estado = assistec_estado_red( $red_user_id );
+	// Solo Activa abre acceso en plataforma; sin estado o Inactiva → Inactivo.
+	$activar = ( 'activa' === $estado );
+
+	$respuesta = assistec_llamar_api_corporativa(
+		array(
+			'email'        => $red->user_email,
+			'first_name'   => $red->first_name,
+			'last_name'    => $red->last_name,
+			'parent_email' => $red->user_email,
+			'status'       => $activar ? 'active' : 'inactive',
+			'scope'        => 'red',
+			'source'       => 'wordpress_red_corporativa',
+		)
+	);
+
+	if ( is_wp_error( $respuesta ) ) {
+		return false;
+	}
+
+	if ( ! empty( $respuesta['token'] ) ) {
+		update_user_meta( $red_user_id, ASSISTEC_META_TOKEN_CORPORATIVO, sanitize_text_field( $respuesta['token'] ) );
+		assistec_log_corporativo( "Token corporativo de Red guardado para usuario {$red_user_id}." );
+	} elseif ( ! $activar ) {
+		delete_user_meta( $red_user_id, ASSISTEC_META_TOKEN_CORPORATIVO );
+	}
+
+	return $activar;
+}
+
+/**
  * Revoca o reactiva todos los talleres hijos de una Red.
  */
 function assistec_sync_hijos_de_red( $red_user_id, $activar ) {
@@ -240,24 +284,23 @@ function assistec_sync_hijos_de_red( $red_user_id, $activar ) {
 }
 
 /**
- * Tras guardar campos ACF de usuario (momento fiable para ID Padre / estado).
+ * Punto único de sincronización al guardar un usuario Red o Taller.
+ * La clave incluye estado e ID Padre para que un profile_update temprano
+ * no bloquee el acf/save_post posterior (cuando ya están los campos ACF).
  */
-function assistec_acf_guardar_usuario_corporativo( $post_id ) {
-	if ( ! is_string( $post_id ) || 0 !== strpos( $post_id, 'user_' ) ) {
-		return;
-	}
-
-	$user_id = absint( substr( $post_id, 5 ) );
+function assistec_sincronizar_usuario_corporativo( $user_id ) {
+	$user_id = absint( $user_id );
 	if ( ! $user_id ) {
 		return;
 	}
 
-	// Evitar doble disparo en la misma petición.
+	$firma = $user_id . '|' . assistec_estado_red( $user_id ) . '|' . assistec_id_padre_taller( $user_id );
+
 	static $procesados = array();
-	if ( isset( $procesados[ $user_id ] ) ) {
+	if ( isset( $procesados[ $firma ] ) ) {
 		return;
 	}
-	$procesados[ $user_id ] = true;
+	$procesados[ $firma ] = true;
 
 	if ( assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
 		assistec_sync_taller_activo( $user_id );
@@ -265,24 +308,46 @@ function assistec_acf_guardar_usuario_corporativo( $post_id ) {
 	}
 
 	if ( assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' ) ) {
-		$estado = assistec_estado_red( $user_id );
-		if ( 'activa' === $estado ) {
-			assistec_sync_hijos_de_red( $user_id, true );
-		} elseif ( 'inactiva' === $estado ) {
-			assistec_sync_hijos_de_red( $user_id, false );
-		}
+		$activa = assistec_sync_red( $user_id );
+		assistec_sync_hijos_de_red( $user_id, (bool) $activa );
 	}
+}
+
+/**
+ * Tras guardar campos ACF de usuario (momento fiable para ID Padre / estado).
+ */
+function assistec_acf_guardar_usuario_corporativo( $post_id ) {
+	if ( ! is_string( $post_id ) || 0 !== strpos( $post_id, 'user_' ) ) {
+		return;
+	}
+
+	assistec_sincronizar_usuario_corporativo( absint( substr( $post_id, 5 ) ) );
 }
 add_action( 'acf/save_post', 'assistec_acf_guardar_usuario_corporativo', 20 );
 
 /**
- * Token corporativo usable ahora mismo (meta + Red padre Activa).
+ * Alta / edición de usuario sin pasar por ACF (p. ej. rol asignado al crear).
+ */
+function assistec_profile_update_usuario_corporativo( $user_id ) {
+	assistec_sincronizar_usuario_corporativo( $user_id );
+}
+add_action( 'user_register', 'assistec_profile_update_usuario_corporativo', 30 );
+add_action( 'profile_update', 'assistec_profile_update_usuario_corporativo', 30 );
+
+/**
+ * Token corporativo usable ahora mismo.
+ * - Red: meta + Estado Activa
+ * - Taller: meta + Red padre con Estado Activa
  */
 function assistec_token_corporativo_vigente( $user_id ) {
 	$user_id = absint( $user_id );
 	$token   = get_user_meta( $user_id, ASSISTEC_META_TOKEN_CORPORATIVO, true );
 	if ( empty( $token ) ) {
 		return '';
+	}
+
+	if ( assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' ) ) {
+		return ( 'activa' === assistec_estado_red( $user_id ) ) ? $token : '';
 	}
 
 	if ( ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
