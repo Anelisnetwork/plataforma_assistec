@@ -176,7 +176,7 @@ if (!function_exists('assistec_corporate_soft_delete_by_email')) {
             }
             $liberado_sql = addslashes($liberado);
 
-            query("UPDATE usuarios SET us_estado='0', wp_token='', us_correo='$liberado_sql', us_nick='$liberado_sql' WHERE us_idusuario='$id_usuario'");
+            query("UPDATE usuarios SET us_estado='0', wp_token=NULL, us_correo='$liberado_sql', us_nick='$liberado_sql' WHERE us_idusuario='$id_usuario'");
 
             if ($id_taller > 0) {
                 query("UPDATE talleres SET ta_email='$liberado_sql' WHERE ta_idtaller='$id_taller' AND ta_email='$email_sql'");
@@ -241,7 +241,7 @@ if (!function_exists('assistec_corporate_ensure_red')) {
                     $mensaje = 'Red corporativa reactivada: ' . $id_red;
                 }
             } else {
-                query("UPDATE usuarios SET us_estado='0', wp_token='' WHERE us_idusuario='$id_usuario'");
+                query("UPDATE usuarios SET us_estado='0', wp_token=NULL WHERE us_idusuario='$id_usuario'");
                 $mensaje = 'Red corporativa inactiva: ' . $id_red;
             }
 
@@ -254,8 +254,14 @@ if (!function_exists('assistec_corporate_ensure_red')) {
 
         // --- Alta nueva: usuario primero (evita taller huérfano) ---
         // Misma base que getmembershipupdate + us_rango/us_testing como altas internas.
-        // Mismo esquema de columnas que getmembershipupdate (+ us_rango / us_idtaller).
-        $ok_user = query("INSERT INTO usuarios (us_nick, us_correo, us_pass, us_fecha_alta, us_estado, us_rango, us_idtaller, wp_token) VALUES ('$email_sql', '$email_sql', '', '$fecha', '0', '2', 0, 0)");
+        // wp_token es UNIQUE: nunca insertar 0/'' (chocan). Activo → token único; inactivo → NULL.
+        $token_insert = 'NULL';
+        if ($activar) {
+            $token_usuario = assistec_corporate_mint_token();
+            $token_insert = "'" . addslashes($token_usuario) . "'";
+        }
+
+        $ok_user = query("INSERT INTO usuarios (us_nick, us_correo, us_pass, us_fecha_alta, us_estado, us_rango, us_idtaller, wp_token) VALUES ('$email_sql', '$email_sql', '', '$fecha', '" . ($activar ? '1' : '0') . "', '2', 0, $token_insert)");
         $id_usuario = (int) insertado();
 
         if (!$ok_user || $id_usuario <= 0 || !assistec_corporate_usuario_existe($id_usuario, $email)) {
@@ -263,7 +269,7 @@ if (!function_exists('assistec_corporate_ensure_red')) {
             $dcli = assistec_corporate_find_usuario_por_email($email, false);
             if (!$dcli) {
                 __log_error('Fallo INSERT usuario Red para ' . $email, 0, 'integracion-red-corporativa');
-                return array('error' => 'No se pudo crear el usuario Red en plataforma (revisar constraints/duplicados de email)');
+                return array('error' => 'No se pudo crear el usuario Red en plataforma (revisar constraints/duplicados de email o wp_token)');
             }
 
             $id_usuario = (int) $dcli['us_idusuario'];
@@ -286,7 +292,7 @@ if (!function_exists('assistec_corporate_ensure_red')) {
                 query("UPDATE usuarios SET us_estado='1', wp_token='$token_usuario' WHERE us_idusuario='$id_usuario'");
                 $mensaje = 'Red corporativa reactivada tras conflicto de alta: ' . $id_red;
             } else {
-                query("UPDATE usuarios SET us_estado='0', wp_token='' WHERE us_idusuario='$id_usuario'");
+                query("UPDATE usuarios SET us_estado='0', wp_token=NULL WHERE us_idusuario='$id_usuario'");
                 $mensaje = 'Red corporativa inactiva tras conflicto de alta: ' . $id_red;
             }
 
@@ -304,7 +310,7 @@ if (!function_exists('assistec_corporate_ensure_red')) {
                 // Usuario creado pero sin taller: archivar email del usuario para no bloquear reintentos
                 $liberado = 'baja_' . $id_usuario . '_' . $email;
                 $liberado_sql = addslashes($liberado);
-                query("UPDATE usuarios SET us_estado='0', wp_token='', us_correo='$liberado_sql', us_nick='$liberado_sql' WHERE us_idusuario='$id_usuario'");
+                query("UPDATE usuarios SET us_estado='0', wp_token=NULL, us_correo='$liberado_sql', us_nick='$liberado_sql' WHERE us_idusuario='$id_usuario'");
                 return array('error' => 'Usuario Red creado pero falló el taller; email liberado para reintento');
             }
             $taller_nuevo = true;
@@ -315,8 +321,10 @@ if (!function_exists('assistec_corporate_ensure_red')) {
         query("UPDATE usuarios SET us_idtaller='$id_red', us_rango='2' WHERE us_idusuario='$id_usuario'");
 
         if ($activar) {
-            $token_usuario = assistec_corporate_mint_token();
-            query("UPDATE usuarios SET wp_token='$token_usuario', us_estado='1' WHERE us_idusuario='$id_usuario'");
+            if ($token_usuario === '') {
+                $token_usuario = assistec_corporate_mint_token();
+                query("UPDATE usuarios SET wp_token='$token_usuario', us_estado='1' WHERE us_idusuario='$id_usuario'");
+            }
             if (!assistec_corporate_usuario_existe($id_usuario, $email)) {
                 if ($taller_nuevo) {
                     assistec_corporate_archivar_taller($id_red, $email);
@@ -482,7 +490,10 @@ if ($estado === 'active') {
         }
     } else {
         // Usuario primero, luego taller (como el Club)
-        $ok_user = query("INSERT INTO usuarios (us_nick, us_correo, us_pass, us_fecha_alta, us_estado, us_rango, us_idtaller, wp_token) VALUES ('$email_sql', '$email_sql', '', '$fecha', '0', '3', 0, 0)");
+        // wp_token UNIQUE: generar token antes del INSERT (nunca 0/'').
+        $token_usuario = assistec_corporate_mint_token();
+        $token_sql = addslashes($token_usuario);
+        $ok_user = query("INSERT INTO usuarios (us_nick, us_correo, us_pass, us_fecha_alta, us_estado, us_rango, us_idtaller, wp_token) VALUES ('$email_sql', '$email_sql', '', '$fecha', '1', '3', 0, '$token_sql')");
         $id_usuario = (int) insertado();
 
         if (!$ok_user || $id_usuario <= 0 || !assistec_corporate_usuario_existe($id_usuario, $email)) {
@@ -499,7 +510,7 @@ if ($estado === 'active') {
         $id_taller = (int) insertado();
         if (!$ok_taller || $id_taller <= 0) {
             $liberado = addslashes('baja_' . $id_usuario . '_' . $email);
-            query("UPDATE usuarios SET us_estado='0', wp_token='', us_correo='$liberado', us_nick='$liberado' WHERE us_idusuario='$id_usuario'");
+            query("UPDATE usuarios SET us_estado='0', wp_token=NULL, us_correo='$liberado', us_nick='$liberado' WHERE us_idusuario='$id_usuario'");
             http_response_code(400);
             echo json_encode(array(
                 'error'   => 'Usuario taller creado pero falló el taller; email liberado para reintento',
@@ -509,8 +520,7 @@ if ($estado === 'active') {
             exit;
         }
 
-        $token_usuario = assistec_corporate_mint_token();
-        query("UPDATE usuarios SET us_idtaller='$id_taller', wp_token='$token_usuario', us_estado='1' WHERE us_idusuario='$id_usuario'");
+        query("UPDATE usuarios SET us_idtaller='$id_taller' WHERE us_idusuario='$id_usuario'");
 
         $mensaje = 'Usuario corporativo creado bajo la red ' . $id_red;
     }
