@@ -180,6 +180,8 @@ function validar_longitud_nif_checkout( $data, $errors ) {
 // Cargar módulo de autochequeo de taller
 require_once get_stylesheet_directory() . '/autochequeo.php';
 
+require_once get_stylesheet_directory() . '/campos-red-talleres.php';
+
 // Carga de Chatbot N8N - Jose 06/03/26
 function cargar_assets_por_ip() {
 
