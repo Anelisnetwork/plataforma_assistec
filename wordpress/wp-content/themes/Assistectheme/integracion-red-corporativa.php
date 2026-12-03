@@ -1,0 +1,298 @@
+<?php
+/**
+ * Sincronización corporativa Red/Taller con el cuadro de mando (sin membresía Club).
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const ASSISTEC_META_TOKEN_CORPORATIVO = '_assistec_cuadro_de_mando_token_corporativo';
+const ASSISTEC_API_CORPORATE_UPDATE  = 'https://cuadrodemando.assistec.es/api/getcorporateupdate/';
+
+/**
+ * Log propio para no mezclar con el del Club.
+ */
+function assistec_log_corporativo( $mensaje, $tipo = 'info' ) {
+	if ( ! function_exists( 'wc_get_logger' ) ) {
+		return;
+	}
+	$logger  = wc_get_logger();
+	$contexto = array( 'source' => 'debug-red-corporativa' );
+	if ( 'error' === $tipo ) {
+		$logger->error( $mensaje, $contexto );
+	} elseif ( 'warning' === $tipo ) {
+		$logger->warning( $mensaje, $contexto );
+	} else {
+		$logger->info( $mensaje, $contexto );
+	}
+}
+
+/**
+ * ¿El usuario tiene el rol Ultimate Member indicado?
+ */
+function assistec_usuario_tiene_rol( $user_id, $rol ) {
+	$user = get_userdata( $user_id );
+	if ( ! $user ) {
+		return false;
+	}
+	return in_array( $rol, (array) $user->roles, true );
+}
+
+/**
+ * Estado de suscripción de una Red (valores ACF: activa / inactiva).
+ */
+function assistec_estado_red( $red_user_id ) {
+	$estado = get_user_meta( $red_user_id, 'red_estado_suscripcion', true );
+	if ( '' === $estado && function_exists( 'get_field' ) ) {
+		$estado = get_field( 'red_estado_suscripcion', 'user_' . $red_user_id );
+	}
+	return is_string( $estado ) ? strtolower( $estado ) : '';
+}
+
+/**
+ * ID Padre (usuario Red) de un Taller.
+ */
+function assistec_id_padre_taller( $taller_user_id ) {
+	$padre = get_user_meta( $taller_user_id, 'taller_id_padre', true );
+	if ( '' === $padre && function_exists( 'get_field' ) ) {
+		$padre = get_field( 'taller_id_padre', 'user_' . $taller_user_id );
+	}
+	if ( is_array( $padre ) && isset( $padre['ID'] ) ) {
+		$padre = $padre['ID'];
+	} elseif ( is_object( $padre ) && isset( $padre->ID ) ) {
+		$padre = $padre->ID;
+	}
+	return absint( $padre );
+}
+
+/**
+ * POST autenticado a getcorporateupdate.
+ *
+ * @return array|WP_Error Decoded JSON or error.
+ */
+function assistec_llamar_api_corporativa( array $body_data ) {
+	if ( ! defined( '_SHARED_SECRET_' ) || ! function_exists( 'generate_token' ) ) {
+		return new WP_Error( 'assistec_secret', 'Falta secreto o generate_token de la integración Club.' );
+	}
+
+	$token_seguridad = generate_token( 32, _SHARED_SECRET_ );
+
+	$args = array(
+		'body'        => wp_json_encode( $body_data ),
+		'headers'     => array(
+			'Content-Type'  => 'application/json',
+			'Authorization' => 'Bearer ' . $token_seguridad,
+		),
+		'timeout'     => 15,
+		'blocking'    => true,
+		'data_format' => 'body',
+	);
+
+	assistec_log_corporativo( 'POST getcorporateupdate: ' . wp_json_encode( $body_data ) );
+
+	$response = wp_remote_post( ASSISTEC_API_CORPORATE_UPDATE, $args );
+
+	if ( is_wp_error( $response ) ) {
+		assistec_log_corporativo( 'ERROR API: ' . $response->get_error_message(), 'error' );
+		return $response;
+	}
+
+	$code = wp_remote_retrieve_response_code( $response );
+	$body = wp_remote_retrieve_body( $response );
+	$data = json_decode( $body, true );
+
+	if ( $code < 200 || $code >= 300 ) {
+		$msg = is_array( $data ) && ! empty( $data['error'] ) ? $data['error'] : $body;
+		assistec_log_corporativo( "API HTTP {$code}: {$msg}", 'error' );
+		return new WP_Error( 'assistec_api_http', $msg, array( 'status' => $code ) );
+	}
+
+	assistec_log_corporativo( 'Respuesta OK: ' . wp_json_encode( $data ) );
+	return is_array( $data ) ? $data : array();
+}
+
+/**
+ * Activa (o reactiva) un Taller hijo en la plataforma y guarda el token.
+ */
+function assistec_sync_taller_activo( $taller_user_id ) {
+	$taller_user_id = absint( $taller_user_id );
+	if ( ! assistec_usuario_tiene_rol( $taller_user_id, 'um_taller' ) ) {
+		return;
+	}
+
+	$padre_id = assistec_id_padre_taller( $taller_user_id );
+	if ( ! $padre_id || ! assistec_usuario_tiene_rol( $padre_id, 'um_red-de-talleres' ) ) {
+		assistec_log_corporativo( "Taller {$taller_user_id}: sin ID Padre de Red válido; no se sincroniza." );
+		return;
+	}
+
+	if ( 'activa' !== assistec_estado_red( $padre_id ) ) {
+		assistec_sync_taller_inactivo( $taller_user_id );
+		return;
+	}
+
+	$user  = get_userdata( $taller_user_id );
+	$padre = get_userdata( $padre_id );
+	if ( ! $user || ! $padre ) {
+		return;
+	}
+
+	$respuesta = assistec_llamar_api_corporativa(
+		array(
+			'email'        => $user->user_email,
+			'first_name'   => $user->first_name,
+			'last_name'    => $user->last_name,
+			'parent_email' => $padre->user_email,
+			'status'       => 'active',
+			'scope'        => 'single',
+			'source'       => 'wordpress_red_corporativa',
+		)
+	);
+
+	if ( is_wp_error( $respuesta ) ) {
+		return;
+	}
+
+	if ( ! empty( $respuesta['token'] ) ) {
+		update_user_meta( $taller_user_id, ASSISTEC_META_TOKEN_CORPORATIVO, sanitize_text_field( $respuesta['token'] ) );
+		assistec_log_corporativo( "Token corporativo guardado para usuario {$taller_user_id}." );
+	}
+}
+
+/**
+ * Desactiva un Taller hijo concreto.
+ */
+function assistec_sync_taller_inactivo( $taller_user_id ) {
+	$taller_user_id = absint( $taller_user_id );
+	$user           = get_userdata( $taller_user_id );
+	$padre_id       = assistec_id_padre_taller( $taller_user_id );
+	$padre          = $padre_id ? get_userdata( $padre_id ) : null;
+
+	if ( ! $user || ! $padre ) {
+		delete_user_meta( $taller_user_id, ASSISTEC_META_TOKEN_CORPORATIVO );
+		return;
+	}
+
+	assistec_llamar_api_corporativa(
+		array(
+			'email'        => $user->user_email,
+			'first_name'   => $user->first_name,
+			'last_name'    => $user->last_name,
+			'parent_email' => $padre->user_email,
+			'status'       => 'inactive',
+			'scope'        => 'single',
+			'source'       => 'wordpress_red_corporativa',
+		)
+	);
+
+	delete_user_meta( $taller_user_id, ASSISTEC_META_TOKEN_CORPORATIVO );
+	assistec_log_corporativo( "Token corporativo eliminado para usuario {$taller_user_id}." );
+}
+
+/**
+ * Revoca o reactiva todos los talleres hijos de una Red.
+ */
+function assistec_sync_hijos_de_red( $red_user_id, $activar ) {
+	$red_user_id = absint( $red_user_id );
+	$red         = get_userdata( $red_user_id );
+	if ( ! $red || ! assistec_usuario_tiene_rol( $red_user_id, 'um_red-de-talleres' ) ) {
+		return;
+	}
+
+	$hijos = get_users(
+		array(
+			'role'       => 'um_taller',
+			'number'     => -1,
+			'meta_query' => array(
+				array(
+					'key'     => 'taller_id_padre',
+					'value'   => array( (string) $red_user_id, (int) $red_user_id ),
+					'compare' => 'IN',
+				),
+			),
+		)
+	);
+
+	if ( $activar ) {
+		foreach ( $hijos as $hijo ) {
+			assistec_sync_taller_activo( $hijo->ID );
+		}
+		return;
+	}
+
+	// Una sola llamada de revocación masiva en plataforma + limpieza de metas WP.
+	assistec_llamar_api_corporativa(
+		array(
+			'email'        => '',
+			'parent_email' => $red->user_email,
+			'status'       => 'inactive',
+			'scope'        => 'parent',
+			'source'       => 'wordpress_red_corporativa',
+		)
+	);
+
+	foreach ( $hijos as $hijo ) {
+		delete_user_meta( $hijo->ID, ASSISTEC_META_TOKEN_CORPORATIVO );
+	}
+
+	assistec_log_corporativo( 'Revocados ' . count( $hijos ) . " hijos de la Red {$red_user_id}." );
+}
+
+/**
+ * Tras guardar campos ACF de usuario (momento fiable para ID Padre / estado).
+ */
+function assistec_acf_guardar_usuario_corporativo( $post_id ) {
+	if ( ! is_string( $post_id ) || 0 !== strpos( $post_id, 'user_' ) ) {
+		return;
+	}
+
+	$user_id = absint( substr( $post_id, 5 ) );
+	if ( ! $user_id ) {
+		return;
+	}
+
+	// Evitar doble disparo en la misma petición.
+	static $procesados = array();
+	if ( isset( $procesados[ $user_id ] ) ) {
+		return;
+	}
+	$procesados[ $user_id ] = true;
+
+	if ( assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		assistec_sync_taller_activo( $user_id );
+		return;
+	}
+
+	if ( assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' ) ) {
+		$estado = assistec_estado_red( $user_id );
+		if ( 'activa' === $estado ) {
+			assistec_sync_hijos_de_red( $user_id, true );
+		} elseif ( 'inactiva' === $estado ) {
+			assistec_sync_hijos_de_red( $user_id, false );
+		}
+	}
+}
+add_action( 'acf/save_post', 'assistec_acf_guardar_usuario_corporativo', 20 );
+
+/**
+ * Token corporativo usable ahora mismo (meta + Red padre Activa).
+ */
+function assistec_token_corporativo_vigente( $user_id ) {
+	$user_id = absint( $user_id );
+	$token   = get_user_meta( $user_id, ASSISTEC_META_TOKEN_CORPORATIVO, true );
+	if ( empty( $token ) ) {
+		return '';
+	}
+
+	if ( ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		return '';
+	}
+
+	$padre_id = assistec_id_padre_taller( $user_id );
+	if ( ! $padre_id || 'activa' !== assistec_estado_red( $padre_id ) ) {
+		return '';
+	}
+
+	return $token;
+}

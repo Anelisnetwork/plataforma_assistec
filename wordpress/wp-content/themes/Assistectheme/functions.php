@@ -3,6 +3,8 @@
 if ( !defined( 'ABSPATH' ) ) exit;
 // Incluir lógica de webhook de membresías
 require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
+// Sincronización corporativa Red/Taller (sin membresía Club)
+require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:

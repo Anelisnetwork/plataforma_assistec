@@ -226,17 +226,26 @@ function inyectar_token_membresia_js() {
     $user_id = get_current_user_id();
     $token = '';
 
-    // 1. Leemos el token directamente del usermeta con la clave exacta
+    // 1. Token Club (membresía WooCommerce Memberships)
     $token_guardado = get_user_meta( $user_id, '_wc_memberships_profile_field_cuadro_de_mando_token', true );
 
-    // 2. Comprobamos si tiene alguna membresía activa en este momento
     // 2. Comprobamos si tiene alguna membresía activa (o en prueba) en este momento
     $args = array( 'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ) );
-    $membresias_activas = wc_memberships_get_user_memberships( $user_id, $args );
+    $membresias_activas = function_exists( 'wc_memberships_get_user_memberships' )
+        ? wc_memberships_get_user_memberships( $user_id, $args )
+        : array();
 
-    // 3. Si tiene membresía activa Y tiene token, lo pasamos al JS
+    // 3. Si tiene membresía activa Y tiene token Club, lo usamos
     if ( ! empty( $membresias_activas ) && ! empty( $token_guardado ) ) {
         $token = $token_guardado;
+    }
+
+    // 4. Si no hay Club, permitir token corporativo (Taller bajo Red Activa)
+    if ( empty( $token ) && function_exists( 'assistec_token_corporativo_vigente' ) ) {
+        $token_corporativo = assistec_token_corporativo_vigente( $user_id );
+        if ( ! empty( $token_corporativo ) ) {
+            $token = $token_corporativo;
+        }
     }
 
     // He añadido console.logs extra aquí para que puedas depurar la parte visual (JS)
