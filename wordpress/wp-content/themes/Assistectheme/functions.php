@@ -5,6 +5,8 @@ if ( !defined( 'ABSPATH' ) ) exit;
 require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
 // Incluir lógica de webhook de membresías + inyección de token al cuadro de mando
 require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
+// Super-Admin plataforma: rol, menú y SSO /wpsl/
+require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
@@ -37,10 +39,16 @@ function ocultar_elementos_divi_sin_membresia() {
         return;
     }
 
-    // 2. Membresía Club activa O Red/Taller con token corporativo vigente
-    $tiene_acceso = is_user_logged_in() && function_exists( 'assistec_usuario_tiene_acceso_club' )
-        ? assistec_usuario_tiene_acceso_club( get_current_user_id() )
-        : false;
+    // 2. Membresía Club / Red-Taller corporativo / admin de plataforma
+    $uid = get_current_user_id();
+    $tiene_acceso = false;
+    if ( is_user_logged_in() ) {
+        if ( function_exists( 'assistec_usuario_es_admin_plataforma' ) && assistec_usuario_es_admin_plataforma( $uid ) ) {
+            $tiene_acceso = true;
+        } elseif ( function_exists( 'assistec_usuario_tiene_acceso_club' ) ) {
+            $tiene_acceso = assistec_usuario_tiene_acceso_club( $uid );
+        }
+    }
 
     // 3. Si no tiene acceso, inyectamos un CSS que hace desaparecer el botón
     if ( ! $tiene_acceso ) {

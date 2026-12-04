@@ -219,7 +219,7 @@ add_action( 'wp_footer', 'inyectar_token_membresia_js', 20 );
 
 /**
  * Token usable para silent login al cuadro de mando.
- * Prioridad: corporativo (Red/Taller Activa) → Club con membresía activa.
+ * Prioridad: admin plataforma → corporativo (Red/Taller) → Club.
  */
 function assistec_resolver_token_cuadro_de_mando( $user_id = 0 ) {
     $user_id = $user_id ? absint( $user_id ) : get_current_user_id();
@@ -227,7 +227,15 @@ function assistec_resolver_token_cuadro_de_mando( $user_id = 0 ) {
         return array( 'token' => '', 'fuente' => 'none' );
     }
 
-    // 1. Corporativo primero (Red / Taller bajo Red Activa)
+    // 0. Super-Admin de plataforma (rol WP / administrator)
+    if ( function_exists( 'assistec_token_admin_plataforma' ) ) {
+        $token_admin = assistec_token_admin_plataforma( $user_id );
+        if ( is_string( $token_admin ) && $token_admin !== '' ) {
+            return array( 'token' => $token_admin, 'fuente' => 'admin' );
+        }
+    }
+
+    // 1. Corporativo (Red / Taller bajo Red Activa)
     if ( function_exists( 'assistec_token_corporativo_vigente' ) ) {
         $token_corporativo = assistec_token_corporativo_vigente( $user_id );
         if ( is_string( $token_corporativo ) && $token_corporativo !== '' ) {
