@@ -67,6 +67,21 @@ function assistec_id_padre_taller( $taller_user_id ) {
 }
 
 /**
+ * Estado individual de un Taller (ACF: activa / inactiva).
+ * Sin valor guardado se trata como activa (talleres ya existentes).
+ */
+function assistec_estado_taller( $taller_user_id ) {
+	$estado = get_user_meta( $taller_user_id, 'taller_estado_suscripcion', true );
+	if ( '' === $estado && function_exists( 'get_field' ) ) {
+		$estado = get_field( 'taller_estado_suscripcion', 'user_' . $taller_user_id );
+	}
+	if ( ! is_string( $estado ) || '' === $estado ) {
+		return 'activa';
+	}
+	return strtolower( $estado );
+}
+
+/**
  * POST autenticado a getcorporateupdate.
  *
  * @return array|WP_Error Decoded JSON or error.
@@ -118,6 +133,11 @@ function assistec_llamar_api_corporativa( array $body_data ) {
 function assistec_sync_taller_activo( $taller_user_id ) {
 	$taller_user_id = absint( $taller_user_id );
 	if ( ! assistec_usuario_tiene_rol( $taller_user_id, 'um_taller' ) ) {
+		return;
+	}
+
+	if ( 'activa' !== assistec_estado_taller( $taller_user_id ) ) {
+		assistec_sync_taller_inactivo( $taller_user_id );
 		return;
 	}
 
@@ -260,7 +280,10 @@ function assistec_sync_hijos_de_red( $red_user_id, $activar ) {
 
 	if ( $activar ) {
 		foreach ( $hijos as $hijo ) {
-			assistec_sync_taller_activo( $hijo->ID );
+			// Respetar talleres marcados individualmente como Inactiva.
+			if ( 'activa' === assistec_estado_taller( $hijo->ID ) ) {
+				assistec_sync_taller_activo( $hijo->ID );
+			}
 		}
 		return;
 	}
@@ -294,7 +317,7 @@ function assistec_sincronizar_usuario_corporativo( $user_id ) {
 		return;
 	}
 
-	$firma = $user_id . '|' . assistec_estado_red( $user_id ) . '|' . assistec_id_padre_taller( $user_id );
+	$firma = $user_id . '|' . assistec_estado_red( $user_id ) . '|' . assistec_id_padre_taller( $user_id ) . '|' . assistec_estado_taller( $user_id );
 
 	static $procesados = array();
 	if ( isset( $procesados[ $firma ] ) ) {
@@ -303,7 +326,11 @@ function assistec_sincronizar_usuario_corporativo( $user_id ) {
 	$procesados[ $firma ] = true;
 
 	if ( assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
-		assistec_sync_taller_activo( $user_id );
+		if ( 'activa' === assistec_estado_taller( $user_id ) ) {
+			assistec_sync_taller_activo( $user_id );
+		} else {
+			assistec_sync_taller_inactivo( $user_id );
+		}
 		return;
 	}
 
@@ -378,7 +405,7 @@ add_action( 'delete_user', 'assistec_borrar_usuario_corporativo', 10, 1 );
 /**
  * Token corporativo usable ahora mismo.
  * - Red: meta + Estado Activa
- * - Taller: meta + Red padre con Estado Activa
+ * - Taller: meta + taller Activo + Red padre con Estado Activa
  */
 function assistec_token_corporativo_vigente( $user_id ) {
 	$user_id = absint( $user_id );
@@ -392,6 +419,10 @@ function assistec_token_corporativo_vigente( $user_id ) {
 	}
 
 	if ( ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		return '';
+	}
+
+	if ( 'activa' !== assistec_estado_taller( $user_id ) ) {
 		return '';
 	}
 

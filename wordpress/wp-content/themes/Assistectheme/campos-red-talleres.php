@@ -92,6 +92,22 @@ function assistec_registrar_campos_red() {
 				'multiple'      => 0,
 				'allow_null'    => 1,
 			),
+			array(
+				'key'           => 'field_assistec_taller_estado_suscripcion',
+				'label'         => 'Estado del taller',
+				'name'          => 'taller_estado_suscripcion',
+				'type'          => 'select',
+				'instructions'  => 'Inactiva corta el acceso Club y cuadro de mando de este taller sin afectar al resto de la red.',
+				'choices'       => array(
+					'activa'   => 'Activa',
+					'inactiva' => 'Inactiva',
+				),
+				'default_value' => 'activa',
+				'allow_null'    => 0,
+				'required'      => 1,
+				'return_format' => 'value',
+				'ui'            => 0,
+			),
 		),
 		'location' => array(
 			array(
@@ -119,14 +135,16 @@ function assistec_estilo_campos_licencia() {
 			max-width: 260px !important;
 		}
 		[data-key="field_assistec_taller_id_padre"] .select2-container,
-		[data-key="field_assistec_taller_id_padre"] select {
+		[data-key="field_assistec_taller_id_padre"] select,
+		.acf-fields.-left > .acf-field-field_assistec_taller_estado_suscripcion > .acf-input {
 			width: 260px !important;
 			max-width: 260px !important;
 		}
 		.acf-field-field_assistec_red_precio_unitario input,
 		.acf-field-field_assistec_red_limite_licencias input,
 		.acf-field-field_assistec_red_fecha_compra input,
-		.acf-field-field_assistec_red_estado_suscripcion select {
+		.acf-field-field_assistec_red_estado_suscripcion select,
+		.acf-field-field_assistec_taller_estado_suscripcion select {
 			width: 100% !important;
 			max-width: 100% !important;
 			box-sizing: border-box;
