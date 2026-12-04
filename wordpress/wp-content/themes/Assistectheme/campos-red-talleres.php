@@ -18,9 +18,9 @@ function assistec_registrar_campos_red() {
 	}
 
 	acf_add_local_field_group( array(
-		'key'      => 'group_assistec_licencia_red',
-		'title'    => 'Licencia de la red',
-		'fields'   => array(
+		'key'                   => 'group_assistec_licencia_red',
+		'title'                 => 'Assistec · Licencia de la red',
+		'fields'                => array(
 			array(
 				'key'           => 'field_assistec_red_precio_unitario',
 				'label'         => 'Precio unitario (€)',
@@ -73,14 +73,18 @@ function assistec_registrar_campos_red() {
 				),
 			),
 		),
-		'position' => 'normal',
-		'active'   => true,
+		'menu_order'            => 0,
+		'position'              => 'normal',
+		'style'                 => 'default',
+		'label_placement'       => 'left',
+		'instruction_placement' => 'label',
+		'active'                => true,
 	) );
 
 	acf_add_local_field_group( array(
-		'key'      => 'group_assistec_vinculo_taller',
-		'title'    => 'Red del taller',
-		'fields'   => array(
+		'key'                   => 'group_assistec_vinculo_taller',
+		'title'                 => 'Assistec · Red del taller',
+		'fields'                => array(
 			array(
 				'key'           => 'field_assistec_taller_id_padre',
 				'label'         => 'ID Padre',
@@ -106,7 +110,7 @@ function assistec_registrar_campos_red() {
 				'allow_null'    => 0,
 				'required'      => 1,
 				'return_format' => 'value',
-				'ui'            => 0,
+				'ui'            => 1,
 			),
 		),
 		'location' => array(
@@ -118,15 +122,145 @@ function assistec_registrar_campos_red() {
 				),
 			),
 		),
-		'position' => 'normal',
-		'active'   => true,
+		'menu_order'            => 0,
+		'position'              => 'normal',
+		'style'                 => 'default',
+		'label_placement'       => 'left',
+		'instruction_placement' => 'label',
+		'active'                => true,
 	) );
 }
 
-add_action( 'acf/input/admin_head', 'assistec_estilo_campos_licencia' );
+add_filter( 'acf/load_field_group', 'assistec_forzar_estilo_grupo_usuario' );
+
+function assistec_forzar_estilo_grupo_usuario( $group ) {
+	if ( empty( $group['key'] ) ) {
+		return $group;
+	}
+	if ( ! in_array( $group['key'], array( 'group_assistec_licencia_red', 'group_assistec_vinculo_taller' ), true ) ) {
+		return $group;
+	}
+	$group['style'] = 'default';
+	return $group;
+}
+
+add_filter( 'acf/load_field/key=field_assistec_taller_estado_suscripcion', 'assistec_forzar_ui_estado_taller' );
+
+function assistec_forzar_ui_estado_taller( $field ) {
+	$field['ui'] = 1;
+	return $field;
+}
+
+/**
+ * En ficha de usuario ACF no usa postbox: solo h2 + table.
+ * Sustituimos su render para envolver nuestros grupos en un bloque visible.
+ */
+add_action( 'admin_init', 'assistec_reenganchar_render_acf_usuario' );
+
+function assistec_reenganchar_render_acf_usuario() {
+	if ( ! function_exists( 'acf_get_instance' ) ) {
+		return;
+	}
+	$acf_user = acf_get_instance( 'ACF_Form_User' );
+	if ( ! $acf_user ) {
+		return;
+	}
+
+	remove_action( 'show_user_profile', array( $acf_user, 'render_edit' ) );
+	remove_action( 'edit_user_profile', array( $acf_user, 'render_edit' ) );
+	remove_action( 'user_new_form', array( $acf_user, 'render_new' ) );
+
+	add_action( 'show_user_profile', 'assistec_render_acf_usuario_envuelto', 10 );
+	add_action( 'edit_user_profile', 'assistec_render_acf_usuario_envuelto', 10 );
+	add_action( 'user_new_form', 'assistec_render_acf_usuario_nuevo_envuelto', 10 );
+}
+
+function assistec_render_acf_usuario_envuelto( $user ) {
+	$acf_user = acf_get_instance( 'ACF_Form_User' );
+	if ( ! $acf_user ) {
+		return;
+	}
+	ob_start();
+	$acf_user->render_edit( $user );
+	echo assistec_envolver_html_acf_usuario( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+function assistec_render_acf_usuario_nuevo_envuelto() {
+	$acf_user = acf_get_instance( 'ACF_Form_User' );
+	if ( ! $acf_user ) {
+		return;
+	}
+	ob_start();
+	$acf_user->render_new();
+	echo assistec_envolver_html_acf_usuario( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+function assistec_envolver_html_acf_usuario( $html ) {
+	if ( $html === '' || strpos( $html, 'field_assistec_' ) === false ) {
+		return $html;
+	}
+
+	return preg_replace_callback(
+		'/(?:<h2>.*?<\/h2>\s*)?<table class="form-table">.*?<\/table>/s',
+		static function ( $match ) {
+			if ( strpos( $match[0], 'field_assistec_' ) === false ) {
+				return $match[0];
+			}
+			return '<div class="assistec-acf-user-block">' . $match[0] . '</div>';
+		},
+		$html
+	);
+}
+
+add_action( 'admin_head', 'assistec_estilo_campos_licencia' );
+add_action( 'admin_footer', 'assistec_script_igualar_selects_taller' );
+
+function assistec_admin_es_ficha_usuario() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen ) {
+		return false;
+	}
+	return in_array( $screen->id, array( 'user-edit', 'profile', 'user', 'user-edit-network', 'profile-network' ), true );
+}
 
 function assistec_estilo_campos_licencia() {
-	echo '<style>
+	if ( ! assistec_admin_es_ficha_usuario() ) {
+		return;
+	}
+	echo '<style id="assistec-campos-red-admin">
+		.assistec-acf-user-block {
+			margin: 24px 0;
+			max-width: 640px;
+			border: 1px solid #c3c4c7;
+			border-left: 4px solid #2271b1;
+			border-radius: 4px;
+			background: #fff;
+			overflow: hidden;
+			box-sizing: border-box;
+		}
+		.assistec-acf-user-block > h2 {
+			margin: 0 !important;
+			padding: 12px 20px 12px 24px !important;
+			font-size: 14px !important;
+			font-weight: 600 !important;
+			line-height: 1.4 !important;
+			background: #f0f6fc;
+			border-bottom: 1px solid #c3c4c7;
+			color: #1d2327;
+		}
+		.assistec-acf-user-block > table.form-table {
+			margin: 0 !important;
+			width: 100% !important;
+			max-width: 100% !important;
+			background: #fff;
+			table-layout: fixed;
+		}
+		.assistec-acf-user-block > table.form-table > tbody > tr > th,
+		.assistec-acf-user-block > table.form-table > tbody > tr > td,
+		.assistec-acf-user-block .acf-field {
+			padding-left: 24px !important;
+			padding-right: 20px !important;
+		}
 		.acf-fields.-left > .acf-field-field_assistec_red_precio_unitario > .acf-input,
 		.acf-fields.-left > .acf-field-field_assistec_red_fecha_compra > .acf-input,
 		.acf-fields.-left > .acf-field-field_assistec_red_limite_licencias > .acf-input,
@@ -134,22 +268,84 @@ function assistec_estilo_campos_licencia() {
 			width: 260px !important;
 			max-width: 260px !important;
 		}
-		[data-key="field_assistec_taller_id_padre"] .select2-container,
-		[data-key="field_assistec_taller_id_padre"] select,
-		.acf-fields.-left > .acf-field-field_assistec_taller_estado_suscripcion > .acf-input {
-			width: 260px !important;
-			max-width: 260px !important;
+		/* Misma caja para ID Padre y Estado (ambos Select2) */
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_id_padre"] .acf-input,
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_estado_suscripcion"] .acf-input {
+			width: 280px !important;
+			max-width: 280px !important;
+		}
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_id_padre"] .select2-container,
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_estado_suscripcion"] .select2-container {
+			width: 280px !important;
+			min-width: 280px !important;
+			max-width: 280px !important;
+		}
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_id_padre"] .select2-selection,
+		.assistec-acf-user-block .acf-field[data-key="field_assistec_taller_estado_suscripcion"] .select2-selection {
+			width: 280px !important;
+			box-sizing: border-box !important;
 		}
 		.acf-field-field_assistec_red_precio_unitario input,
 		.acf-field-field_assistec_red_limite_licencias input,
 		.acf-field-field_assistec_red_fecha_compra input,
-		.acf-field-field_assistec_red_estado_suscripcion select,
-		.acf-field-field_assistec_taller_estado_suscripcion select {
+		.acf-field-field_assistec_red_estado_suscripcion select {
 			width: 100% !important;
 			max-width: 100% !important;
 			box-sizing: border-box;
 		}
 	</style>';
+}
+
+function assistec_script_igualar_selects_taller() {
+	if ( ! assistec_admin_es_ficha_usuario() ) {
+		return;
+	}
+	echo '<script id="assistec-igualar-selects-taller">
+	(function () {
+		var KEYS = [
+			"field_assistec_taller_id_padre",
+			"field_assistec_taller_estado_suscripcion"
+		];
+		var WIDTH = "280px";
+
+		function forceWidth(node) {
+			if (!node) return;
+			node.style.setProperty("width", WIDTH, "important");
+			node.style.setProperty("min-width", WIDTH, "important");
+			node.style.setProperty("max-width", WIDTH, "important");
+		}
+
+		function sync() {
+			KEYS.forEach(function (key) {
+				var field = document.querySelector(\'.assistec-acf-user-block .acf-field[data-key="\' + key + \'"]\');
+				if (!field) return;
+				forceWidth(field.querySelector(".acf-input"));
+				forceWidth(field.querySelector(".select2-container"));
+				forceWidth(field.querySelector(".select2-selection"));
+				var select = field.querySelector("select");
+				if (select) forceWidth(select);
+			});
+		}
+
+		function boot() {
+			sync();
+			setTimeout(sync, 50);
+			setTimeout(sync, 250);
+			setTimeout(sync, 800);
+		}
+
+		if (window.acf && typeof acf.addAction === "function") {
+			acf.addAction("ready", boot);
+			acf.addAction("select2_init", sync);
+		}
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", boot);
+		} else {
+			boot();
+		}
+		window.addEventListener("load", boot);
+	})();
+	</script>';
 }
 
 add_filter( 'um_get_form_fields', 'assistec_campos_licencia_en_perfil_red', 100, 2 );
