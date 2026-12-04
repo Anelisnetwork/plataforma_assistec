@@ -40,73 +40,44 @@ else{
         'uf_observaciones'=>''
     );
     $req=$hay_fac?' required="required"':'';
+    $tipo_txt=$d_tall[0]->ta_idtipo==2?'Red':'Taller';
+    $red_txt=$d_tall[0]->ta_idparent==0?'Ninguna':u8d_(dato_taller('ta_nombre', $d_tall[0]->ta_idparent));
 ?>
-    <form action="<?=_RAIZ_?>procesando.php" onsubmit="return valida_nuevotaller('<?=$id?>');" method="post" name="edita_taller" id="edita_taller" class="w-100 d-flex flex-column gap-3">
+    <p class="fs_12 text-muted mb-2">Identidad, tipo y red se gestionan en WordPress. Aquí solo campos exclusivos de la plataforma.</p>
+    <form action="<?=_RAIZ_?>procesando.php" method="post" name="edita_taller" id="edita_taller" class="w-100 d-flex flex-column gap-3">
         <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
             <span class="fs_12 ubuntu"><strong>ID:</strong> <?=en__id($id)?></span>
             <input type="submit" id="guardadatos_<?=$id?>" name="guardadatos_<?=$id?>" value="Guardar" class="btn btn-sm btn-secondary" style="display:none" />
         </div>
 
+        <input type="hidden" id="idproceso" name="idproceso" value="edita_taller" />
+        <input type="hidden" id="url_dest" name="url_dest" value="<?=_RAIZ_?>talleres/editar_taller/<?=$id?>" />
+        <input type="hidden" id="idtaller" name="idtaller" value="<?=$id?>" />
+
         <div class="card shadow-custom rounded-custom">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <span class="fw-semibold">Datos de contrato</span>
-                <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_datoscontrato">Mostrar</button>
+                <span class="fw-semibold">Datos de identidad (solo lectura)</span>
             </div>
-            <div id="datoscontrato" class="div_mostrarocultar card-body d-flex flex-column gap-2">
-                <input type="hidden" id="idproceso" name="idproceso" value="edita_taller" />
-                <input type="hidden" id="url_dest" name="url_dest" value="<?=_RAIZ_?>talleres/editar_taller/<?=$id?>" />
-                <input type="hidden" id="idtaller" name="idtaller" value="<?=$id?>" />
-                <div class="row align-items-center g-2">
-                    <label for="tipo_<?=$id?>" class="col-12 col-sm-4 mb-0">Tipo taller:</label>
-                    <div class="col-12 col-sm-8">
-                        <select id="tipo_<?=$id?>" name="tipo_<?=$id?>" onchange="cambiatipo(this.value); comprueba_cambios('edita_taller')" class="orig form-select form-select-sm">
-                            <option value="1"<?=$d_tall[0]->ta_idtipo==1?' selected="selected"':''?>>Taller</option>
-                            <option value="2"<?=$d_tall[0]->ta_idtipo==2?' selected="selected"':''?>>Red</option>
-                        </select>
-                        <input type="hidden" id="tipo_<?=$id?>_def" name="tipo_<?=$id?>_def" value="<?=$d_tall[0]->ta_idtipo?>" />
-                    </div>
+            <div class="card-body d-flex flex-column gap-2">
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">Tipo</div>
+                    <div class="col-12 col-sm-8"><?=$tipo_txt?></div>
                 </div>
-                <div class="row align-items-center g-2">
-                    <label class="col-12 col-sm-4 mb-0">Token acceso:</label>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">Red</div>
+                    <div class="col-12 col-sm-8"><?=$red_txt?></div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">Nombre</div>
+                    <div class="col-12 col-sm-8"><?=u8d_($d_tall[0]->ta_nombre)?></div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">E-mail</div>
+                    <div class="col-12 col-sm-8"><?=$d_tall[0]->ta_email?></div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">Token acceso</div>
                     <div class="col-12 col-sm-8"><?=$d_tall[0]->ta_log_token?></div>
-                </div>
-                <div id="parared"<?=$d_tall[0]->ta_idtipo==2?' style="display:none"':''?>>
-                    <div class="row align-items-center g-2">
-                        <label for="red_<?=$id?>" class="col-12 col-sm-4 mb-0">De la red:</label>
-                        <div class="col-12 col-sm-8">
-                            <select id="red_<?=$id?>" name="red_<?=$id?>" onchange="cambiared(this.value); comprueba_cambios('edita_taller')" class="orig form-select form-select-sm">
-                                <option value="0"<?=$d_tall[0]->ta_idparent==0?' selected="selected"':''?>>Ninguna</option>
-                                <?php foreach($l_redes as $red){?>
-                                    <option value="<?=$red->ta_idtaller?>"<?=$d_tall[0]->ta_idparent==$red->ta_idtaller?' selected="selected"':''?>><?=$red->ta_nombre?></option>
-                                <?php }?>
-                            </select>
-                            <input type="hidden" id="red_<?=$id?>_def" name="red_<?=$id?>_def" value="<?=$d_tall[0]->ta_idparent?>" />
-                        </div>
-                    </div>
-                </div>
-                <div id="esmodulo"<?=$d_tall[0]->ta_idparent!=0?' style="display:none"':''?>>
-                    <div class="row align-items-center g-2">
-                        <label for="contrato_<?=$id?>" class="col-12 col-sm-4 mb-0">M&oacute;dulo:</label>
-                        <div class="col-12 col-sm-8">
-                            <select id="contrato_<?=$id?>" name="contrato_<?=$id?>" class="orig form-select form-select-sm" onchange="comprueba_cambios('edita_taller')">
-                                <?php foreach($l_contratos as $contrato){?>
-                                    <option value="<?=$contrato->tc_idtipo?>"<?=$d_tall[0]->ta_contrato==$contrato->tc_idtipo?' selected="selected"':''?>><?=$contrato->tc_nombre?></option>
-                                <?php }?>
-                            </select>
-                            <input type="hidden" id="contrato_<?=$id?>_def" name="contrato_<?=$id?>_def" value="<?=$d_tall[0]->ta_contrato?>" />
-                        </div>
-                    </div>
-                </div>
-                <div class="row align-items-center g-2">
-                    <label for="pago_<?=$id?>" class="col-12 col-sm-4 mb-0">Pago:</label>
-                    <div class="col-12 col-sm-8">
-                        <select id="pago_<?=$id?>" name="pago_<?=$id?>" class="orig form-select form-select-sm" onchange="comprueba_cambios('edita_taller')">
-                            <?php foreach($l_abonos as $abono){?>
-                                <option value="<?=$abono->ta_idtipo?>"<?=$d_tall[0]->ta_abono==$abono->ta_idtipo?' selected="selected"':''?>><?=$abono->ta_nombre?></option>
-                            <?php }?>
-                        </select>
-                        <input type="hidden" id="pago_<?=$id?>_def" name="pago_<?=$id?>_def" value="<?=$d_tall[0]->ta_abono?>" />
-                    </div>
                 </div>
             </div>
         </div>
@@ -116,7 +87,7 @@ else{
                 <span class="fw-semibold">Objetivos</span>
                 <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_objetivos">Mostrar</button>
             </div>
-            <div id="objetivos" class="div_mostrarocultar card-body d-flex flex-column gap-2" style="display:none">
+            <div id="objetivos" class="div_mostrarocultar card-body d-flex flex-column gap-2">
                 <?php
                 $objetivos=array(
                     array('objventas','Ventas (&euro;)',$d_tall[0]->ta_objventas),
@@ -139,32 +110,9 @@ else{
 
         <div class="card shadow-custom rounded-custom">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <span class="fw-semibold">Datos del taller</span>
-                <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_datostaller">Mostrar</button>
+                <span class="fw-semibold">Recordatorios de plataforma</span>
             </div>
-            <div id="datostaller" class="div_mostrarocultar card-body d-flex flex-column gap-2" style="display:none">
-                <?php
-                $datos_taller_campos=array(
-                    array('nomcom','Nombre del taller',u8d_($d_tall[0]->ta_nombre),true,''),
-                    array('contacto','Contacto',u8d_($d_tall[0]->ta_contacto),false,''),
-                    array('socio','Socio',u8d_($d_tall[0]->ta_socio),false,''),
-                    array('telefono','Teléfono',$d_tall[0]->ta_telefono1,true,"limpiatlf(this.id); "),
-                    array('telefono2','Móvil',$d_tall[0]->ta_telefono2,false,"limpiatlf(this.id); "),
-                    array('correo','E-mail',$d_tall[0]->ta_email,true,''),
-                    array('dirr','Dirección',u8d_($d_tall[0]->ta_direccion),true,''),
-                    array('cp','Código postal',$d_tall[0]->ta_cp,true,''),
-                    array('loc','Localidad',u8d_($d_tall[0]->ta_localidad),true,''),
-                    array('prov','Provincia',u8d_($d_tall[0]->ta_provincia),true,''),
-                );
-                foreach($datos_taller_campos as $campo){?>
-                <div class="row align-items-center g-2">
-                    <label for="<?=$campo[0]?>_<?=$id?>" class="col-12 col-sm-4 mb-0"><?=$campo[1]?>:</label>
-                    <div class="col-12 col-sm-8">
-                        <input type="text" id="<?=$campo[0]?>_<?=$id?>" name="<?=$campo[0]?>_<?=$id?>" value="<?=$campo[2]?>" class="orig form-control form-control-sm"<?=$campo[3]?' required="required"':''?> onkeyup="<?=$campo[4]?>comprueba_cambios('edita_taller')">
-                        <input type="hidden" id="<?=$campo[0]?>_<?=$id?>_def" name="<?=$campo[0]?>_<?=$id?>_def" value="<?=$campo[2]?>" />
-                    </div>
-                </div>
-                <?php }?>
+            <div class="card-body d-flex flex-column gap-2">
                 <div class="row align-items-center g-2">
                     <label for="avisodatos_<?=$id?>" class="col-12 col-sm-4 mb-0">Recordatorios:</label>
                     <div class="col-12 col-sm-8">
@@ -180,7 +128,7 @@ else{
 
         <div class="card shadow-custom rounded-custom">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <span class="fw-semibold">Datos de facturación</span>
+                <span class="fw-semibold">Facturación de plataforma</span>
                 <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_datosfacturacion">Mostrar</button>
             </div>
             <div id="datosfacturacion" class="div_mostrarocultar card-body d-flex flex-column gap-2" style="display:none">
@@ -194,6 +142,7 @@ else{
                         <input type="hidden" id="nofacturar_<?=$id?>_def" name="nofacturar_<?=$id?>_def" value="<?=$d_tall[0]->ta_nofacturar?>" />
                     </div>
                 </div>
+                <?php if ( $hay_fac ) { ?>
                 <div class="row align-items-center g-2">
                     <label for="tipoiva_<?=$id?>" class="col-12 col-sm-4 mb-0">Tipo IVA:</label>
                     <div class="col-12 col-sm-8">
@@ -241,6 +190,9 @@ else{
                     <textarea id="observ_<?=$id?>" name="observ_<?=$id?>" class="orig form-control" onkeyup="comprueba_cambios('edita_taller')"><?=u8d_($fac->uf_observaciones)?></textarea>
                     <input type="hidden" id="observ_<?=$id?>_def" name="observ_<?=$id?>_def" value="<?=html_(u8d_($fac->uf_observaciones))?>" />
                 </div>
+                <?php } else { ?>
+                <p class="mb-0 text-muted fs_12">Este taller no tiene ficha de facturación en plataforma.</p>
+                <?php } ?>
             </div>
         </div>
     </form>

@@ -1,4 +1,9 @@
 <?php
+// Alta manual: talleres/redes se crean desde WordPress (Club / corporativa).
+if ( $seccion === 'nuevo_taller' ) {
+	fuera_de_aqui( _RAIZ_ . 'talleres/listado_talleres/' );
+}
+
 $l_redes=list_object('select * from talleres where ta_idtipo=2 order by ta_nombre asc');
 $l_talleres=list_object('select * from talleres where ta_idtipo=1 order by ta_nombre asc');
 
@@ -125,8 +130,6 @@ if($seccion=='listado_talleres'){
 	
 	$pagsiguiente=$_SESSION['talleres_pagina']+1;
 	$paganterior=$_SESSION['talleres_pagina']-1;
-}
-else if($seccion=='nuevo_taller'){
 }
 else if($seccion=='editar_taller'){
 	$idtaller=clean_get('idtaller');
