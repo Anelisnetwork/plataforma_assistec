@@ -402,3 +402,80 @@ function assistec_token_corporativo_vigente( $user_id ) {
 
 	return $token;
 }
+
+/**
+ * Acceso al Club Re-Evolution: membresía WooCommerce activa
+ * o Red/Taller con token corporativo vigente (Red Activa).
+ */
+function assistec_usuario_tiene_acceso_club( $user_id = 0 ) {
+	$user_id = $user_id ? absint( $user_id ) : get_current_user_id();
+	if ( ! $user_id ) {
+		return false;
+	}
+
+	static $cache = array();
+	if ( array_key_exists( $user_id, $cache ) ) {
+		return $cache[ $user_id ];
+	}
+
+	if ( function_exists( 'wc_memberships_get_user_memberships' ) ) {
+		$args       = array(
+			'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ),
+		);
+		$membresias = wc_memberships_get_user_memberships( $user_id, $args );
+		if ( ! empty( $membresias ) ) {
+			$cache[ $user_id ] = true;
+			return true;
+		}
+	}
+
+	if ( assistec_token_corporativo_vigente( $user_id ) !== '' ) {
+		$cache[ $user_id ] = true;
+		return true;
+	}
+
+	$cache[ $user_id ] = false;
+	return false;
+}
+
+/**
+ * Capacidades de contenido restringido de Memberships para Red/Taller Activa.
+ * No usa assistec_usuario_tiene_acceso_club() para evitar recursión con user_has_cap.
+ */
+function assistec_memberships_cap_corporativo( $all_caps, $caps, $args ) {
+	if ( empty( $args[0] ) || empty( $args[1] ) ) {
+		return $all_caps;
+	}
+
+	$cap_solicitada = $args[0];
+	$user_id        = (int) $args[1];
+
+	$caps_corporativas = array(
+		'wc_memberships_access_all_restricted_content',
+		'wc_memberships_view_restricted_post_content',
+		'wc_memberships_view_delayed_post_content',
+		'wc_memberships_view_restricted_product',
+		'wc_memberships_view_delayed_product',
+		'wc_memberships_view_restricted_taxonomy_term',
+		'wc_memberships_view_delayed_taxonomy_term',
+		'wc_memberships_view_restricted_product_taxonomy_term',
+		'wc_memberships_view_delayed_product_taxonomy_term',
+	);
+
+	if ( ! in_array( $cap_solicitada, $caps_corporativas, true ) ) {
+		return $all_caps;
+	}
+
+	if ( assistec_token_corporativo_vigente( $user_id ) === '' ) {
+		return $all_caps;
+	}
+
+	foreach ( (array) $caps as $cap ) {
+		if ( in_array( $cap, $caps_corporativas, true ) ) {
+			$all_caps[ $cap ] = true;
+		}
+	}
+
+	return $all_caps;
+}
+add_filter( 'user_has_cap', 'assistec_memberships_cap_corporativo', 20, 3 );

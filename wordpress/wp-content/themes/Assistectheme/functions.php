@@ -37,18 +37,10 @@ function ocultar_elementos_divi_sin_membresia() {
         return;
     }
 
-    $tiene_acceso = false;
-
-    // 2. Comprobamos si está logueado y tiene membresía activa
-    if ( is_user_logged_in() ) {
-        $user_id = get_current_user_id();
-        $args = array( 'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ) );
-        $membresias = wc_memberships_get_user_memberships( $user_id, $args );
-
-        if ( ! empty( $membresias ) ) {
-            $tiene_acceso = true; // ¡Bingo! Tiene derecho a verlo
-        }
-    }
+    // 2. Membresía Club activa O Red/Taller con token corporativo vigente
+    $tiene_acceso = is_user_logged_in() && function_exists( 'assistec_usuario_tiene_acceso_club' )
+        ? assistec_usuario_tiene_acceso_club( get_current_user_id() )
+        : false;
 
     // 3. Si no tiene acceso, inyectamos un CSS que hace desaparecer el botón
     if ( ! $tiene_acceso ) {
@@ -347,21 +339,10 @@ function redireccionar_club_sin_suscripcion() {
     
     // 2. Comprobamos si la ruta EMPIEZA por el directorio del club
     if ( strpos( $uri_actual, '/club-re-evolution/' ) === 0 ) {
-        
-        $tiene_acceso = false;
-
-        // 3. Verificamos si está logueado y tiene la membresía al día (incluyendo las pendientes de cancelar)
-        if ( is_user_logged_in() && function_exists( 'wc_memberships_get_user_memberships' ) ) {
-            $user_id = get_current_user_id();
-            
-            // AÑADIDO: 'wcm-pending-cancel' y 'pending-cancel'
-            $args = array( 'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ) );
-            $membresias = wc_memberships_get_user_memberships( $user_id, $args );
-
-            if ( ! empty( $membresias ) ) {
-                $tiene_acceso = true; // Todo en orden
-            }
-        }
+        // 3. Membresía Club O Red/Taller bajo Red Activa (token corporativo vigente)
+        $tiene_acceso = is_user_logged_in() && function_exists( 'assistec_usuario_tiene_acceso_club' )
+            ? assistec_usuario_tiene_acceso_club( get_current_user_id() )
+            : false;
 
         // 4. Si no tiene acceso, lo mandamos directo a comprar
         if ( ! $tiene_acceso ) {
