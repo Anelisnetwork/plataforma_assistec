@@ -128,21 +128,10 @@ else{
 
         <div class="card shadow-custom rounded-custom">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <span class="fw-semibold">Facturación de plataforma</span>
+                <span class="fw-semibold">Datos de facturación</span>
                 <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_datosfacturacion">Mostrar</button>
             </div>
             <div id="datosfacturacion" class="div_mostrarocultar card-body d-flex flex-column gap-2" style="display:none">
-                <div class="row align-items-center g-2">
-                    <label for="nofacturar_<?=$id?>" class="col-12 col-sm-4 mb-0">Emitir facturas:</label>
-                    <div class="col-12 col-sm-8">
-                        <select id="nofacturar_<?=$id?>" name="nofacturar_<?=$id?>" class="orig form-select form-select-sm" onchange="comprueba_cambios('edita_taller')">
-                            <option title="Emitir facturas" value="0"<?=$d_tall[0]->ta_nofacturar==0?' selected="selected"':''?>>Sí</option>
-                            <option title="No emitir facturas" value="1"<?=$d_tall[0]->ta_nofacturar==1?' selected="selected"':''?>>No</option>
-                        </select>
-                        <input type="hidden" id="nofacturar_<?=$id?>_def" name="nofacturar_<?=$id?>_def" value="<?=$d_tall[0]->ta_nofacturar?>" />
-                    </div>
-                </div>
-                <?php if ( $hay_fac ) { ?>
                 <div class="row align-items-center g-2">
                     <label for="tipoiva_<?=$id?>" class="col-12 col-sm-4 mb-0">Tipo IVA:</label>
                     <div class="col-12 col-sm-8">
@@ -190,9 +179,6 @@ else{
                     <textarea id="observ_<?=$id?>" name="observ_<?=$id?>" class="orig form-control" onkeyup="comprueba_cambios('edita_taller')"><?=u8d_($fac->uf_observaciones)?></textarea>
                     <input type="hidden" id="observ_<?=$id?>_def" name="observ_<?=$id?>_def" value="<?=html_(u8d_($fac->uf_observaciones))?>" />
                 </div>
-                <?php } else { ?>
-                <p class="mb-0 text-muted fs_12">Este taller no tiene ficha de facturación en plataforma.</p>
-                <?php } ?>
             </div>
         </div>
     </form>

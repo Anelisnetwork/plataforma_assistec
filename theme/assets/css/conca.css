@@ -2582,4 +2582,15 @@ button {
   padding-top: 15px;
 }
 
+/* Iconos PNG oscuros (reloj / editar) legibles en dark mode */
+body.theme-dark img.icon-theme-adaptive {
+  filter: invert(1) brightness(1.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-auto img.icon-theme-adaptive {
+    filter: invert(1) brightness(1.15);
+  }
+}
+
 /*# sourceMappingURL=conca.css.map */

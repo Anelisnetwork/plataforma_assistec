@@ -62,8 +62,8 @@
                     <td><?=$taller->ta_telefono1?></td>
                     <td title="<?=$correo?>"><?=$correo?></td>
                     <td title="<?=$matriz?>"><?=$matriz?></td>
-                    <td class="text-center"><img src="<?=_RAIZ_?>imagenes/clock_<?=$ultacceso==''?'no':'si'?>.png" title="<?=$ultacceso==''?'No hay registro de acceso':'Último acceso: '.fechahora_esp($ultacceso)?>" alt=""></td>
-                    <td class="text-center"><a href="<?=_RAIZ_.$m.'/editar_taller/'.$taller->ta_idtaller.'/'?>"><img src="<?=_RAIZ_?>imagenes/editar.png" title="Editar taller" alt=""></a></td>
+                    <td class="text-center"><img class="icon-theme-adaptive" src="<?=_RAIZ_?>imagenes/clock_<?=$ultacceso==''?'no':'si'?>.png" title="<?=$ultacceso==''?'No hay registro de acceso':'Último acceso: '.fechahora_esp($ultacceso)?>" alt=""></td>
+                    <td class="text-center"><a href="<?=_RAIZ_.$m.'/editar_taller/'.$taller->ta_idtaller.'/'?>"><img class="icon-theme-adaptive" src="<?=_RAIZ_?>imagenes/editar.png" title="Editar taller" alt=""></a></td>
                 </tr>
             <?php }
             } else {?>

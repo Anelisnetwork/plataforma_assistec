@@ -138,7 +138,7 @@ if($seccion=='listado_talleres'){
 }
 else if($seccion=='editar_taller'){
 	// Requiere ID explícito (desde el listado). Sin ID no usar el taller de sesión del admin.
-	$idtaller=absint(clean_get('idtaller'));
+	$idtaller=(int) clean_get('idtaller');
 	if ( $idtaller <= 0 ) {
 		fuera_de_aqui( _RAIZ_ . 'talleres/listado_talleres/' );
 	}
