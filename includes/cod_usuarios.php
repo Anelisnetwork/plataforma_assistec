@@ -39,8 +39,15 @@ if($seccion=='listado_usuarios'){
 			if(!isset($_SESSION['usu_busq'])){
 				$_SESSION['usu_busq']='';
 			}
-			if(!isset($_SESSION['usu_est'])){
-				$_SESSION['usu_est']='';
+			if(!isset($_SESSION['usu_est']) || $_SESSION['usu_est']===''){
+				$_SESSION['usu_est']='99';
+			}
+			// Entrada a /listado_usuarios/ sin estado ni paginación: listado completo (Todos).
+			// En pagina/N/ se conserva el filtro de sesión.
+			if ( ! isset( $_GET['pagina'] ) ) {
+				$_SESSION['usu_est'] = '99';
+				$_SESSION['usuarios_pagina'] = 1;
+				$pagina = 1;
 			}
 		}
 	}

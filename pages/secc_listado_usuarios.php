@@ -3,7 +3,7 @@
     <form method="post" name="busq_usuario" id="busq_usuario" class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mb-3">
         <input type="text" class="form-control form-control-sm" name="usu_busq" id="usu_busq" value="<?=isset($_SESSION['usu_busq'])?u8d_($_SESSION['usu_busq']):''?>" placeholder="Indique el dato a buscar (nick, correo, taller...)" />
         <select name="usu_est" id="usu_est" class="form-select form-select-sm" style="max-width:180px">
-            <option value="99"<?=!isset($_SESSION['usu_est'])||$_SESSION['usu_est']=='99'?' selected="selected"':''?>>Todos</option>
+            <option value="99"<?=!isset($_SESSION['usu_est'])||$_SESSION['usu_est']==''||$_SESSION['usu_est']=='99'?' selected="selected"':''?>>Todos</option>
             <option value="1"<?=isset($_SESSION['usu_est'])&&$_SESSION['usu_est']=='1'?' selected="selected"':''?>>Activo</option>
             <option value="3"<?=isset($_SESSION['usu_est'])&&$_SESSION['usu_est']=='3'?' selected="selected"':''?>>Inactivo</option>
             <option value="2"<?=isset($_SESSION['usu_est'])&&$_SESSION['usu_est']=='2'?' selected="selected"':''?>>Pte. datos</option>
