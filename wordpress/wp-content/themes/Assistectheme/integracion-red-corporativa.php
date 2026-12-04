@@ -82,6 +82,146 @@ function assistec_estado_taller( $taller_user_id ) {
 }
 
 /**
+ * Límite de licencias de una Red (criterio A: todo taller vinculado cuenta, activo o no).
+ */
+function assistec_limite_licencias_red( $red_user_id ) {
+	$red_user_id = absint( $red_user_id );
+	$limite      = get_user_meta( $red_user_id, 'red_limite_licencias', true );
+	if ( '' === $limite && function_exists( 'get_field' ) ) {
+		$limite = get_field( 'red_limite_licencias', 'user_' . $red_user_id );
+	}
+	if ( '' === $limite || null === $limite ) {
+		return null;
+	}
+	return max( 0, (int) $limite );
+}
+
+/**
+ * Nº de talleres vinculados a una Red (activos e inactivos).
+ *
+ * @param int $red_user_id     Usuario Red.
+ * @param int $exclude_user_id Taller a excluir del conteo (p. ej. el que se está editando).
+ */
+function assistec_contar_talleres_de_red( $red_user_id, $exclude_user_id = 0 ) {
+	$red_user_id = absint( $red_user_id );
+	if ( ! $red_user_id ) {
+		return 0;
+	}
+
+	$args = array(
+		'role'       => 'um_taller',
+		'number'     => -1,
+		'fields'     => 'ID',
+		'meta_query' => array(
+			array(
+				'key'     => 'taller_id_padre',
+				'value'   => array( (string) $red_user_id, (int) $red_user_id ),
+				'compare' => 'IN',
+			),
+		),
+	);
+
+	$exclude_user_id = absint( $exclude_user_id );
+	if ( $exclude_user_id ) {
+		$args['exclude'] = array( $exclude_user_id );
+	}
+
+	return count( get_users( $args ) );
+}
+
+/**
+ * ¿La Red puede asociar este taller sin superar el límite?
+ * Si el taller ya estaba vinculado a esa misma Red, no consume plaza nueva.
+ */
+function assistec_red_puede_asociar_taller( $red_user_id, $taller_user_id = 0 ) {
+	$red_user_id    = absint( $red_user_id );
+	$taller_user_id = absint( $taller_user_id );
+
+	if ( ! $red_user_id || ! assistec_usuario_tiene_rol( $red_user_id, 'um_red-de-talleres' ) ) {
+		return false;
+	}
+
+	// Ya vinculado a esta Red: re-guardar no ocupa plaza extra.
+	if ( $taller_user_id && assistec_id_padre_taller( $taller_user_id ) === $red_user_id ) {
+		return true;
+	}
+
+	$limite = assistec_limite_licencias_red( $red_user_id );
+	if ( null === $limite ) {
+		return false;
+	}
+
+	return assistec_contar_talleres_de_red( $red_user_id, $taller_user_id ) < $limite;
+}
+
+/**
+ * Mensaje de error de cupo para UI / logs.
+ */
+function assistec_mensaje_limite_licencias( $red_user_id, $taller_user_id = 0 ) {
+	$limite = assistec_limite_licencias_red( $red_user_id );
+	if ( null === $limite ) {
+		return 'La red no tiene un límite de licencias configurado. Configúralo antes de asociar talleres.';
+	}
+	$usados = assistec_contar_talleres_de_red( $red_user_id, absint( $taller_user_id ) );
+	return sprintf(
+		'Límite de licencias alcanzado (%d/%d). No se puede asociar más talleres a esta red.',
+		$usados,
+		$limite
+	);
+}
+
+/**
+ * Normaliza el valor del campo ACF user (ID Padre) a un entero.
+ */
+function assistec_normalizar_id_usuario_acf( $value ) {
+	if ( is_array( $value ) ) {
+		if ( isset( $value['ID'] ) ) {
+			return absint( $value['ID'] );
+		}
+		$value = reset( $value );
+	}
+	if ( is_object( $value ) && isset( $value->ID ) ) {
+		return absint( $value->ID );
+	}
+	return absint( $value );
+}
+
+/**
+ * ID del usuario WP que se está editando en un guardado ACF de ficha de usuario.
+ */
+function assistec_user_id_desde_contexto_acf() {
+	if ( ! empty( $_POST['post_id'] ) && is_string( $_POST['post_id'] ) && 0 === strpos( $_POST['post_id'], 'user_' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return absint( substr( wp_unslash( $_POST['post_id'] ), 5 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	}
+	if ( ! empty( $_REQUEST['user_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return absint( $_REQUEST['user_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+	return 0;
+}
+
+/**
+ * Validación ACF: no permitir asociar un taller si la Red no tiene plaza libre.
+ */
+function assistec_validar_limite_al_asociar_taller( $valid, $value, $field, $input ) {
+	if ( true !== $valid ) {
+		return $valid;
+	}
+
+	$padre_id = assistec_normalizar_id_usuario_acf( $value );
+	if ( ! $padre_id ) {
+		return $valid;
+	}
+
+	$taller_id = assistec_user_id_desde_contexto_acf();
+	if ( assistec_red_puede_asociar_taller( $padre_id, $taller_id ) ) {
+		return $valid;
+	}
+
+	return assistec_mensaje_limite_licencias( $padre_id, $taller_id );
+}
+add_filter( 'acf/validate_value/name=taller_id_padre', 'assistec_validar_limite_al_asociar_taller', 10, 4 );
+
+/**
  * POST autenticado a getcorporateupdate.
  *
  * @return array|WP_Error Decoded JSON or error.
@@ -144,6 +284,20 @@ function assistec_sync_taller_activo( $taller_user_id ) {
 	$padre_id = assistec_id_padre_taller( $taller_user_id );
 	if ( ! $padre_id || ! assistec_usuario_tiene_rol( $padre_id, 'um_red-de-talleres' ) ) {
 		assistec_log_corporativo( "Taller {$taller_user_id}: sin ID Padre de Red válido; no se sincroniza." );
+		return;
+	}
+
+	// Red de seguridad si se asoció sin pasar por validación ACF (meta ya guardada).
+	// Cuenta el resto de vinculados; si no hay plaza y este taller aún no tenía token, no activar.
+	$limite_red = assistec_limite_licencias_red( $padre_id );
+	$otros      = assistec_contar_talleres_de_red( $padre_id, $taller_user_id );
+	$token_prev = get_user_meta( $taller_user_id, ASSISTEC_META_TOKEN_CORPORATIVO, true );
+	if ( null === $limite_red || ( $otros >= $limite_red && '' === (string) $token_prev ) ) {
+		assistec_log_corporativo(
+			"Taller {$taller_user_id}: " . assistec_mensaje_limite_licencias( $padre_id, $taller_user_id ),
+			'warning'
+		);
+		assistec_sync_taller_inactivo( $taller_user_id );
 		return;
 	}
 
