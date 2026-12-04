@@ -667,9 +667,12 @@ add_filter( 'user_has_cap', 'assistec_memberships_cap_corporativo', 20, 3 );
 
 /**
  * Oculta el banner "Restricted content... as an administrator" de Memberships
- * para Red/Taller con bypass corporativo. Solo lo ven admins Woo reales.
+ * para Super-Admin de plataforma y para quien no gestiona WooCommerce.
  */
 function assistec_ocultar_aviso_admin_memberships( $display ) {
+	if ( function_exists( 'assistec_usuario_es_admin_plataforma' ) && assistec_usuario_es_admin_plataforma() ) {
+		return false;
+	}
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
 		return false;
 	}

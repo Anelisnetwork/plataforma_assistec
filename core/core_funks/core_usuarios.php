@@ -6,7 +6,6 @@ function carga_datos_cuadro($datos_usuario){
 function datos_usuario($iduser){
     $idtaller = '';
 	$_SESSION['datos_'._ID_PAG_]['datos_user']['contrato']='';
-	//$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']='';
 	$_SESSION['datos_'._ID_PAG_]['datos_user']['idred']=0;
 	$rango=$_SESSION['datos_'._ID_PAG_]['datos_user']['rango']=fetch_array('SELECT us_rango from usuarios where us_idusuario='.$iduser.'','us_rango');
 	if($rango==3){//Usuario estándar
@@ -17,7 +16,7 @@ function datos_usuario($iduser){
 		$f_logo=$idred==0?" AND ta_idtaller='{$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']}'":" AND ta_idtaller='{$idred}'";
         $_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']=fetch_array("SELECT ta_logotipo from talleres where 1{$f_logo}",'ta_logotipo');
 	}
-	else if($rango==2){//Administrador
+	else if($rango==2){//Administrador de red
 		$idred=$_SESSION['datos_'._ID_PAG_]['datos_user']['idred']=fetch_array('SELECT us_idtaller from usuarios where us_idusuario='.$iduser.'','us_idtaller');
 		$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']=isset($_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller'])&&$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']!=''?$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']:fetch_array('SELECT ta_idtaller from talleres where ta_idparent='.$idred.' order by ta_nombre asc limit 0,1','ta_idtaller');
 		$_SESSION['datos_'._ID_PAG_]['datos_user']['contrato']=fetch_array('SELECT ta_contrato from talleres where ta_idtaller='.$idred.'','ta_contrato');
@@ -25,6 +24,10 @@ function datos_usuario($iduser){
         $idtaller=$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller'];
         $f_logo=" AND ta_idtaller='{$idred}'";
         $_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']=fetch_array("SELECT ta_logotipo from talleres where 1{$f_logo}",'ta_logotipo');
+	}
+	else {// Super-Admin (rango 1): sin taller en sesión
+		$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']='';
+		unset($_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']);
 	}
     if($idtaller !== ''){
         $datos_taller_info          = parse_taller_info($idtaller);

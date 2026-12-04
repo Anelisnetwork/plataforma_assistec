@@ -283,19 +283,26 @@ function inyectar_token_membresia_js() {
                     console.log("[Depuración Membresía] Enlace interceptado:", link.href);
 
                     link.addEventListener('click', function(e) {
-                        if (!token || token === "") {
-                            e.preventDefault();
-                            console.warn("[Depuración Membresía] Clic bloqueado: Usuario sin token.");
-                            alert(errorMsg);
-                            return;
-                        }
-
                         try {
                             let urlObj = new URL(this.href);
                             let path = urlObj.pathname;
 
                             if (!path.endsWith('/')) {
                                 path += '/';
+                            }
+
+                            // Si ya hay token tras /wpsl/ (menú/admin bar), no volver a añadirlo.
+                            const yaTieneToken = /\/wpsl\/.+\//.test(path);
+                            if (yaTieneToken) {
+                                console.log("[Depuración Membresía] URL ya con token, sin modificar:", urlObj.toString());
+                                return;
+                            }
+
+                            if (!token || token === "") {
+                                e.preventDefault();
+                                console.warn("[Depuración Membresía] Clic bloqueado: Usuario sin token.");
+                                alert(errorMsg);
+                                return;
                             }
 
                             path += token + '/';

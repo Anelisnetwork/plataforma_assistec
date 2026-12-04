@@ -219,7 +219,14 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
                             <div class="dropdown-menu dropdown-menu-end dropdown-menu-lg py-0">
                                 <div class="dropdown-header d-flex align-items-center border-bottom py-4">
                                     <div class="flex-grow-1 text-start">
-                                        <h6 class="mb-0"><?=dato_taller('ta_nombre', $_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller'])?></h6>
+                                        <?php
+                                        $etiqueta_usuario = (int) $_SESSION['datos_'._ID_PAG_]['datos_user']['rango'] === 1
+                                            ? ( isset($_SESSION['datos_'._ID_PAG_]['datos_user']['nick']) && $_SESSION['datos_'._ID_PAG_]['datos_user']['nick'] !== ''
+                                                ? $_SESSION['datos_'._ID_PAG_]['datos_user']['nick']
+                                                : $nick_usuario )
+                                            : dato_taller('ta_nombre', $_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']);
+                                        ?>
+                                        <h6 class="mb-0"><?=u8d_($etiqueta_usuario)?></h6>
                                     </div>
                                 </div>
                                 <div class="dropdown-body py-1">

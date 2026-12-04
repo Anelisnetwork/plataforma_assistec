@@ -188,7 +188,12 @@ function assistec_menu_item_admin_plataforma( $items, $args ) {
 		return $items;
 	}
 
-	$url   = esc_url( ASSISTEC_WPSL_URL );
+	$token = assistec_token_admin_plataforma();
+	$href  = ASSISTEC_WPSL_URL;
+	if ( $token !== '' ) {
+		$href = trailingslashit( ASSISTEC_WPSL_URL ) . rawurlencode( $token ) . '/';
+	}
+	$url   = esc_url( $href );
 	$items .= '<li class="menu-item menu-item-assistec-plataforma-admin">'
 		. '<a class="solo-miembros-activos" href="' . $url . '">Cuadro de mando</a>'
 		. '</li>';
