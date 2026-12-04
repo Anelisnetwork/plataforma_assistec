@@ -7,6 +7,8 @@ require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
 require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
 // Super-Admin plataforma: rol, menú y SSO /wpsl/
 require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
+// Importación masiva de talleres CSV + silencio de correos de alta
+require_once get_stylesheet_directory() . '/importacion-talleres-csv.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
