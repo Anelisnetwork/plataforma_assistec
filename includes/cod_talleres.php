@@ -68,7 +68,12 @@ if($seccion=='listado_talleres'){
 				$_SESSION['tall_bsqdat']='';
 			}
 			if(!isset($_SESSION['tall_tipo'])){
-				$_SESSION['tall_tipo']='';
+				$_SESSION['tall_tipo']='99';
+			}
+			// Entrada a /listado_talleres/ sin tipo ni paginación: listado completo (botón Listado).
+			// En pagina/N/ se conserva el filtro de sesión.
+			if ( ! isset( $_GET['pagina'] ) ) {
+				$_SESSION['tall_tipo'] = '99';
 			}
 		}
 	}
