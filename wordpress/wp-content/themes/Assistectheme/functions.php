@@ -1,10 +1,10 @@
 <?php
 // Exit if accessed directly
 if ( !defined( 'ABSPATH' ) ) exit;
-// Incluir lógica de webhook de membresías
-require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
-// Sincronización corporativa Red/Taller (sin membresía Club)
+// Sincronización corporativa Red/Taller (token/acceso Club) — antes del inyector wpsl
 require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
+// Incluir lógica de webhook de membresías + inyección de token al cuadro de mando
+require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:

@@ -215,7 +215,39 @@ function procesar_envio_datos_externos( $membership_id ) {
 // 3. INTERCEPTOR DE ENLACES (Frontend)
 // ---------------------------------------------------
 
-add_action( 'wp_footer', 'inyectar_token_membresia_js' );
+add_action( 'wp_footer', 'inyectar_token_membresia_js', 20 );
+
+/**
+ * Token usable para silent login al cuadro de mando.
+ * Prioridad: corporativo (Red/Taller Activa) → Club con membresía activa.
+ */
+function assistec_resolver_token_cuadro_de_mando( $user_id = 0 ) {
+    $user_id = $user_id ? absint( $user_id ) : get_current_user_id();
+    if ( ! $user_id ) {
+        return array( 'token' => '', 'fuente' => 'none' );
+    }
+
+    // 1. Corporativo primero (Red / Taller bajo Red Activa)
+    if ( function_exists( 'assistec_token_corporativo_vigente' ) ) {
+        $token_corporativo = assistec_token_corporativo_vigente( $user_id );
+        if ( is_string( $token_corporativo ) && $token_corporativo !== '' ) {
+            return array( 'token' => $token_corporativo, 'fuente' => 'corporativo' );
+        }
+    }
+
+    // 2. Token Club solo si hay membresía activa
+    $token_guardado = get_user_meta( $user_id, '_wc_memberships_profile_field_cuadro_de_mando_token', true );
+    $args           = array( 'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ) );
+    $membresias     = function_exists( 'wc_memberships_get_user_memberships' )
+        ? wc_memberships_get_user_memberships( $user_id, $args )
+        : array();
+
+    if ( ! empty( $membresias ) && is_string( $token_guardado ) && $token_guardado !== '' ) {
+        return array( 'token' => $token_guardado, 'fuente' => 'club' );
+    }
+
+    return array( 'token' => '', 'fuente' => 'none' );
+}
 
 function inyectar_token_membresia_js() {
     if ( ! is_user_logged_in() ) {
@@ -223,41 +255,18 @@ function inyectar_token_membresia_js() {
     }
 
     $dominio_destino = 'https://cuadrodemando.assistec.es/wpsl/';
-    $user_id = get_current_user_id();
-    $token = '';
-
-    // 1. Token Club (membresía WooCommerce Memberships)
-    $token_guardado = get_user_meta( $user_id, '_wc_memberships_profile_field_cuadro_de_mando_token', true );
-
-    // 2. Comprobamos si tiene alguna membresía activa (o en prueba) en este momento
-    $args = array( 'status' => array( 'wcm-active', 'active', 'wcm-free_trial', 'free_trial', 'wcm-pending-cancel', 'pending-cancel' ) );
-    $membresias_activas = function_exists( 'wc_memberships_get_user_memberships' )
-        ? wc_memberships_get_user_memberships( $user_id, $args )
-        : array();
-
-    // 3. Si tiene membresía activa Y tiene token Club, lo usamos
-    if ( ! empty( $membresias_activas ) && ! empty( $token_guardado ) ) {
-        $token = $token_guardado;
-    }
-
-    // 4. Si no hay Club, permitir token corporativo (Taller bajo Red Activa)
-    if ( empty( $token ) && function_exists( 'assistec_token_corporativo_vigente' ) ) {
-        $token_corporativo = assistec_token_corporativo_vigente( $user_id );
-        if ( ! empty( $token_corporativo ) ) {
-            $token = $token_corporativo;
-        }
-    }
-
-    // He añadido console.logs extra aquí para que puedas depurar la parte visual (JS)
-    // abriendo las Herramientas de Desarrollador de Chrome (F12 > Console)
+    $resuelto        = assistec_resolver_token_cuadro_de_mando( get_current_user_id() );
+    $token           = $resuelto['token'];
+    $fuente          = $resuelto['fuente'];
     ?>
     <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function() {
-            const token = "<?php echo esc_js( $token ); ?>";
-            const targetDomain = "<?php echo esc_js( $dominio_destino ); ?>";
+            const token = <?php echo wp_json_encode( $token ); ?>;
+            const tokenFuente = <?php echo wp_json_encode( $fuente ); ?>;
+            const targetDomain = <?php echo wp_json_encode( $dominio_destino ); ?>;
             const errorMsg = "Falta integración con cuadro de mando";
 
-            console.log("[Depuración Membresía] Token encontrado en PHP:", token ? token : "Ninguno");
+            console.log("[Depuración Membresía] Token encontrado en PHP:", token ? token : "Ninguno", "| fuente:", tokenFuente);
 
             const links = document.querySelectorAll('a');
 
