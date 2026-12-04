@@ -19,7 +19,6 @@
                 <tr>
                     <th>Correo de acceso</th>
                     <th>Alta</th>
-                    <th>Baja</th>
                     <th>Rango</th>
                     <th class="text-center">Estado</th>
                     <th>Taller</th>
@@ -36,14 +35,13 @@
                 <tr>
                     <td><?=$usuario->us_correo?></td>
                     <td><?=fecha($usuario->us_fecha_alta)?></td>
-                    <td><?=($usuario->us_estado==3||$usuario->us_estado==0) && $usuario->us_fecha_baja!='0000-00-00 00:00:00'?fecha($usuario->us_fecha_baja):'---'?></td>
                     <td><?=dato_rango($usuario->us_rango, 'ru_nombre')?></td>
                     <td class="text-center"><img src="<?=_RAIZ_?>imagenes/<?=$estado_img?>.png" title="<?=$estado_txt?>" alt=""></td>
                     <td><?=u8d_(dato_taller('ta_nombre', $usuario->us_idtaller))?></td>
                 </tr>
             <?php }
             } else {?>
-                <tr><td colspan="6" class="text-center">NO HAY RESULTADOS</td></tr>
+                <tr><td colspan="5" class="text-center">NO HAY RESULTADOS</td></tr>
             <?php }?>
             </tbody>
         </table>

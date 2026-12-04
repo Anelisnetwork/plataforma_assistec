@@ -48,7 +48,7 @@ if($seccion=='listado_usuarios'){
 	$usu_busq=$_SESSION['usu_busq'];
 	$usu_est=$_SESSION['usu_est'];
 
-	// Inactivos: estado 3 (legacy UI) y 0 (bajas Club/corporativas desde WP).
+	// Inactivos: estado 3 (legacy) y 0 (baja Club sin borrar WP). Soft-delete WP (baja_*) no se lista.
 	if ( $usu_est == 1 || $usu_est == 2 ) {
 		$filtro_estado = ' and us_estado=' . (int) $usu_est;
 	} elseif ( $usu_est == 3 ) {
@@ -56,9 +56,12 @@ if($seccion=='listado_usuarios'){
 	} else {
 		$filtro_estado = '';
 	}
+
+	// Bajas lógicas tras borrar en WordPress: email/nick liberados como baja_{id}_...
+	$filtro_no_borrados = " and LEFT(us_correo, 5)<>'baja_' and LEFT(us_nick, 5)<>'baja_'";
 	
 	$filtro_busq.=$usu_busq==''?'':' and (us_nick like "%'.$usu_busq.'%" or us_correo like "%'.$usu_busq.'%" or ta_nombre like "%'.$usu_busq.'%" or ta_contacto like "%'.$usu_busq.'%" or ta_email like "%'.$usu_busq.'%" or ta_socio like "%'.$usu_busq.'%" or ta_localidad like "%'.$usu_busq.'%" or ta_provincia like "%'.$usu_busq.'%")';
-	$lista_ids=array_comas('select distinct us_idusuario from usuarios, talleres where 1 and us_idtaller=ta_idtaller'.$filtro_busq.''.$filtro_estado.' order by us_fecha_alta desc');
+	$lista_ids=array_comas('select distinct us_idusuario from usuarios, talleres where 1 and us_idtaller=ta_idtaller'.$filtro_busq.''.$filtro_estado.$filtro_no_borrados.' order by us_fecha_alta desc');
 	$ids_usuarios=explode(',',$lista_ids);
 	
 	$total_filtrado=count($ids_usuarios);

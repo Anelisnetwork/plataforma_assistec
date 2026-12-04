@@ -6,6 +6,9 @@ if ( isset($_SESSION['usu_est']) && ( $_SESSION['usu_est'] == 1 || $_SESSION['us
 } else {
 	$filtro_estado = '';
 }
+
+// Soft-delete tras borrar en WordPress (email liberado como baja_...).
+$filtro_no_borrados = " and LEFT(u.us_correo, 5)<>'baja_' and LEFT(u.us_nick, 5)<>'baja_'";
 	
 $filtro_busq=$_SESSION['usu_busq']==''?'':" and (us_nick like '%{$_SESSION['usu_busq']}%' or us_correo like '%{$_SESSION['usu_busq']}%' or ta_nombre like '%{$_SESSION['usu_busq']}%' or ta_contacto like '%{$_SESSION['usu_busq']}%' or ta_email like '%{$_SESSION['usu_busq']}%' or ta_socio like '%{$_SESSION['usu_busq']}%' or ta_localidad like '%{$_SESSION['usu_busq']}%' or ta_provincia like '%{$_SESSION['usu_busq']}%')";
 	
@@ -18,7 +21,7 @@ $filtro_busq=$_SESSION['usu_busq']==''?'':" and (us_nick like '%{$_SESSION['usu_
 	exit();
 }*/
 
-$usuarios=list_object("SELECT u.us_idusuario, u.us_nick, u.us_correo, u.us_estado, u.us_fecha_alta, t.ta_nombre AS taller, IF(t.ta_idparent=0,'',IFNULL(t2.ta_nombre,'')) AS MATRIZ FROM usuarios u INNER JOIN talleres t ON u.us_idtaller=t.ta_idtaller LEFT JOIN talleres t2 ON t.ta_idparent=t2.ta_idtaller WHERE 1{$filtro_busq}{$filtro_estado} GROUP BY u.us_idusuario ORDER BY u.us_fecha_alta DESC");
+$usuarios=list_object("SELECT u.us_idusuario, u.us_nick, u.us_correo, u.us_estado, u.us_fecha_alta, t.ta_nombre AS taller, IF(t.ta_idparent=0,'',IFNULL(t2.ta_nombre,'')) AS MATRIZ FROM usuarios u INNER JOIN talleres t ON u.us_idtaller=t.ta_idtaller LEFT JOIN talleres t2 ON t.ta_idparent=t2.ta_idtaller WHERE 1{$filtro_busq}{$filtro_estado}{$filtro_no_borrados} GROUP BY u.us_idusuario ORDER BY u.us_fecha_alta DESC");
 
 if(count($usuarios)==0){
 	echo 'No hay resultados';
@@ -43,7 +46,7 @@ foreach ($usuarios as $usuario){
 	valor_celda($col.$cell,u8d_($usuario->us_correo));$col++;
 	valor_celda($col.$cell,u8d_($usuario->taller));$col++;
 	valor_celda($col.$cell,u8d_($usuario->MATRIZ));$col++;
-	valor_celda($col.$cell,($usuario->us_estado==3?'Inactivo':($usuario->us_estado==1?'Activo':'Pte. datos')));$col++;
+	valor_celda($col.$cell,($usuario->us_estado==1?'Activo':($usuario->us_estado==2?'Pte. datos':'Inactivo')));$col++;
 	valor_celda($col.$cell,fecha_esp($usuario->us_fecha_alta));
 	$cell++;
 }

@@ -288,11 +288,13 @@ function dame_usuarios(){
 }
 
 function dame_usuarios_activos($activos=1){
-	// Inactivos: incluir baja legacy (3) y baja desde WP/Club/corporativa (0).
+	// Soft-delete WP (correo/nick baja_*) no cuenta en los listados/tarjetas.
+	$filtro_no_borrados = " and LEFT(us_correo, 5)<>'baja_' and LEFT(us_nick, 5)<>'baja_'";
+	// Inactivos: legacy (3) + baja Club sin borrar usuario WP (0).
 	if ( (int) $activos === 3 ) {
-		return list_object('select * from usuarios where us_estado IN (0,3) order by us_fecha_alta desc');
+		return list_object('select * from usuarios where us_estado IN (0,3)'.$filtro_no_borrados.' order by us_fecha_alta desc');
 	}
-	return list_object('select * from usuarios where us_estado='.(int)$activos.' order by us_fecha_alta desc');
+	return list_object('select * from usuarios where us_estado='.(int)$activos.$filtro_no_borrados.' order by us_fecha_alta desc');
 }
 
 function dame_talleres(){
