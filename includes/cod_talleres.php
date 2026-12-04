@@ -132,9 +132,13 @@ if($seccion=='listado_talleres'){
 	$paganterior=$_SESSION['talleres_pagina']-1;
 }
 else if($seccion=='editar_taller'){
-	$idtaller=clean_get('idtaller');
-	$d_tall=dame_datos_taller($idtaller);
-	count($d_tall)==0||$d_tall==''||$d_tall==NULL?fuera_de_aqui(_RAIZ_.'talleres'):null;
+	// Requiere ID explícito (desde el listado). Sin ID no usar el taller de sesión del admin.
+	$idtaller=absint(clean_get('idtaller'));
+	if ( $idtaller <= 0 ) {
+		fuera_de_aqui( _RAIZ_ . 'talleres/listado_talleres/' );
+	}
+	$d_tall=list_object('select * from talleres where ta_idtaller='.$idtaller);
+	count($d_tall)==0||$d_tall==''||$d_tall==NULL?fuera_de_aqui(_RAIZ_.'talleres/listado_talleres/'):null;
 	$d_tall_fac=dame_datos_facturacion($d_tall[0]->ta_iddirfac);
 	$token=$d_tall[0]->ta_log_token==''?md5('idtaller='.$d_tall[0]->ta_idtaller.' momento='.time()):$d_tall[0]->ta_log_token;
 	$d_tall[0]->ta_log_token==''?query("update talleres set ta_log_token='".$token."' where ta_idtaller=".$idtaller):null;

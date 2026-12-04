@@ -52,7 +52,7 @@ else if((!isset($procesando) || !$procesando) && (!isset($api) || !$api)){
     fuera_de_aqui('https://assistec.es/login/');
 }
 
-$seccNoMenu=array('emitir_factura','editar_factura','nuevo_usuario','editar_usuario','nuevo_taller');
+$seccNoMenu=array('emitir_factura','editar_factura','nuevo_usuario','editar_usuario','nuevo_taller','editar_taller');
 //echo '<br>';var_dump ($secciones);
 
 close_bd();
