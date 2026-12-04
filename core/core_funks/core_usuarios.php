@@ -288,7 +288,11 @@ function dame_usuarios(){
 }
 
 function dame_usuarios_activos($activos=1){
-	return list_object('select * from usuarios where us_estado='.$activos.' order by us_fecha_alta desc');
+	// Inactivos: incluir baja legacy (3) y baja desde WP/Club/corporativa (0).
+	if ( (int) $activos === 3 ) {
+		return list_object('select * from usuarios where us_estado IN (0,3) order by us_fecha_alta desc');
+	}
+	return list_object('select * from usuarios where us_estado='.(int)$activos.' order by us_fecha_alta desc');
 }
 
 function dame_talleres(){

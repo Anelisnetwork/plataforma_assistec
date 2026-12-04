@@ -4,8 +4,7 @@ $n_redes = count(dame_talleres_tipo(2));
 $n_activos = count(dame_usuarios_activos());
 $n_inactivos = count(dame_usuarios_activos(3));
 $n_pendientes = count(dame_usuarios_activos(2));
-$n_vencidos = num_rows("select ta_idtaller from talleres where ta_idparent=0 and ta_vencimiento>'1970-01-01' and ta_vencimiento<'".date('Y-m-d H:i:s')."'");
-$n_cobro = num_rows('select idfactura from facturas where estado=0 or estado=2');
+$tiene_facturacion = num_rows("SELECT mo_idmodulo FROM modulos WHERE mo_url='facturacion'") > 0;
 
 $bloques = array(
     array('Talleres<br>registrados', $n_talleres, _RAIZ_.'talleres/', false),
@@ -13,9 +12,14 @@ $bloques = array(
     array('Usuarios<br>activos', $n_activos, _RAIZ_.'usuarios/estado/activos/', false),
     array('Usuarios<br>inactivos', $n_inactivos, _RAIZ_.'usuarios/estado/inactivos/', false),
     array('Usuarios<br>pte. datos', $n_pendientes, _RAIZ_.'usuarios/estado/pendientes_de_datos/', false),
-    array('Pagos<br>vencidos', $n_vencidos, _RAIZ_.'facturacion/', true),
-    array('Pendiente<br>cobro', $n_cobro, _RAIZ_.'facturacion/facturas/', true),
 );
+
+if ( $tiene_facturacion ) {
+	$n_vencidos = num_rows("select ta_idtaller from talleres where ta_idparent=0 and ta_vencimiento>'1970-01-01' and ta_vencimiento<'".date('Y-m-d H:i:s')."'");
+	$n_cobro = num_rows('select idfactura from facturas where estado=0 or estado=2');
+	$bloques[] = array('Pagos<br>vencidos', $n_vencidos, _RAIZ_.'facturacion/', true);
+	$bloques[] = array('Pendiente<br>cobro', $n_cobro, _RAIZ_.'facturacion/facturas/', true);
+}
 ?>
 <div class="col col-12 d-flex flex-column align-items-start justify-content-between">
     <div class="col col-12 d-flex flex-row flex-wrap align-items-start justify-content-center">

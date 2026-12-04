@@ -1,4 +1,9 @@
 <?php
+// Alta/edición manual: el alta de usuarios vive en WordPress (Club / Red corporativa).
+if ( $seccion === 'nuevo_usuario' || $seccion === 'editar_usuario' ) {
+	fuera_de_aqui( _RAIZ_ . 'usuarios/listado_usuarios/' );
+}
+
 $l_redes=list_object('select * from talleres where ta_idtipo=2 order by ta_nombre asc');
 $l_talleres=list_object('select talleres.*, uf_nomcom from talleres, usuarios_facturacion where ta_idtaller=uf_idtaller and ta_idtipo=1 order by uf_nomcom asc');
 
@@ -42,8 +47,15 @@ if($seccion=='listado_usuarios'){
 
 	$usu_busq=$_SESSION['usu_busq'];
 	$usu_est=$_SESSION['usu_est'];
-	
-	$filtro_estado=$usu_est==1||$usu_est==2||$usu_est==3?' and us_estado='.$usu_est.'':'';
+
+	// Inactivos: estado 3 (legacy UI) y 0 (bajas Club/corporativas desde WP).
+	if ( $usu_est == 1 || $usu_est == 2 ) {
+		$filtro_estado = ' and us_estado=' . (int) $usu_est;
+	} elseif ( $usu_est == 3 ) {
+		$filtro_estado = ' and us_estado IN (0,3)';
+	} else {
+		$filtro_estado = '';
+	}
 	
 	$filtro_busq.=$usu_busq==''?'':' and (us_nick like "%'.$usu_busq.'%" or us_correo like "%'.$usu_busq.'%" or ta_nombre like "%'.$usu_busq.'%" or ta_contacto like "%'.$usu_busq.'%" or ta_email like "%'.$usu_busq.'%" or ta_socio like "%'.$usu_busq.'%" or ta_localidad like "%'.$usu_busq.'%" or ta_provincia like "%'.$usu_busq.'%")';
 	$lista_ids=array_comas('select distinct us_idusuario from usuarios, talleres where 1 and us_idtaller=ta_idtaller'.$filtro_busq.''.$filtro_estado.' order by us_fecha_alta desc');
@@ -75,13 +87,6 @@ if($seccion=='listado_usuarios'){
 	
 	$pagsiguiente=$_SESSION['usuarios_pagina']+1;
 	$paganterior=$_SESSION['usuarios_pagina']-1;
-}
-else if($seccion=='nuevo_usuario'){
-}
-else if($seccion=='editar_usuario'){
-	$idusuario=clean_get('idusuario');
-	$d_user=dame_datos_usuario($idusuario);
-	$d_user==''||$d_user==NULL?fuera_de_aqui(_RAIZ_.'usuarios'):'';
 }
 else{}
 

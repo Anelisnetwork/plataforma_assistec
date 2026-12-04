@@ -1,5 +1,11 @@
 <?php
-$filtro_estado=$_SESSION['usu_est']==1||$_SESSION['usu_est']==2||$_SESSION['usu_est']==3?" and us_estado='{$_SESSION['usu_est']}'":'';
+if ( isset($_SESSION['usu_est']) && ( $_SESSION['usu_est'] == 1 || $_SESSION['usu_est'] == 2 ) ) {
+	$filtro_estado = " and us_estado='{$_SESSION['usu_est']}'";
+} elseif ( isset($_SESSION['usu_est']) && $_SESSION['usu_est'] == 3 ) {
+	$filtro_estado = ' and us_estado IN (0,3)';
+} else {
+	$filtro_estado = '';
+}
 	
 $filtro_busq=$_SESSION['usu_busq']==''?'':" and (us_nick like '%{$_SESSION['usu_busq']}%' or us_correo like '%{$_SESSION['usu_busq']}%' or ta_nombre like '%{$_SESSION['usu_busq']}%' or ta_contacto like '%{$_SESSION['usu_busq']}%' or ta_email like '%{$_SESSION['usu_busq']}%' or ta_socio like '%{$_SESSION['usu_busq']}%' or ta_localidad like '%{$_SESSION['usu_busq']}%' or ta_provincia like '%{$_SESSION['usu_busq']}%')";
 	
