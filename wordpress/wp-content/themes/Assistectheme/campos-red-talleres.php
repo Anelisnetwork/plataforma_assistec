@@ -486,6 +486,49 @@ function assistec_columnas_usuarios_red( $columns ) {
 	return $nuevas;
 }
 
+/**
+ * Rol y estado de la fila, una sola vez por usuario en la petición.
+ *
+ * @return array{es_red:bool,es_taller:bool,estado:string}
+ */
+function assistec_contexto_columna_usuario( $user_id ) {
+	static $cache = array();
+
+	$user_id = absint( $user_id );
+	if ( isset( $cache[ $user_id ] ) ) {
+		return $cache[ $user_id ];
+	}
+
+	$es_red    = assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' );
+	$es_taller = assistec_usuario_tiene_rol( $user_id, 'um_taller' );
+	$estado    = '';
+	if ( $es_red ) {
+		$estado = assistec_estado_red( $user_id );
+	} elseif ( $es_taller ) {
+		$estado = assistec_estado_taller( $user_id );
+	}
+
+	$cache[ $user_id ] = array(
+		'es_red'    => $es_red,
+		'es_taller' => $es_taller,
+		'estado'    => $estado,
+	);
+	return $cache[ $user_id ];
+}
+
+function assistec_columna_usuario_vacia( $texto = '—' ) {
+	return '<span class="assistec-user-vacio">' . esc_html( $texto ) . '</span>';
+}
+
+function assistec_pastilla_estado_usuario( $estado ) {
+	if ( ! in_array( $estado, array( 'activa', 'inactiva' ), true ) ) {
+		return assistec_columna_usuario_vacia();
+	}
+	return '<span class="assistec-user-pill assistec-user-pill--' . esc_attr( $estado ) . '">'
+		. esc_html( assistec_etiqueta_estado_suscripcion( $estado ) )
+		. '</span>';
+}
+
 add_filter( 'manage_users_custom_column', 'assistec_columna_usuarios_red', 10, 3 );
 
 function assistec_columna_usuarios_red( $output, $column_name, $user_id ) {
@@ -493,40 +536,28 @@ function assistec_columna_usuarios_red( $output, $column_name, $user_id ) {
 		return $output;
 	}
 
-	$user_id   = absint( $user_id );
-	$es_red    = function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' );
-	$es_taller = function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_taller' );
+	$ctx = assistec_contexto_columna_usuario( $user_id );
 
 	if ( 'assistec_red' === $column_name ) {
-		if ( $es_taller && function_exists( 'assistec_id_padre_taller' ) ) {
+		if ( $ctx['es_taller'] ) {
 			$padre_id = assistec_id_padre_taller( $user_id );
 			$padre    = $padre_id ? get_userdata( $padre_id ) : false;
 			if ( ! $padre ) {
-				return '<span class="assistec-user-vacio">Sin red</span>';
+				return assistec_columna_usuario_vacia( 'Sin red' );
 			}
 			$enlace = get_edit_user_link( $padre_id );
 			$nombre = esc_html( $padre->display_name );
 			return $enlace ? '<a href="' . esc_url( $enlace ) . '">' . $nombre . '</a>' : $nombre;
 		}
-		if ( $es_red ) {
+		if ( $ctx['es_red'] ) {
 			return '<span class="assistec-user-pill assistec-user-pill--matriz">Matriz</span>';
 		}
-		return '<span class="assistec-user-vacio">—</span>';
+		return assistec_columna_usuario_vacia();
 	}
 
-	if ( ! $es_red && ! $es_taller ) {
-		return '<span class="assistec-user-vacio">—</span>';
+	if ( ! $ctx['es_red'] && ! $ctx['es_taller'] ) {
+		return assistec_columna_usuario_vacia();
 	}
 
-	$estado = $es_red && function_exists( 'assistec_estado_red' )
-		? assistec_estado_red( $user_id )
-		: ( function_exists( 'assistec_estado_taller' ) ? assistec_estado_taller( $user_id ) : '' );
-
-	if ( 'activa' === $estado ) {
-		return '<span class="assistec-user-pill assistec-user-pill--activa">Activa</span>';
-	}
-	if ( 'inactiva' === $estado ) {
-		return '<span class="assistec-user-pill assistec-user-pill--inactiva">Inactiva</span>';
-	}
-	return '<span class="assistec-user-vacio">—</span>';
+	return assistec_pastilla_estado_usuario( $ctx['estado'] );
 }
