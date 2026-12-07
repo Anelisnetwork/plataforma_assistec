@@ -65,9 +65,7 @@ $entity        = isset($datos['entity']) ? strtolower(htmlspecialchars(strip_tag
 if ($nombre === '') {
     $nombre = $email !== '' ? $email : $parent_email;
 }
-if ($contacto === '') {
-    $contacto = $nombre;
-}
+// En INSERT, si no hay contacto se usa el nombre; en UPDATE vacío = no pisar.
 
 $token_usuario = '';
 $mensaje = '';
@@ -475,6 +473,7 @@ if ($estado === 'active') {
     $email_sql = addslashes($email);
     $nombre_sql = addslashes($nombre);
     $contacto_sql = addslashes($contacto);
+    $contacto_insert_sql = addslashes($contacto !== '' ? $contacto : $nombre);
     $telefono_sql = addslashes($telefono);
     $telefono2_sql = addslashes($telefono2);
     $direccion_sql = addslashes($direccion);
@@ -514,7 +513,7 @@ if ($estado === 'active') {
             }
             query("UPDATE talleres SET ta_idparent='$id_red', ta_idtipo='1', ta_email='$email_sql', $set_extra WHERE ta_idtaller='$id_taller_hijo'");
         } else {
-            $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
+            $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_insert_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
             $id_taller_hijo = (int) insertado();
             if (!$ok_taller || $id_taller_hijo <= 0) {
                 http_response_code(400);
@@ -552,7 +551,7 @@ if ($estado === 'active') {
             exit;
         }
 
-        $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
+        $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_insert_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
         $id_taller = (int) insertado();
         if (!$ok_taller || $id_taller <= 0) {
             $liberado = addslashes('baja_' . $id_usuario . '_' . $email);
