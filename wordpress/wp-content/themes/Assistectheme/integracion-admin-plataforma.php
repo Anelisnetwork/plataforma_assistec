@@ -49,17 +49,56 @@ function assistec_registrar_rol_admin_plataforma() {
 
 	if ( ! $role ) {
 		add_role( ASSISTEC_ROLE_PLATAFORMA_ADMIN, 'Administrador plataforma', $caps );
-		return;
-	}
-
-	// Si el rol ya existía solo con "read", alinear caps con administrator.
-	foreach ( $caps as $cap => $grant ) {
-		if ( $grant ) {
-			$role->add_cap( $cap );
+	} else {
+		// Si el rol ya existía solo con "read", alinear caps con administrator.
+		foreach ( $caps as $cap => $grant ) {
+			if ( $grant ) {
+				$role->add_cap( $cap );
+			}
 		}
 	}
+
+	assistec_um_permitir_portada_admin_plataforma();
 }
 add_action( 'init', 'assistec_registrar_rol_admin_plataforma', 5 );
+
+/**
+ * Ultimate Member redirige la portada si el rol no tiene «Can view default homepage?».
+ * Sin esa meta, Divi abre la portada y acaba en el área de cuenta.
+ */
+function assistec_um_permitir_portada_admin_plataforma() {
+	$option = 'um_role_' . ASSISTEC_ROLE_PLATAFORMA_ADMIN . '_meta';
+	$meta   = get_option( $option, array() );
+	if ( ! is_array( $meta ) ) {
+		$meta = array();
+	}
+	if ( ! empty( $meta['_um_default_homepage'] ) ) {
+		return;
+	}
+	$meta['_um_default_homepage'] = 1;
+	$meta['_um_redirect_homepage'] = '';
+	update_option( $option, $meta, false );
+}
+
+/**
+ * La caché de perfil de UM puede seguir sin el permiso hasta el próximo recálculo.
+ *
+ * @param array $data    Perfil o meta del rol.
+ * @param int   $user_id Usuario.
+ * @return array
+ */
+function assistec_um_admin_plataforma_puede_ver_portada( $data, $user_id ) {
+	if ( ! is_array( $data ) ) {
+		$data = array();
+	}
+	$user = get_userdata( absint( $user_id ) );
+	if ( ! $user || ! in_array( ASSISTEC_ROLE_PLATAFORMA_ADMIN, (array) $user->roles, true ) ) {
+		return $data;
+	}
+	$data['default_homepage'] = 1;
+	return $data;
+}
+add_filter( 'um_user_permissions_filter', 'assistec_um_admin_plataforma_puede_ver_portada', 20, 2 );
 
 /**
  * ¿Puede usar el SSO Super-Admin del cuadro de mando?
