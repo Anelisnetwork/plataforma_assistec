@@ -52,8 +52,11 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
                 <!-- app sidebar menu -->
                 <div id="app-sidebar-menu" class="app-sidebar-menu">
                     <?php if($_SESSION['datos_'._ID_PAG_]['datos_user']['rango']==2){
-                        $red_talleres=dame_red_talleres();?>
+                        $red_talleres=dame_red_talleres();
+                        $n_activos=(int) dame_total_talleres_activos_red();
+                        $txt_activos=$n_activos===1?'1 taller activo':$n_activos.' talleres activos';?>
                     <div class="mb-3" style="min-width:0;max-width:100%">
+                        <p class="app-sidebar-activos"><?=htmlspecialchars($txt_activos, ENT_QUOTES, 'UTF-8')?></p>
                         <select name="admin_taller" id="admin_taller" class="form-select form-select-sm w-100" onchange="cambia_taller(this.value)">
                             <?php foreach ($red_talleres as $red_taller){?>
                                 <option value="<?=$red_taller->ta_idtaller?>"<?=$red_taller->ta_idtaller==$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']?' selected="selected"':''?>><?=u8d_($red_taller->ta_nombre)?></option>

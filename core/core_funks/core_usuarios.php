@@ -266,6 +266,19 @@ function dame_red_talleres(){
 	return list_object('select ta_idtaller, ta_nombre from talleres where ta_idparent='.$_SESSION['datos_'._ID_PAG_]['datos_user']['idred'].' and ta_idtaller!=1462 order by ta_nombre asc');
 }
 
+function dame_total_talleres_activos_red(){
+	$idred = (int) $_SESSION['datos_'._ID_PAG_]['datos_user']['idred'];
+	$sql = "SELECT COUNT(DISTINCT t.ta_idtaller) AS n
+		FROM talleres t
+		INNER JOIN usuarios u ON u.us_idtaller = t.ta_idtaller
+		WHERE t.ta_idparent = {$idred}
+		AND t.ta_idtipo = 1
+		AND t.ta_idtaller != 1462
+		AND u.us_rango = 3
+		AND u.us_estado = '1'";
+	return (int) fetch_array($sql, 'n');
+}
+
 function dame_datos_usuario($idusuario=''){
 	$idusuario==''?$idusuario=$_SESSION['datos_'._ID_PAG_]['idusuario']:'';
 	return fetch_array('select * from usuarios where us_idusuario='.$idusuario.'');
