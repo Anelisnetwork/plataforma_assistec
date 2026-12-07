@@ -9,10 +9,56 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const ASSISTEC_META_TALLER_IMPORTADO = '_assistec_taller_importado';
-/** Columnas permitidas del CSV (orden de plantilla). */
-const ASSISTEC_CSV_TALLER_HEADERS    = array( 'email', 'first_name', 'last_name', 'user_login', 'estado' );
+/** Option WP: switch persistente de log en archivo (0/1). */
+const ASSISTEC_OPTION_LOG_ARCHIVO    = 'assistec_import_talleres_log_archivo';
+/** Cabecera CSV de estado (incluye leyenda 1/0). */
+const ASSISTEC_CSV_TALLER_HEADER_ESTADO = 'estado (1=activa, 0=inactiva)';
+/** Columnas permitidas del CSV en castellano (orden de plantilla). */
+const ASSISTEC_CSV_TALLER_HEADERS       = array(
+	'correo',
+	'nombre',
+	'apellidos',
+	'nombre_taller',
+	'contacto',
+	'telefono',
+	'telefono2',
+	'direccion',
+	'cp',
+	'localidad',
+	'provincia',
+	ASSISTEC_CSV_TALLER_HEADER_ESTADO,
+);
 /** Cabeceras obligatorias: deben existir en el CSV con ese nombre exacto. */
-const ASSISTEC_CSV_TALLER_REQUIRED   = array( 'email', 'estado' );
+const ASSISTEC_CSV_TALLER_REQUIRED      = array( 'correo', ASSISTEC_CSV_TALLER_HEADER_ESTADO );
+/**
+ * Mapa cabecera CSV (castellano) → clave interna de fila.
+ *
+ * @var array<string,string>
+ */
+const ASSISTEC_CSV_TALLER_HEADER_MAP    = array(
+	'correo'                            => 'email',
+	'nombre'                            => 'first_name',
+	'apellidos'                         => 'last_name',
+	'nombre_taller'                     => 'display_name',
+	'contacto'                          => 'contacto',
+	'telefono'                          => 'telefono',
+	'telefono2'                         => 'telefono2',
+	'direccion'                         => 'direccion',
+	'cp'                                => 'cp',
+	'localidad'                         => 'localidad',
+	'provincia'                         => 'provincia',
+	ASSISTEC_CSV_TALLER_HEADER_ESTADO   => 'estado',
+);
+/** Metas WP de contacto (clave interna → meta). */
+const ASSISTEC_CSV_TALLER_CONTACT_METAS = array(
+	'contacto'  => 'taller_contacto',
+	'telefono'  => 'taller_telefono',
+	'telefono2' => 'taller_telefono2',
+	'direccion' => 'taller_direccion',
+	'cp'        => 'taller_cp',
+	'localidad' => 'taller_localidad',
+	'provincia' => 'taller_provincia',
+);
 
 /**
  * ¿Usuario creado por importación masiva?
@@ -128,7 +174,92 @@ function assistec_silenciar_um_alta( $disabled, $email, $template, $args ) {
 }
 
 /* -------------------------------------------------------------------------
- * Admin: menú, plantilla CSV, importación
+ * Log de archivo: switch persistente + rutas
+ * ---------------------------------------------------------------------- */
+
+function assistec_import_talleres_log_archivo_activo() {
+	return (string) get_option( ASSISTEC_OPTION_LOG_ARCHIVO, '0' ) === '1';
+}
+
+function assistec_import_talleres_log_dir() {
+	$upload = wp_upload_dir();
+	if ( ! empty( $upload['error'] ) ) {
+		return '';
+	}
+	return trailingslashit( $upload['basedir'] ) . 'assistec-import-talleres';
+}
+
+function assistec_import_talleres_asegurar_log_dir() {
+	$dir = assistec_import_talleres_log_dir();
+	if ( '' === $dir ) {
+		return '';
+	}
+	if ( ! is_dir( $dir ) ) {
+		wp_mkdir_p( $dir );
+	}
+	$index = trailingslashit( $dir ) . 'index.php';
+	if ( ! file_exists( $index ) ) {
+		file_put_contents( $index, "<?php\n// Silence is golden.\n" );
+	}
+	$htaccess = trailingslashit( $dir ) . '.htaccess';
+	if ( ! file_exists( $htaccess ) ) {
+		file_put_contents( $htaccess, "Deny from all\n" );
+	}
+	return is_dir( $dir ) && is_writable( $dir ) ? $dir : '';
+}
+
+/**
+ * Añade una línea al acumulador de log del resultado.
+ *
+ * @param array  $result Resultado por referencia.
+ * @param string $mensaje Texto.
+ */
+function assistec_import_log_linea( array &$result, $mensaje ) {
+	if ( ! isset( $result['log_lines'] ) || ! is_array( $result['log_lines'] ) ) {
+		$result['log_lines'] = array();
+	}
+	$result['log_lines'][] = '[' . gmdate( 'Y-m-d H:i:s' ) . ' UTC] ' . $mensaje;
+}
+
+/**
+ * Escribe el log detallado a fichero si el switch está activo.
+ *
+ * @param array $result Resultado (se añade log_file / log_file_basename).
+ */
+function assistec_import_talleres_escribir_log_archivo( array &$result, $red_id = 0 ) {
+	if ( ! assistec_import_talleres_log_archivo_activo() ) {
+		return;
+	}
+	$dir = assistec_import_talleres_asegurar_log_dir();
+	if ( '' === $dir ) {
+		assistec_import_log_linea( $result, 'ERROR: no se pudo crear el directorio de logs.' );
+		return;
+	}
+
+	$basename = sprintf(
+		'import-%s-red%d-u%d.log',
+		gmdate( 'Ymd-His' ),
+		absint( $red_id ),
+		get_current_user_id()
+	);
+	$path = trailingslashit( $dir ) . $basename;
+	$lines = isset( $result['log_lines'] ) && is_array( $result['log_lines'] ) ? $result['log_lines'] : array();
+	$body  = implode( "\n", $lines ) . "\n";
+	$ok    = ( false !== file_put_contents( $path, $body ) );
+	if ( $ok ) {
+		$result['log_file']          = $path;
+		$result['log_file_basename'] = $basename;
+		assistec_import_log_linea( $result, 'Log de archivo guardado: ' . $basename );
+		// Reescribir con la línea final incluida.
+		$lines = $result['log_lines'];
+		file_put_contents( $path, implode( "\n", $lines ) . "\n" );
+	} else {
+		assistec_import_log_linea( $result, 'ERROR: no se pudo escribir el log de archivo.' );
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Admin: menú, plantilla CSV, importación, switch log, descarga log
  * ---------------------------------------------------------------------- */
 
 add_action( 'admin_menu', 'assistec_menu_importacion_talleres' );
@@ -160,6 +291,30 @@ function assistec_manejar_acciones_importacion_talleres() {
 		exit;
 	}
 
+	// Descarga de log de archivo.
+	if ( ! empty( $_GET['assistec_csv_log'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		check_admin_referer( 'assistec_csv_log_download' );
+		assistec_descargar_log_importacion_talleres( sanitize_file_name( wp_unslash( (string) $_GET['assistec_csv_log'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		exit;
+	}
+
+	// Switch persistente de log en archivo.
+	if ( ! empty( $_POST['assistec_toggle_log_archivo'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		check_admin_referer( 'assistec_toggle_log_archivo' );
+		$nuevo = ! empty( $_POST['assistec_log_archivo_on'] ) ? '1' : '0'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		update_option( ASSISTEC_OPTION_LOG_ARCHIVO, $nuevo, false );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'                   => 'assistec-importar-talleres',
+					'assistec_log_switched'  => 1,
+				),
+				admin_url( 'users.php' )
+			)
+		);
+		exit;
+	}
+
 	// Procesar importación.
 	if ( empty( $_POST['assistec_importar_talleres'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		return;
@@ -172,8 +327,8 @@ function assistec_manejar_acciones_importacion_talleres() {
 	wp_safe_redirect(
 		add_query_arg(
 			array(
-				'page'             => 'assistec-importar-talleres',
-				'assistec_done'    => 1,
+				'page'          => 'assistec-importar-talleres',
+				'assistec_done' => 1,
 			),
 			admin_url( 'users.php' )
 		)
@@ -190,9 +345,26 @@ function assistec_descargar_plantilla_csv_talleres() {
 	// BOM UTF-8 para Excel.
 	fwrite( $out, "\xEF\xBB\xBF" );
 	fputcsv( $out, ASSISTEC_CSV_TALLER_HEADERS, ';' );
-	fputcsv( $out, array( 'nuevo@taller.com', 'Nombre', 'Apellidos', '', 'activa' ), ';' );
-	fputcsv( $out, array( 'existente@taller.com', '', '', '', 'inactiva' ), ';' );
 	fclose( $out );
+}
+
+function assistec_descargar_log_importacion_talleres( $basename ) {
+	$basename = sanitize_file_name( $basename );
+	if ( '' === $basename || ! preg_match( '/^import-\d{8}-\d{6}-red\d+-u\d+\.log$/', $basename ) ) {
+		wp_die( esc_html__( 'Archivo de log no válido.', 'assistec' ) );
+	}
+	$dir  = assistec_import_talleres_log_dir();
+	$path = trailingslashit( $dir ) . $basename;
+	$real_dir  = realpath( $dir );
+	$real_path = realpath( $path );
+	if ( ! $real_dir || ! $real_path || 0 !== strpos( $real_path, $real_dir ) || ! is_file( $real_path ) ) {
+		wp_die( esc_html__( 'Log no encontrado.', 'assistec' ) );
+	}
+	nocache_headers();
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename=' . $basename );
+	header( 'Content-Length: ' . (string) filesize( $real_path ) );
+	readfile( $real_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
 }
 
 function assistec_listado_redes_para_importacion() {
@@ -232,6 +404,8 @@ function assistec_render_pagina_importacion_talleres() {
 		delete_transient( 'assistec_import_talleres_resultado_' . get_current_user_id() );
 	}
 
+	$log_activo = assistec_import_talleres_log_archivo_activo();
+
 	$tpl_url = wp_nonce_url(
 		add_query_arg(
 			array(
@@ -242,67 +416,392 @@ function assistec_render_pagina_importacion_talleres() {
 		),
 		'assistec_csv_template'
 	);
+	$log_switched = ! empty( $_GET['assistec_log_switched'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	?>
-	<div class="wrap">
-		<h1>Importar / gestionar talleres CSV</h1>
-		<p>
-			<strong>Alta:</strong> email nuevo → crea <code>um_taller</code> vinculado a la Red (sin correo de bienvenida; acceso vía «Olvidé mi contraseña»).
-			<strong>Baja (cortar acceso):</strong> email ya existente de esa Red → pone <code>estado=inactiva</code> y sincroniza (no borra el usuario ni libera licencia).
-			<strong>Reactivar:</strong> <code>estado=activa</code> en un taller existente de la Red.
-		</p>
-		<p>
-			<a class="button" href="<?php echo esc_url( $tpl_url ); ?>">Descargar plantilla CSV</a>
-			<span class="description">
-				Cabeceras exactas: <code>email</code>; <code>first_name</code>; <code>last_name</code>; <code>user_login</code>; <code>estado</code>
-				(<code>activa</code>|<code>inactiva</code>). Obligatorias: <code>email</code> y <code>estado</code>. Separador <code>;</code>.
-				Si indicas <code>user_login</code> en una fila existente, debe coincidir con el de WordPress.
-			</span>
-		</p>
+	<style>
+		.assistec-import-wrap { max-width: 1100px; }
+		.assistec-import-wrap .assistec-page-header {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+			margin: 8px 0 20px;
+		}
+		.assistec-import-wrap .assistec-page-header h1 {
+			margin: 0;
+			padding: 0;
+			font-size: 23px;
+			font-weight: 600;
+			line-height: 1.3;
+		}
+		.assistec-import-wrap .assistec-page-header .assistec-subtitle {
+			margin: 6px 0 0;
+			color: #646970;
+			max-width: 52rem;
+		}
+		.assistec-import-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+			gap: 16px;
+			align-items: start;
+			margin-bottom: 16px;
+		}
+		@media (max-width: 960px) {
+			.assistec-import-grid { grid-template-columns: 1fr; }
+		}
+		.assistec-panel {
+			background: #fff;
+			border: 1px solid #c3c4c7;
+			border-radius: 6px;
+			box-shadow: 0 1px 1px rgba(0,0,0,.04);
+		}
+		.assistec-panel__head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px 16px;
+			border-bottom: 1px solid #dcdcde;
+			background: #f6f7f7;
+			border-radius: 6px 6px 0 0;
+		}
+		.assistec-panel__head h2 {
+			margin: 0;
+			padding: 0;
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 1.4;
+		}
+		.assistec-panel__body { padding: 16px; }
+		.assistec-info {
+			margin: 0 0 16px;
+			padding: 12px 14px 12px 16px;
+			background: #f0f6fc;
+			border: 1px solid #c5d9ed;
+			border-left: 4px solid #2271b1;
+			border-radius: 4px;
+			color: #1d2327;
+			line-height: 1.55;
+		}
+		.assistec-info p { margin: 0 0 8px; }
+		.assistec-info p:last-child { margin-bottom: 0; }
+		.assistec-info strong { font-weight: 600; }
+		.assistec-info code {
+			font-size: 12px;
+			background: #fff;
+			border: 1px solid #c5d9ed;
+			padding: 1px 5px;
+			border-radius: 3px;
+		}
+		.assistec-cols-help {
+			margin: 0;
+			padding: 12px 14px;
+			background: #f6f7f7;
+			border: 1px solid #dcdcde;
+			border-radius: 4px;
+			line-height: 1.55;
+			color: #50575e;
+		}
+		.assistec-cols-help code {
+			font-size: 12px;
+			background: #fff;
+			border: 1px solid #dcdcde;
+			padding: 1px 5px;
+			border-radius: 3px;
+			white-space: nowrap;
+		}
+		.assistec-form-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 0;
+		}
+		.assistec-form-table th {
+			width: 160px;
+			padding: 12px 12px 12px 0;
+			vertical-align: top;
+			text-align: left;
+			font-weight: 600;
+			color: #1d2327;
+		}
+		.assistec-form-table td {
+			padding: 8px 0;
+			vertical-align: middle;
+		}
+		.assistec-form-table select,
+		.assistec-form-table input[type="file"] {
+			max-width: 100%;
+			width: 100%;
+		}
+		.assistec-form-actions {
+			margin-top: 8px;
+			padding-top: 12px;
+			border-top: 1px solid #dcdcde;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.assistec-form-actions .button-primary { margin: 0; }
+		.assistec-setting-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px 0;
+		}
+		.assistec-setting-row + .assistec-setting-row {
+			border-top: 1px solid #dcdcde;
+		}
+		.assistec-setting-row__text strong {
+			display: block;
+			margin-bottom: 2px;
+			color: #1d2327;
+		}
+		.assistec-setting-row__text span {
+			color: #646970;
+			font-size: 12px;
+			line-height: 1.4;
+		}
+		.assistec-switch-wrap {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.assistec-switch {
+			position: relative;
+			display: inline-block;
+			width: 48px;
+			height: 26px;
+			flex-shrink: 0;
+		}
+		.assistec-switch input {
+			opacity: 0;
+			width: 0;
+			height: 0;
+			position: absolute;
+		}
+		.assistec-switch-slider {
+			position: absolute;
+			cursor: pointer;
+			inset: 0;
+			background: #c3c4c7;
+			border-radius: 26px;
+			transition: background .2s ease;
+		}
+		.assistec-switch-slider::before {
+			content: '';
+			position: absolute;
+			height: 20px;
+			width: 20px;
+			left: 3px;
+			bottom: 3px;
+			background: #fff;
+			border-radius: 50%;
+			transition: transform .2s ease;
+			box-shadow: 0 1px 2px rgba(0,0,0,.25);
+		}
+		.assistec-switch input:checked + .assistec-switch-slider { background: #2271b1; }
+		.assistec-switch input:focus-visible + .assistec-switch-slider {
+			outline: 2px solid #2271b1;
+			outline-offset: 2px;
+		}
+		.assistec-switch input:checked + .assistec-switch-slider::before { transform: translateX(22px); }
+		.assistec-switch-state { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+		.assistec-switch-state.is-on { color: #00a32a; }
+		.assistec-switch-state.is-off { color: #646970; }
+		.assistec-inline-notice {
+			margin: 10px 0 0;
+			padding: 8px 10px;
+			border-left: 3px solid #2271b1;
+			background: #f0f6fc;
+			color: #1d2327;
+		}
+		.assistec-results { margin: 0 0 16px; }
+		.assistec-results__summary {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin: 0 0 12px;
+		}
+		.assistec-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 10px;
+			border-radius: 999px;
+			font-size: 12px;
+			font-weight: 600;
+			background: #f0f0f1;
+			color: #1d2327;
+		}
+		.assistec-pill--ok { background: #edfaef; color: #007017; }
+		.assistec-pill--err { background: #fcf0f1; color: #b32d2e; }
+		.assistec-pill--dry { background: #f0f6fc; color: #135e96; }
+		.assistec-status {
+			display: inline-block;
+			min-width: 2.5em;
+			padding: 2px 8px;
+			border-radius: 999px;
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			text-align: center;
+		}
+		.assistec-status--ok { background: #edfaef; color: #007017; }
+		.assistec-status--error { background: #fcf0f1; color: #b32d2e; }
+		.assistec-results-table-wrap {
+			overflow: auto;
+			border: 1px solid #dcdcde;
+			border-radius: 4px;
+		}
+		.assistec-results-table-wrap table { margin: 0; border: 0; }
+		.assistec-log-pre {
+			margin: 0;
+			max-height: 320px;
+			overflow: auto;
+			background: #1d2327;
+			color: #f0f0f1;
+			padding: 14px 16px;
+			border-radius: 4px;
+			white-space: pre-wrap;
+			font-size: 12px;
+			line-height: 1.5;
+		}
+		.assistec-muted { color: #646970; }
+	</style>
+
+	<div class="wrap assistec-import-wrap">
+		<div class="assistec-page-header">
+			<div>
+				<h1>Importar / gestionar talleres CSV</h1>
+				<p class="assistec-subtitle">Alta, baja y actualización de talleres vinculados a una Red activa. Sin correo de bienvenida; el acceso se recupera con «Olvidé mi contraseña».</p>
+			</div>
+			<p style="margin:0;">
+				<a class="button button-secondary" href="<?php echo esc_url( $tpl_url ); ?>">Descargar plantilla CSV</a>
+			</p>
+		</div>
+
+		<?php if ( $log_switched ) : ?>
+			<div class="notice notice-success is-dismissible"><p>Log de archivo <strong><?php echo $log_activo ? 'activado' : 'desactivado'; ?></strong>.</p></div>
+		<?php endif; ?>
 
 		<?php if ( is_array( $resultado ) ) : ?>
 			<?php assistec_render_resultado_importacion_talleres( $resultado ); ?>
 		<?php endif; ?>
 
-		<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'users.php?page=assistec-importar-talleres' ) ); ?>">
-			<?php wp_nonce_field( 'assistec_importar_talleres' ); ?>
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row"><label for="assistec_red_id">Red de talleres</label></th>
-					<td>
-						<select name="assistec_red_id" id="assistec_red_id" required>
-							<option value="">— Selecciona —</option>
-							<?php foreach ( $redes as $red ) : ?>
-								<?php
-								$cupo = null === $red['limite']
-									? 'sin límite configurado'
-									: sprintf( '%d/%d licencias', $red['usados'], $red['limite'] );
-								$est = $red['estado'] ? ' · ' . $red['estado'] : '';
-								?>
-								<option value="<?php echo esc_attr( (string) $red['id'] ); ?>">
-									<?php echo esc_html( $red['label'] . ' (' . $cupo . $est . ')' ); ?>
-								</option>
-							<?php endforeach; ?>
-						</select>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="assistec_csv">Archivo CSV</label></th>
-					<td>
-						<input type="file" name="assistec_csv" id="assistec_csv" accept=".csv,text/csv" required />
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">Simulación</th>
-					<td>
-						<label>
-							<input type="checkbox" name="assistec_dry_run" value="1" />
-							Solo validar (no crear usuarios)
-						</label>
-					</td>
-				</tr>
-			</table>
-			<?php submit_button( 'Importar', 'primary', 'assistec_importar_talleres' ); ?>
-		</form>
+		<div class="assistec-info" role="note">
+			<p><strong>Alta:</strong> si el email es nuevo, se crea un usuario <code>um_taller</code> vinculado a la Red seleccionada (sin correo de bienvenida).</p>
+			<p><strong>Baja:</strong> si el email ya existe en esa Red, <code>estado=0</code> corta el acceso; no se borra el usuario ni se libera la licencia.</p>
+			<p><strong>Reactivar:</strong> con <code>estado=1</code> en un taller existente se restaura el acceso y se sincroniza con el cuadro de mando.</p>
+		</div>
+
+		<div class="assistec-import-grid">
+			<div class="assistec-panel">
+				<div class="assistec-panel__head">
+					<h2>Importación</h2>
+				</div>
+				<div class="assistec-panel__body">
+					<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'users.php?page=assistec-importar-talleres' ) ); ?>">
+						<?php wp_nonce_field( 'assistec_importar_talleres' ); ?>
+						<table class="assistec-form-table" role="presentation">
+							<tr>
+								<th scope="row"><label for="assistec_red_id">Red de talleres</label></th>
+								<td>
+									<select name="assistec_red_id" id="assistec_red_id" required>
+										<option value="">— Selecciona —</option>
+										<?php foreach ( $redes as $red ) : ?>
+											<?php
+											$cupo = null === $red['limite']
+												? 'sin límite configurado'
+												: sprintf( '%d/%d licencias', $red['usados'], $red['limite'] );
+											$est = $red['estado'] ? ' · ' . $red['estado'] : '';
+											?>
+											<option value="<?php echo esc_attr( (string) $red['id'] ); ?>">
+												<?php echo esc_html( $red['label'] . ' (' . $cupo . $est . ')' ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+									<p class="description" style="margin:6px 0 0;">Solo se permite importar si la Red está <strong>activa</strong>.</p>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row"><label for="assistec_csv">Archivo CSV</label></th>
+								<td>
+									<input type="file" name="assistec_csv" id="assistec_csv" accept=".csv,text/csv" required />
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">Simulación</th>
+								<td>
+									<label>
+										<input type="checkbox" name="assistec_dry_run" value="1" />
+										Solo validar (no crear ni modificar usuarios)
+									</label>
+								</td>
+							</tr>
+						</table>
+						<div class="assistec-form-actions">
+							<?php submit_button( 'Importar CSV', 'primary', 'assistec_importar_talleres', false ); ?>
+							<span class="description">Separador <code>;</code> · UTF-8</span>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="assistec-panel">
+				<div class="assistec-panel__head">
+					<h2>Opciones y formato</h2>
+				</div>
+				<div class="assistec-panel__body">
+					<div class="assistec-setting-row">
+						<div class="assistec-setting-row__text">
+							<strong>Log de archivo</strong>
+							<span>Guarda un .txt de cada importación en uploads.</span>
+						</div>
+						<form method="post" action="<?php echo esc_url( admin_url( 'users.php?page=assistec-importar-talleres' ) ); ?>" class="assistec-switch-wrap">
+							<?php wp_nonce_field( 'assistec_toggle_log_archivo' ); ?>
+							<input type="hidden" name="assistec_toggle_log_archivo" value="1" />
+							<label class="assistec-switch" for="assistec_log_archivo_switch">
+								<span class="screen-reader-text">Activar o desactivar log de archivo</span>
+								<input
+									type="checkbox"
+									id="assistec_log_archivo_switch"
+									name="assistec_log_archivo_on"
+									value="1"
+									<?php checked( $log_activo ); ?>
+									onchange="this.form.submit();"
+								/>
+								<span class="assistec-switch-slider" aria-hidden="true"></span>
+							</label>
+							<span class="assistec-switch-state <?php echo $log_activo ? 'is-on' : 'is-off'; ?>">
+								<?php echo $log_activo ? 'activado' : 'desactivado'; ?>
+							</span>
+						</form>
+					</div>
+
+					<div class="assistec-setting-row" style="display:block;">
+						<div class="assistec-setting-row__text" style="margin-bottom:10px;">
+							<strong>Columnas CSV</strong>
+							<span>Vacío en updates = no tocar ese campo. Login WP automático en altas.</span>
+						</div>
+						<p class="assistec-cols-help">
+							<strong>Obligatorias:</strong>
+							<code>correo</code>
+							<code><?php echo esc_html( ASSISTEC_CSV_TALLER_HEADER_ESTADO ); ?></code>
+							<br />
+							<strong>Opcionales:</strong>
+							<code>nombre</code> <code>apellidos</code> <code>nombre_taller</code>
+							<code>contacto</code> <code>telefono</code> <code>telefono2</code>
+							<code>direccion</code> <code>cp</code> <code>localidad</code> <code>provincia</code>
+						</p>
+						<p style="margin:12px 0 0;">
+							<a class="button" href="<?php echo esc_url( $tpl_url ); ?>">Descargar plantilla</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 	<?php
 }
@@ -313,52 +812,91 @@ function assistec_render_resultado_importacion_talleres( array $resultado ) {
 	$dry     = ! empty( $resultado['dry_run'] );
 	$class   = $errores && ! $ok ? 'notice-error' : ( $errores ? 'notice-warning' : 'notice-success' );
 	?>
-	<div class="notice <?php echo esc_attr( $class ); ?> is-dismissible">
-		<p>
-			<?php
-			echo esc_html(
-				sprintf(
-					'%s Completados: %d. Con error: %d.',
-					$dry ? '[Simulación]' : '[Importación]',
-					$ok,
-					$errores
-				)
-			);
-			?>
-		</p>
-		<?php if ( ! empty( $resultado['mensaje_global'] ) ) : ?>
-			<p><strong><?php echo esc_html( $resultado['mensaje_global'] ); ?></strong></p>
-		<?php endif; ?>
+	<div class="assistec-results assistec-panel">
+		<div class="assistec-panel__head">
+			<h2>Resultado</h2>
+			<div class="assistec-results__summary" style="margin:0;">
+				<?php if ( $dry ) : ?>
+					<span class="assistec-pill assistec-pill--dry">Simulación</span>
+				<?php else : ?>
+					<span class="assistec-pill">Importación</span>
+				<?php endif; ?>
+				<span class="assistec-pill assistec-pill--ok">OK: <?php echo (int) $ok; ?></span>
+				<span class="assistec-pill assistec-pill--err">Errores: <?php echo (int) $errores; ?></span>
+			</div>
+		</div>
+		<div class="assistec-panel__body">
+			<div class="notice <?php echo esc_attr( $class ); ?>" style="margin:0 0 12px;">
+				<?php if ( ! empty( $resultado['mensaje_global'] ) ) : ?>
+					<p><strong><?php echo esc_html( $resultado['mensaje_global'] ); ?></strong></p>
+				<?php else : ?>
+					<p><?php echo esc_html( sprintf( 'Completados: %d. Con error: %d.', $ok, $errores ) ); ?></p>
+				<?php endif; ?>
+				<?php if ( ! empty( $resultado['log_file_basename'] ) ) : ?>
+					<?php
+					$dl = wp_nonce_url(
+						add_query_arg(
+							array(
+								'page'             => 'assistec-importar-talleres',
+								'assistec_csv_log' => $resultado['log_file_basename'],
+							),
+							admin_url( 'users.php' )
+						),
+						'assistec_csv_log_download'
+					);
+					?>
+					<p style="margin-bottom:0;">
+						Log de archivo:
+						<code><?php echo esc_html( (string) $resultado['log_file_basename'] ); ?></code>
+						— <a class="button button-small" href="<?php echo esc_url( $dl ); ?>">Descargar</a>
+					</p>
+				<?php endif; ?>
+			</div>
+
+			<?php if ( ! empty( $resultado['filas'] ) && is_array( $resultado['filas'] ) ) : ?>
+				<div class="assistec-results-table-wrap">
+					<table class="widefat striped">
+						<thead>
+							<tr>
+								<th>Fila</th>
+								<th>Email</th>
+								<th>User ID</th>
+								<th>Estado</th>
+								<th>Mensaje</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( $resultado['filas'] as $fila ) : ?>
+								<?php
+								$status = (string) ( $fila['status'] ?? '' );
+								$status_class = ( 'ok' === $status ) ? 'assistec-status--ok' : 'assistec-status--error';
+								?>
+								<tr>
+									<td><?php echo esc_html( (string) ( $fila['linea'] ?? '' ) ); ?></td>
+									<td><?php echo esc_html( (string) ( $fila['email'] ?? '' ) ); ?></td>
+									<td><?php echo esc_html( ! empty( $fila['user_id'] ) ? (string) $fila['user_id'] : '—' ); ?></td>
+									<td><span class="assistec-status <?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status ); ?></span></td>
+									<td><?php echo esc_html( (string) ( $fila['message'] ?? '' ) ); ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $resultado['log_lines'] ) && is_array( $resultado['log_lines'] ) ) : ?>
+				<h3 style="margin:16px 0 8px;font-size:13px;">Log detallado</h3>
+				<pre class="assistec-log-pre"><?php echo esc_html( implode( "\n", $resultado['log_lines'] ) ); ?></pre>
+			<?php endif; ?>
+		</div>
 	</div>
-	<?php if ( ! empty( $resultado['filas'] ) && is_array( $resultado['filas'] ) ) : ?>
-		<table class="widefat striped" style="max-width:960px;margin-top:12px;">
-			<thead>
-				<tr>
-					<th>Fila</th>
-					<th>Email</th>
-					<th>User ID</th>
-					<th>Estado</th>
-					<th>Mensaje</th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php foreach ( $resultado['filas'] as $fila ) : ?>
-					<tr>
-						<td><?php echo esc_html( (string) ( $fila['linea'] ?? '' ) ); ?></td>
-						<td><?php echo esc_html( (string) ( $fila['email'] ?? '' ) ); ?></td>
-						<td><?php echo esc_html( ! empty( $fila['user_id'] ) ? (string) $fila['user_id'] : '—' ); ?></td>
-						<td><?php echo esc_html( (string) ( $fila['status'] ?? '' ) ); ?></td>
-						<td><?php echo esc_html( (string) ( $fila['message'] ?? '' ) ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
-	<?php endif;
+	<?php
 }
 
 function assistec_procesar_importacion_talleres_post() {
 	$red_id  = isset( $_POST['assistec_red_id'] ) ? absint( $_POST['assistec_red_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$dry_run = ! empty( $_POST['assistec_dry_run'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$csv_name = isset( $_FILES['assistec_csv']['name'] ) ? sanitize_file_name( wp_unslash( (string) $_FILES['assistec_csv']['name'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 	$vacio = array(
 		'ok'             => 0,
@@ -366,23 +904,42 @@ function assistec_procesar_importacion_talleres_post() {
 		'dry_run'        => $dry_run,
 		'mensaje_global' => '',
 		'filas'          => array(),
+		'log_lines'      => array(),
+	);
+
+	assistec_import_log_linea(
+		$vacio,
+		sprintf(
+			'Inicio importación CSV talleres. Admin=%d Red=%d dry_run=%s archivo=%s log_archivo=%s',
+			get_current_user_id(),
+			$red_id,
+			$dry_run ? 'sí' : 'no',
+			$csv_name !== '' ? $csv_name : '(sin nombre)',
+			assistec_import_talleres_log_archivo_activo() ? 'activado' : 'desactivado'
+		)
 	);
 
 	if ( ! $red_id || ! function_exists( 'assistec_usuario_tiene_rol' ) || ! assistec_usuario_tiene_rol( $red_id, 'um_red-de-talleres' ) ) {
 		$vacio['errores']        = 1;
 		$vacio['mensaje_global'] = 'Selecciona una Red de talleres válida.';
+		assistec_import_log_linea( $vacio, 'ERROR: ' . $vacio['mensaje_global'] );
+		assistec_import_talleres_escribir_log_archivo( $vacio, $red_id );
 		return $vacio;
 	}
 
 	if ( function_exists( 'assistec_estado_red' ) && 'activa' !== assistec_estado_red( $red_id ) ) {
 		$vacio['errores']        = 1;
 		$vacio['mensaje_global'] = 'La Red debe estar en estado Activa para importar talleres.';
+		assistec_import_log_linea( $vacio, 'ERROR: ' . $vacio['mensaje_global'] );
+		assistec_import_talleres_escribir_log_archivo( $vacio, $red_id );
 		return $vacio;
 	}
 
 	if ( empty( $_FILES['assistec_csv']['tmp_name'] ) || ! is_uploaded_file( $_FILES['assistec_csv']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$vacio['errores']        = 1;
 		$vacio['mensaje_global'] = 'Sube un archivo CSV.';
+		assistec_import_log_linea( $vacio, 'ERROR: ' . $vacio['mensaje_global'] );
+		assistec_import_talleres_escribir_log_archivo( $vacio, $red_id );
 		return $vacio;
 	}
 
@@ -390,10 +947,52 @@ function assistec_procesar_importacion_talleres_post() {
 	if ( is_wp_error( $parsed ) ) {
 		$vacio['errores']        = 1;
 		$vacio['mensaje_global'] = $parsed->get_error_message();
+		assistec_import_log_linea( $vacio, 'ERROR parseo CSV: ' . $vacio['mensaje_global'] );
+		assistec_import_talleres_escribir_log_archivo( $vacio, $red_id );
 		return $vacio;
 	}
 
-	return assistec_importar_talleres_desde_filas( $red_id, $parsed, $dry_run );
+	assistec_import_log_linea( $vacio, 'CSV parseado: ' . count( $parsed ) . ' filas de datos.' );
+
+	return assistec_importar_talleres_desde_filas( $red_id, $parsed, $dry_run, $vacio['log_lines'] );
+}
+
+/**
+ * Normaliza el valor CSV de estado: 1 → activa, 0 → inactiva.
+ * Devuelve cadena vacía si no es válido.
+ *
+ * @param string $valor Valor crudo.
+ * @return string activa|inactiva|''
+ */
+function assistec_csv_normalizar_estado_taller( $valor ) {
+	$valor = trim( (string) $valor );
+	if ( '1' === $valor ) {
+		return 'activa';
+	}
+	if ( '0' === $valor ) {
+		return 'inactiva';
+	}
+	return '';
+}
+
+/**
+ * Fila CSV vacía tipada.
+ *
+ * @return array
+ */
+function assistec_csv_taller_fila_vacia() {
+	$fila = array(
+		'linea'        => 0,
+		'email'        => '',
+		'first_name'   => '',
+		'last_name'    => '',
+		'display_name' => '',
+		'estado'       => '',
+	);
+	foreach ( array_keys( ASSISTEC_CSV_TALLER_CONTACT_METAS ) as $col ) {
+		$fila[ $col ] = '';
+	}
+	return $fila;
 }
 
 /**
@@ -444,10 +1043,10 @@ function assistec_parsear_csv_talleres( $path ) {
 	}
 
 	$map = array();
-	foreach ( ASSISTEC_CSV_TALLER_HEADERS as $col ) {
-		$idx = array_search( $col, $header, true );
+	foreach ( ASSISTEC_CSV_TALLER_HEADERS as $col_csv ) {
+		$idx = array_search( $col_csv, $header, true );
 		if ( false !== $idx ) {
-			$map[ $col ] = (int) $idx;
+			$map[ $col_csv ] = (int) $idx;
 		}
 	}
 
@@ -465,20 +1064,79 @@ function assistec_parsear_csv_talleres( $path ) {
 	foreach ( $lines as $line ) {
 		$linea++;
 		$cols = str_getcsv( $line, $delimiter );
-		$filas[] = array(
-			'linea'      => $linea,
-			'email'      => trim( (string) ( $cols[ $map['email'] ] ?? '' ) ),
-			'first_name' => isset( $map['first_name'] ) ? trim( (string) ( $cols[ $map['first_name'] ] ?? '' ) ) : '',
-			'last_name'  => isset( $map['last_name'] ) ? trim( (string) ( $cols[ $map['last_name'] ] ?? '' ) ) : '',
-			'user_login' => isset( $map['user_login'] ) ? trim( (string) ( $cols[ $map['user_login'] ] ?? '' ) ) : '',
-			'estado'     => strtolower( trim( (string) ( $cols[ $map['estado'] ] ?? '' ) ) ),
-		);
+		$fila = assistec_csv_taller_fila_vacia();
+		$fila['linea'] = $linea;
+		foreach ( ASSISTEC_CSV_TALLER_HEADER_MAP as $col_csv => $clave_interna ) {
+			if ( ! isset( $map[ $col_csv ] ) ) {
+				continue;
+			}
+			$valor = trim( (string) ( $cols[ $map[ $col_csv ] ] ?? '' ) );
+			if ( 'estado' === $clave_interna ) {
+				$valor = assistec_csv_normalizar_estado_taller( $valor );
+			}
+			$fila[ $clave_interna ] = $valor;
+		}
+		$filas[] = $fila;
 	}
 
 	return $filas;
 }
 
-function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run ) {
+/**
+ * Sanitiza campos de contacto/identidad de una fila CSV.
+ *
+ * @param array $fila Fila.
+ * @return array
+ */
+function assistec_sanitizar_campos_taller_csv( array $fila ) {
+	$fila['first_name']   = sanitize_text_field( $fila['first_name'] ?? '' );
+	$fila['last_name']    = sanitize_text_field( $fila['last_name'] ?? '' );
+	$fila['display_name'] = sanitize_text_field( $fila['display_name'] ?? '' );
+	foreach ( array_keys( ASSISTEC_CSV_TALLER_CONTACT_METAS ) as $col ) {
+		$fila[ $col ] = sanitize_text_field( $fila[ $col ] ?? '' );
+	}
+	return $fila;
+}
+
+/**
+ * Guarda identidad y contacto WP (solo campos no vacíos del CSV).
+ *
+ * @param int   $user_id User ID.
+ * @param array $fila    Fila sanitizada.
+ * @param bool  $es_alta Si true, también rellena display_name por defecto.
+ */
+function assistec_guardar_perfil_taller_desde_csv( $user_id, array $fila, $es_alta = false ) {
+	$user_id = absint( $user_id );
+	$update  = array( 'ID' => $user_id );
+
+	if ( ( $fila['first_name'] ?? '' ) !== '' ) {
+		$update['first_name'] = $fila['first_name'];
+	}
+	if ( ( $fila['last_name'] ?? '' ) !== '' ) {
+		$update['last_name'] = $fila['last_name'];
+	}
+	if ( ( $fila['display_name'] ?? '' ) !== '' ) {
+		$update['display_name'] = $fila['display_name'];
+	} elseif ( $es_alta ) {
+		$dn = trim( ( $fila['first_name'] ?? '' ) . ' ' . ( $fila['last_name'] ?? '' ) );
+		if ( $dn !== '' ) {
+			$update['display_name'] = $dn;
+		}
+	}
+
+	if ( count( $update ) > 1 ) {
+		wp_update_user( $update );
+	}
+
+	foreach ( ASSISTEC_CSV_TALLER_CONTACT_METAS as $col => $meta_key ) {
+		if ( ( $fila[ $col ] ?? '' ) === '' ) {
+			continue;
+		}
+		update_user_meta( $user_id, $meta_key, $fila[ $col ] );
+	}
+}
+
+function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run, array $log_previo = array() ) {
 	$red_id  = absint( $red_id );
 	$result  = array(
 		'ok'             => 0,
@@ -486,6 +1144,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		'dry_run'        => (bool) $dry_run,
 		'mensaje_global' => '',
 		'filas'          => array(),
+		'log_lines'      => $log_previo,
 	);
 
 	$emails_lote = array();
@@ -497,12 +1156,14 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$email = sanitize_email( $fila['email'] );
 		if ( ! is_email( $email ) ) {
 			$result['errores']++;
+			$msg = 'Email no válido.';
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $msg, $fila['email'] ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $fila['email'],
 				'user_id' => 0,
 				'status'  => 'error',
-				'message' => 'Email no válido.',
+				'message' => $msg,
 			);
 			continue;
 		}
@@ -510,12 +1171,14 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$key = strtolower( $email );
 		if ( isset( $emails_lote[ $key ] ) ) {
 			$result['errores']++;
+			$msg = 'Email duplicado en el CSV.';
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $msg, $email ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $email,
 				'user_id' => 0,
 				'status'  => 'error',
-				'message' => 'Email duplicado en el CSV.',
+				'message' => $msg,
 			);
 			continue;
 		}
@@ -524,22 +1187,28 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$estado = $fila['estado'];
 		if ( ! in_array( $estado, array( 'activa', 'inactiva' ), true ) ) {
 			$result['errores']++;
+			$msg = 'estado debe ser 1 (activa) o 0 (inactiva).';
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $msg, $email ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $email,
 				'user_id' => 0,
 				'status'  => 'error',
-				'message' => 'estado debe ser «activa» o «inactiva».',
+				'message' => $msg,
 			);
 			continue;
 		}
 
 		$existing_id = email_exists( $email );
+		$fila        = assistec_sanitizar_campos_taller_csv( $fila );
+		$fila['email']  = $email;
+		$fila['estado'] = $estado;
 
 		if ( $existing_id ) {
 			$check = assistec_validar_taller_existente_para_csv( $red_id, (int) $existing_id, $fila );
 			if ( is_wp_error( $check ) ) {
 				$result['errores']++;
+				assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $check->get_error_message(), $email ) );
 				$result['filas'][] = array(
 					'linea'   => $fila['linea'],
 					'email'   => $email,
@@ -550,51 +1219,50 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 				continue;
 			}
 
-			$fila['email']      = $email;
-			$fila['estado']     = $estado;
-			$fila['user_id']    = (int) $existing_id;
-			$fila['first_name'] = sanitize_text_field( $fila['first_name'] );
-			$fila['last_name']  = sanitize_text_field( $fila['last_name'] );
-			$fila['accion']     = 'update';
-			$cambios[]          = $fila;
+			$fila['user_id'] = (int) $existing_id;
+			$fila['accion']  = 'update';
+			$cambios[]       = $fila;
+			assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente update %s → %s (user_id %d)', $fila['linea'], $email, $estado, $existing_id ) );
 			continue;
 		}
 
-		// Alta nueva.
-		$login = $fila['user_login'] !== '' ? sanitize_user( $fila['user_login'], true ) : sanitize_user( (string) strstr( $email, '@', true ), true );
+		// Alta nueva: login siempre desde parte local del email.
+		$login = sanitize_user( (string) strstr( $email, '@', true ), true );
 		if ( $login === '' ) {
 			$login = 'taller' . wp_generate_password( 6, false, false );
 		}
 		$login = assistec_login_unico_taller( $login, $logins_lote );
 		if ( $login === '' || username_exists( $login ) || isset( $logins_lote[ strtolower( $login ) ] ) ) {
 			$result['errores']++;
+			$msg = 'No se pudo generar un user_login único.';
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $msg, $email ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $email,
 				'user_id' => 0,
 				'status'  => 'error',
-				'message' => 'No se pudo generar un user_login único.',
+				'message' => $msg,
 			);
 			continue;
 		}
 		$logins_lote[ strtolower( $login ) ] = true;
 
-		$fila['email']      = $email;
 		$fila['user_login'] = $login;
-		$fila['first_name'] = sanitize_text_field( $fila['first_name'] );
-		$fila['last_name']  = sanitize_text_field( $fila['last_name'] );
-		$fila['estado']     = $estado;
 		$fila['accion']     = 'create';
 		$altas[]            = $fila;
+		assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente alta %s login=%s estado=%s', $fila['linea'], $email, $login, $estado ) );
 	}
 
 	$limite = function_exists( 'assistec_limite_licencias_red' ) ? assistec_limite_licencias_red( $red_id ) : null;
 	$usados = function_exists( 'assistec_contar_talleres_de_red' ) ? assistec_contar_talleres_de_red( $red_id ) : 0;
+	assistec_import_log_linea( $result, sprintf( 'Cupo Red %d: usados=%d limite=%s altas=%d updates=%d', $red_id, $usados, null === $limite ? 'null' : (string) $limite, count( $altas ), count( $cambios ) ) );
 
 	if ( $altas ) {
 		if ( null === $limite ) {
 			$result['errores']++;
 			$result['mensaje_global'] = 'La red no tiene un límite de licencias configurado; no se pueden crear altas.';
+			assistec_import_log_linea( $result, 'ERROR: ' . $result['mensaje_global'] );
+			assistec_import_talleres_escribir_log_archivo( $result, $red_id );
 			return $result;
 		}
 		if ( ( $usados + count( $altas ) ) > $limite ) {
@@ -605,6 +1273,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 				$limite,
 				count( $altas )
 			);
+			assistec_import_log_linea( $result, 'ERROR: ' . $result['mensaje_global'] );
 			foreach ( array_merge( $altas, $cambios ) as $fila ) {
 				$result['filas'][] = array(
 					'linea'   => $fila['linea'],
@@ -614,6 +1283,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 					'message' => 'Abortado: el lote de altas supera el cupo de licencias.',
 				);
 			}
+			assistec_import_talleres_escribir_log_archivo( $result, $red_id );
 			return $result;
 		}
 	}
@@ -626,6 +1296,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 			$msg = ( 'create' === $fila['accion'] )
 				? sprintf( 'Simulación OK: se crearía con estado %s.', $fila['estado'] )
 				: sprintf( 'Simulación OK: se actualizaría a estado %s (user_id %d).', $fila['estado'], $fila['user_id'] );
+			assistec_import_log_linea( $result, sprintf( 'Fila %d: %s', $fila['linea'], $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $fila['email'],
@@ -635,6 +1306,8 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 			);
 		}
 		$result['mensaje_global'] = 'Simulación correcta. Ningún cambio aplicado.';
+		assistec_import_log_linea( $result, sprintf( 'Fin simulación. ok=%d errores=%d', $result['ok'], $result['errores'] ) );
+		assistec_import_talleres_escribir_log_archivo( $result, $red_id );
 		return $result;
 	}
 
@@ -645,6 +1318,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 			$creado = assistec_crear_taller_importado( $red_id, $fila );
 			if ( is_wp_error( $creado ) ) {
 				$result['errores']++;
+				assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR alta %s: %s', $fila['linea'], $fila['email'], $creado->get_error_message() ) );
 				$result['filas'][] = array(
 					'linea'   => $fila['linea'],
 					'email'   => $fila['email'],
@@ -655,12 +1329,14 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 				continue;
 			}
 			$result['ok']++;
+			$msg = sprintf( 'Creado con estado %s.', $fila['estado'] );
+			assistec_import_log_linea( $result, sprintf( 'Fila %d OK alta %s user_id=%d: %s', $fila['linea'], $fila['email'], (int) $creado, $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $fila['email'],
 				'user_id' => (int) $creado,
 				'status'  => 'ok',
-				'message' => sprintf( 'Creado con estado %s.', $fila['estado'] ),
+				'message' => $msg,
 			);
 			continue;
 		}
@@ -668,6 +1344,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$upd = assistec_actualizar_taller_desde_csv( $red_id, $fila );
 		if ( is_wp_error( $upd ) ) {
 			$result['errores']++;
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR update %s: %s', $fila['linea'], $fila['email'], $upd->get_error_message() ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
 				'email'   => $fila['email'],
@@ -679,6 +1356,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		}
 
 		$result['ok']++;
+		assistec_import_log_linea( $result, sprintf( 'Fila %d OK update %s user_id=%d: %s', $fila['linea'], $fila['email'], (int) $fila['user_id'], (string) $upd ) );
 		$result['filas'][] = array(
 			'linea'   => $fila['linea'],
 			'email'   => $fila['email'],
@@ -689,6 +1367,8 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 	}
 
 	assistec_importando_talleres( false );
+
+	assistec_import_log_linea( $result, sprintf( 'Fin importación. ok=%d errores=%d', $result['ok'], $result['errores'] ) );
 
 	if ( function_exists( 'assistec_log_corporativo' ) ) {
 		assistec_log_corporativo(
@@ -702,11 +1382,13 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		);
 	}
 
+	assistec_import_talleres_escribir_log_archivo( $result, $red_id );
+
 	return $result;
 }
 
 /**
- * Comprueba que el usuario WP coincide con la fila CSV y pertenece a la Red.
+ * Comprueba que el usuario WP pertenece a la Red y es taller.
  *
  * @return true|WP_Error
  */
@@ -733,41 +1415,6 @@ function assistec_validar_taller_existente_para_csv( $red_id, $user_id, array $f
 		);
 	}
 
-	// Si el CSV trae user_login, debe coincidir exactamente con el de la BBDD.
-	if ( $fila['user_login'] !== '' ) {
-		$login_csv = sanitize_user( $fila['user_login'], true );
-		if ( strtolower( $login_csv ) !== strtolower( $user->user_login ) ) {
-			return new WP_Error(
-				'assistec_csv_login',
-				sprintf(
-					'user_login del CSV (%s) no coincide con el de WordPress (%s).',
-					$login_csv,
-					$user->user_login
-				)
-			);
-		}
-	}
-
-	// Si trae nombre/apellidos, deben coincidir con la BBDD (evita pisar otro registro por error).
-	if ( $fila['first_name'] !== '' ) {
-		$db_fn = (string) get_user_meta( $user_id, 'first_name', true );
-		if ( strcasecmp( trim( $fila['first_name'] ), trim( $db_fn ) ) !== 0 ) {
-			return new WP_Error(
-				'assistec_csv_fn',
-				sprintf( 'first_name del CSV (%s) no coincide con el de WordPress (%s). Déjalo vacío para no comprobarlo.', $fila['first_name'], $db_fn )
-			);
-		}
-	}
-	if ( $fila['last_name'] !== '' ) {
-		$db_ln = (string) get_user_meta( $user_id, 'last_name', true );
-		if ( strcasecmp( trim( $fila['last_name'] ), trim( $db_ln ) ) !== 0 ) {
-			return new WP_Error(
-				'assistec_csv_ln',
-				sprintf( 'last_name del CSV (%s) no coincide con el de WordPress (%s). Déjalo vacío para no comprobarlo.', $fila['last_name'], $db_ln )
-			);
-		}
-	}
-
 	return true;
 }
 
@@ -778,14 +1425,28 @@ function assistec_actualizar_taller_desde_csv( $red_id, array $fila ) {
 	$user_id = absint( $fila['user_id'] );
 	$estado  = $fila['estado'];
 
-	$actual = function_exists( 'assistec_estado_taller' ) ? assistec_estado_taller( $user_id ) : '';
-	if ( $actual === $estado ) {
-		return sprintf( 'Sin cambios: ya estaba %s.', $estado );
+	$cambios = array();
+
+	assistec_guardar_perfil_taller_desde_csv( $user_id, $fila, false );
+	foreach ( array( 'first_name', 'last_name', 'display_name' ) as $campo ) {
+		if ( ( $fila[ $campo ] ?? '' ) !== '' ) {
+			$cambios[] = $campo;
+		}
+	}
+	foreach ( array_keys( ASSISTEC_CSV_TALLER_CONTACT_METAS ) as $col ) {
+		if ( ( $fila[ $col ] ?? '' ) !== '' ) {
+			$cambios[] = $col;
+		}
 	}
 
-	update_user_meta( $user_id, 'taller_estado_suscripcion', $estado );
-	if ( function_exists( 'update_field' ) ) {
-		update_field( 'taller_estado_suscripcion', $estado, 'user_' . $user_id );
+	$actual = function_exists( 'assistec_estado_taller' ) ? assistec_estado_taller( $user_id ) : '';
+	$estado_cambio = ( $actual !== $estado );
+	if ( $estado_cambio ) {
+		update_user_meta( $user_id, 'taller_estado_suscripcion', $estado );
+		if ( function_exists( 'update_field' ) ) {
+			update_field( 'taller_estado_suscripcion', $estado, 'user_' . $user_id );
+		}
+		$cambios[] = 'estado';
 	}
 
 	// Mantener vínculo con la Red seleccionada.
@@ -794,14 +1455,21 @@ function assistec_actualizar_taller_desde_csv( $red_id, array $fila ) {
 		update_field( 'taller_id_padre', absint( $red_id ), 'user_' . $user_id );
 	}
 
+	if ( ! $cambios ) {
+		return sprintf( 'Sin cambios de ficha/estado (ya %s).', $estado );
+	}
+
 	if ( function_exists( 'assistec_sincronizar_usuario_corporativo' ) ) {
 		assistec_sincronizar_usuario_corporativo( $user_id );
 	}
 
-	if ( 'inactiva' === $estado ) {
-		return 'Baja aplicada: acceso cortado (estado inactiva) y sync corporativo.';
+	if ( $estado_cambio && 'inactiva' === $estado ) {
+		return 'Baja aplicada: acceso cortado (estado inactiva), ficha actualizada y sync corporativo.';
 	}
-	return 'Reactivado: estado activa y sync corporativo.';
+	if ( $estado_cambio && 'activa' === $estado ) {
+		return 'Reactivado / ficha actualizada: estado activa y sync corporativo.';
+	}
+	return 'Ficha actualizada (' . implode( ', ', $cambios ) . ') y sync corporativo.';
 }
 
 function assistec_login_unico_taller( $base, array $reservados = array() ) {
@@ -827,14 +1495,18 @@ function assistec_login_unico_taller( $base, array $reservados = array() ) {
 function assistec_crear_taller_importado( $red_id, array $fila ) {
 	$password = wp_generate_password( 20, true, true );
 
+	$display = ( $fila['display_name'] ?? '' ) !== ''
+		? $fila['display_name']
+		: ( trim( ( $fila['first_name'] ?? '' ) . ' ' . ( $fila['last_name'] ?? '' ) ) ?: $fila['user_login'] );
+
 	$user_id = wp_insert_user(
 		array(
 			'user_login'   => $fila['user_login'],
 			'user_email'   => $fila['email'],
 			'user_pass'    => $password,
-			'first_name'   => $fila['first_name'],
-			'last_name'    => $fila['last_name'],
-			'display_name' => trim( $fila['first_name'] . ' ' . $fila['last_name'] ) ?: $fila['user_login'],
+			'first_name'   => $fila['first_name'] ?? '',
+			'last_name'    => $fila['last_name'] ?? '',
+			'display_name' => $display,
 			'role'         => 'um_taller',
 		)
 	);
@@ -854,6 +1526,8 @@ function assistec_crear_taller_importado( $red_id, array $fila ) {
 	update_user_meta( $user_id, 'taller_estado_suscripcion', $estado );
 	update_user_meta( $user_id, ASSISTEC_META_TALLER_IMPORTADO, '1' );
 	update_user_meta( $user_id, ASSISTEC_META_TALLER_IMPORTADO . '_at', gmdate( 'Y-m-d H:i:s' ) );
+
+	assistec_guardar_perfil_taller_desde_csv( $user_id, $fila, true );
 
 	if ( function_exists( 'update_field' ) ) {
 		update_field( 'taller_id_padre', absint( $red_id ), 'user_' . $user_id );

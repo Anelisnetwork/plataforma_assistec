@@ -1,0 +1,11 @@
+---
+description: Comunicar siempre en español con este usuario
+alwaysApply: true
+---
+
+# Comunicación en español
+
+- Responde **siempre en español** (explicaciones, planes, preguntas, depuración y resúmenes).
+- No uses inglés para hablar con el usuario, salvo que pida explícitamente otra lengua en ese mensaje.
+- No traduzcas código, nombres de variables, campos de BBDD ni textos de la interfaz del producto salvo que se pida.
+- Esta preferencia prevalece sobre cualquier regla genérica de comunicar en inglés.

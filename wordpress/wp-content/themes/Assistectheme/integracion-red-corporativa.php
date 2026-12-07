@@ -312,11 +312,29 @@ function assistec_sync_taller_activo( $taller_user_id ) {
 		return;
 	}
 
+	$display_name = (string) $user->display_name;
+	$contacto     = (string) get_user_meta( $taller_user_id, 'taller_contacto', true );
+	$telefono     = (string) get_user_meta( $taller_user_id, 'taller_telefono', true );
+	$telefono2    = (string) get_user_meta( $taller_user_id, 'taller_telefono2', true );
+	$direccion    = (string) get_user_meta( $taller_user_id, 'taller_direccion', true );
+	$cp           = (string) get_user_meta( $taller_user_id, 'taller_cp', true );
+	$localidad    = (string) get_user_meta( $taller_user_id, 'taller_localidad', true );
+	$provincia    = (string) get_user_meta( $taller_user_id, 'taller_provincia', true );
+
 	$respuesta = assistec_llamar_api_corporativa(
 		array(
 			'email'        => $user->user_email,
 			'first_name'   => $user->first_name,
 			'last_name'    => $user->last_name,
+			'display_name' => $display_name,
+			'nombre'       => $display_name !== '' ? $display_name : trim( $user->first_name . ' ' . $user->last_name ),
+			'contacto'     => $contacto,
+			'telefono'     => $telefono,
+			'telefono2'    => $telefono2,
+			'direccion'    => $direccion,
+			'cp'           => $cp,
+			'localidad'    => $localidad,
+			'provincia'    => $provincia,
 			'parent_email' => $padre->user_email,
 			'status'       => 'active',
 			'scope'        => 'single',

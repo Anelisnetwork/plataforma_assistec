@@ -44,12 +44,29 @@ if (empty($datos) || empty($datos['status'])) {
 $email         = isset($datos['email']) ? filter_var(trim($datos['email']), FILTER_SANITIZE_EMAIL) : '';
 $parent_email  = isset($datos['parent_email']) ? filter_var(trim($datos['parent_email']), FILTER_SANITIZE_EMAIL) : '';
 $nombre        = htmlspecialchars(strip_tags(trim(($datos['first_name'] ?? '') . ' ' . ($datos['last_name'] ?? ''))), ENT_QUOTES, 'UTF-8');
+$display_name  = isset($datos['display_name']) ? htmlspecialchars(strip_tags(trim((string) $datos['display_name'])), ENT_QUOTES, 'UTF-8') : '';
+if ($display_name === '' && isset($datos['nombre'])) {
+    $display_name = htmlspecialchars(strip_tags(trim((string) $datos['nombre'])), ENT_QUOTES, 'UTF-8');
+}
+if ($display_name !== '') {
+    $nombre = $display_name;
+}
+$contacto   = isset($datos['contacto']) ? htmlspecialchars(strip_tags(trim((string) $datos['contacto'])), ENT_QUOTES, 'UTF-8') : '';
+$telefono   = isset($datos['telefono']) ? htmlspecialchars(strip_tags(trim((string) $datos['telefono'])), ENT_QUOTES, 'UTF-8') : '';
+$telefono2  = isset($datos['telefono2']) ? htmlspecialchars(strip_tags(trim((string) $datos['telefono2'])), ENT_QUOTES, 'UTF-8') : '';
+$direccion  = isset($datos['direccion']) ? htmlspecialchars(strip_tags(trim((string) $datos['direccion'])), ENT_QUOTES, 'UTF-8') : '';
+$cp         = isset($datos['cp']) ? htmlspecialchars(strip_tags(trim((string) $datos['cp'])), ENT_QUOTES, 'UTF-8') : '';
+$localidad  = isset($datos['localidad']) ? htmlspecialchars(strip_tags(trim((string) $datos['localidad'])), ENT_QUOTES, 'UTF-8') : '';
+$provincia  = isset($datos['provincia']) ? htmlspecialchars(strip_tags(trim((string) $datos['provincia'])), ENT_QUOTES, 'UTF-8') : '';
 $estado        = strtolower(htmlspecialchars(strip_tags(trim($datos['status'])), ENT_QUOTES, 'UTF-8'));
 $scope         = isset($datos['scope']) ? strtolower(htmlspecialchars(strip_tags(trim($datos['scope'])), ENT_QUOTES, 'UTF-8')) : 'single';
 $entity        = isset($datos['entity']) ? strtolower(htmlspecialchars(strip_tags(trim($datos['entity'])), ENT_QUOTES, 'UTF-8')) : '';
 
 if ($nombre === '') {
     $nombre = $email !== '' ? $email : $parent_email;
+}
+if ($contacto === '') {
+    $contacto = $nombre;
 }
 
 $token_usuario = '';
@@ -457,6 +474,13 @@ if ($estado === 'active') {
 
     $email_sql = addslashes($email);
     $nombre_sql = addslashes($nombre);
+    $contacto_sql = addslashes($contacto);
+    $telefono_sql = addslashes($telefono);
+    $telefono2_sql = addslashes($telefono2);
+    $direccion_sql = addslashes($direccion);
+    $cp_sql = addslashes($cp);
+    $localidad_sql = addslashes($localidad);
+    $provincia_sql = addslashes($provincia);
 
     $dcli = assistec_corporate_find_usuario_por_email($email, false);
     $fecha = date('Y-m-d H:i:s');
@@ -466,9 +490,31 @@ if ($estado === 'active') {
         $id_taller_hijo = (int) $dcli['us_idtaller'];
 
         if ($id_taller_hijo > 0) {
-            query("UPDATE talleres SET ta_idparent='$id_red', ta_idtipo='1', ta_email='$email_sql' WHERE ta_idtaller='$id_taller_hijo'");
+            $set_extra = "ta_nombre='$nombre_sql'";
+            if ($contacto !== '') {
+                $set_extra .= ", ta_contacto='$contacto_sql'";
+            }
+            if ($telefono !== '') {
+                $set_extra .= ", ta_telefono1='$telefono_sql'";
+            }
+            if ($telefono2 !== '') {
+                $set_extra .= ", ta_telefono2='$telefono2_sql'";
+            }
+            if ($direccion !== '') {
+                $set_extra .= ", ta_direccion='$direccion_sql'";
+            }
+            if ($cp !== '') {
+                $set_extra .= ", ta_cp='$cp_sql'";
+            }
+            if ($localidad !== '') {
+                $set_extra .= ", ta_localidad='$localidad_sql'";
+            }
+            if ($provincia !== '') {
+                $set_extra .= ", ta_provincia='$provincia_sql'";
+            }
+            query("UPDATE talleres SET ta_idparent='$id_red', ta_idtipo='1', ta_email='$email_sql', $set_extra WHERE ta_idtaller='$id_taller_hijo'");
         } else {
-            $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$nombre_sql', '', '$email_sql', '', '', '', '', '0', '', '', 0)");
+            $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
             $id_taller_hijo = (int) insertado();
             if (!$ok_taller || $id_taller_hijo <= 0) {
                 http_response_code(400);
@@ -506,7 +552,7 @@ if ($estado === 'active') {
             exit;
         }
 
-        $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$nombre_sql', '', '$email_sql', '', '', '', '', '0', '', '', 0)");
+        $ok_taller = query("INSERT INTO talleres (ta_idtipo, ta_iddirfac, ta_idparent, ta_nombre, ta_contacto, ta_telefono1, ta_telefono2, ta_email, ta_direccion, ta_cp, ta_localidad, ta_provincia, ta_contrato, ta_abono, ta_vencimiento, ta_testing) VALUES ('1', '0', '$id_red', '$nombre_sql', '$contacto_sql', '$telefono_sql', '$telefono2_sql', '$email_sql', '$direccion_sql', '$cp_sql', '$localidad_sql', '$provincia_sql', '0', '', '', 0)");
         $id_taller = (int) insertado();
         if (!$ok_taller || $id_taller <= 0) {
             $liberado = addslashes('baja_' . $id_usuario . '_' . $email);
