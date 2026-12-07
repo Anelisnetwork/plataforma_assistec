@@ -33,7 +33,7 @@ const ASSISTEC_CSV_TALLER_HEADER_MAP    = array(
 	ASSISTEC_CSV_TALLER_HEADER_ESTADO => 'estado',
 );
 /** Cabeceras obligatorias: deben existir en el CSV con ese nombre exacto. */
-const ASSISTEC_CSV_TALLER_REQUIRED      = array( 'correo', ASSISTEC_CSV_TALLER_HEADER_ESTADO );
+const ASSISTEC_CSV_TALLER_REQUIRED      = array( 'correo', 'nombre_taller', ASSISTEC_CSV_TALLER_HEADER_ESTADO );
 
 /**
  * Cabeceras CSV permitidas (orden de plantilla).
@@ -473,9 +473,6 @@ function assistec_render_pagina_importacion_talleres() {
 				<h1>Importar / gestionar talleres CSV</h1>
 				<p class="assistec-subtitle">Alta, baja y actualización de talleres vinculados a una Red activa. Sin correo de bienvenida; el acceso se recupera con «Olvidé mi contraseña».</p>
 			</div>
-			<p style="margin:0;">
-				<a class="button button-secondary" href="<?php echo esc_url( $tpl_url ); ?>">Descargar plantilla CSV</a>
-			</p>
 		</div>
 
 		<?php if ( $log_switched ) : ?>
@@ -579,15 +576,16 @@ function assistec_render_pagina_importacion_talleres() {
 					<div class="assistec-setting-row" style="display:block;">
 						<div class="assistec-setting-row__text" style="margin-bottom:10px;">
 							<strong>Columnas CSV</strong>
-							<span>Si actualizas un taller existente, deja en blanco las columnas que no quieras cambiar. En Excel, formatea <code>telefono</code>, <code>telefono2</code> y <code>cp</code> como Texto antes de rellenar.</span>
+							<span><code>correo</code>, <code>nombre_taller</code> y <code>estado</code> hay que rellenarlos en cada fila. En una actualización, el resto de columnas en blanco no se modifican. En Excel, formatea <code>telefono</code>, <code>telefono2</code> y <code>cp</code> como Texto antes de rellenar.</span>
 						</div>
 						<p class="assistec-cols-help">
 							<strong>Obligatorias:</strong>
 							<code>correo</code>
+							<code>nombre_taller</code>
 							<code><?php echo esc_html( ASSISTEC_CSV_TALLER_HEADER_ESTADO ); ?></code>
 							<br />
 							<strong>Opcionales:</strong>
-							<code>nombre</code> <code>apellidos</code> <code>nombre_taller</code>
+							<code>nombre</code> <code>apellidos</code>
 							<code>contacto</code> <code>telefono</code> <code>telefono2</code>
 							<code>direccion</code> <code>cp</code> <code>localidad</code> <code>provincia</code>
 							<br />
@@ -1152,6 +1150,20 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$fila        = assistec_sanitizar_campos_taller_csv( $fila );
 		$fila['email']  = $email;
 		$fila['estado'] = $estado;
+
+		if ( ( $fila['display_name'] ?? '' ) === '' ) {
+			$result['errores']++;
+			$msg = 'nombre_taller es obligatorio.';
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $msg, $email ) );
+			$result['filas'][] = array(
+				'linea'   => $fila['linea'],
+				'email'   => $email,
+				'user_id' => $existing_id ? (int) $existing_id : 0,
+				'status'  => 'error',
+				'message' => $msg,
+			);
+			continue;
+		}
 
 		$contacto_ok = assistec_csv_validar_telefono_cp( $fila );
 		if ( is_wp_error( $contacto_ok ) ) {
