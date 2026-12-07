@@ -529,7 +529,7 @@ function assistec_render_pagina_importacion_talleres() {
 					<div class="assistec-setting-row" style="display:block;">
 						<div class="assistec-setting-row__text" style="margin-bottom:10px;">
 							<strong>Columnas CSV</strong>
-							<span>Vacío en updates = no tocar ese campo. Login WP automático en altas.</span>
+							<span>Si actualizas un taller existente, deja en blanco las columnas que no quieras cambiar. En Excel, formatea <code>telefono</code>, <code>telefono2</code> y <code>cp</code> como Texto antes de rellenar.</span>
 						</div>
 						<p class="assistec-cols-help">
 							<strong>Obligatorias:</strong>
@@ -540,6 +540,8 @@ function assistec_render_pagina_importacion_talleres() {
 							<code>nombre</code> <code>apellidos</code> <code>nombre_taller</code>
 							<code>contacto</code> <code>telefono</code> <code>telefono2</code>
 							<code>direccion</code> <code>cp</code> <code>localidad</code> <code>provincia</code>
+							<br />
+							<strong>Formatos:</strong> teléfono = 9 dígitos (ej. <code>600123456</code>); cp = 5 dígitos (ej. <code>08001</code>).
 						</p>
 						<p style="margin:12px 0 0;">
 							<a class="button" href="<?php echo esc_url( $tpl_url ); ?>">Descargar plantilla</a>
@@ -722,6 +724,156 @@ function assistec_csv_normalizar_estado_taller( $valor ) {
 }
 
 /**
+ * Etiqueta de estado para mensajes/UI (CSV 1/0 + leyenda).
+ *
+ * @param string $estado_interno activa|inactiva.
+ * @return string
+ */
+function assistec_csv_estado_etiqueta( $estado_interno ) {
+	if ( 'activa' === $estado_interno ) {
+		return '1 (activa)';
+	}
+	if ( 'inactiva' === $estado_interno ) {
+		return '0 (inactiva)';
+	}
+	return (string) $estado_interno;
+}
+
+/**
+ * Quita envoltorio de fórmula Excel (="…") o apóstrofe inicial.
+ *
+ * @param string $valor Valor crudo del CSV.
+ * @return string
+ */
+function assistec_csv_limpiar_texto_excel( $valor ) {
+	$valor = trim( (string) $valor );
+	if ( '' === $valor ) {
+		return '';
+	}
+	if ( preg_match( '/^=\s*"([\s\S]*)"\s*$/', $valor, $m ) ) {
+		return $m[1];
+	}
+	if ( preg_match( '/^=\s*(.*)$/', $valor, $m ) ) {
+		return trim( $m[1], " \t\"'" );
+	}
+	if ( isset( $valor[0] ) && "'" === $valor[0] ) {
+		return substr( $valor, 1 );
+	}
+	return $valor;
+}
+
+/**
+ * Recupera texto numérico estropeado por Excel (científico / .0).
+ *
+ * @param string $valor Valor.
+ * @return string
+ */
+function assistec_csv_recuperar_numero_excel( $valor ) {
+	$valor = assistec_csv_limpiar_texto_excel( $valor );
+	if ( '' === $valor ) {
+		return '';
+	}
+
+	$compact = str_replace( ' ', '', $valor );
+	if ( preg_match( '/^[+-]?\d+([.,]\d+)?[eE][+-]?\d+$/', $compact ) ) {
+		$compact = str_replace( ',', '.', $compact );
+		return sprintf( '%.0f', (float) $compact );
+	}
+	if ( preg_match( '/^\d+\.0+$/', $valor ) ) {
+		return preg_replace( '/\.0+$/', '', $valor );
+	}
+
+	return $valor;
+}
+
+/**
+ * Normaliza teléfono: quita separadores / +34 y deja solo dígitos.
+ *
+ * @param string $valor Valor crudo.
+ * @return string
+ */
+function assistec_csv_normalizar_telefono( $valor ) {
+	$valor = assistec_csv_recuperar_numero_excel( $valor );
+	if ( '' === $valor ) {
+		return '';
+	}
+	$valor = preg_replace( '/[\s.\-()\/]/', '', $valor );
+	$valor = (string) $valor;
+	if ( preg_match( '/^\+34/', $valor ) ) {
+		$valor = substr( $valor, 3 );
+	} elseif ( preg_match( '/^0034/', $valor ) ) {
+		$valor = substr( $valor, 4 );
+	}
+	return $valor;
+}
+
+/**
+ * Normaliza CP español a 5 dígitos cuando es posible.
+ *
+ * @param string $valor Valor crudo.
+ * @return string
+ */
+function assistec_csv_normalizar_cp( $valor ) {
+	$valor = assistec_csv_recuperar_numero_excel( $valor );
+	if ( '' === $valor ) {
+		return '';
+	}
+	$valor = preg_replace( '/\s+/', '', $valor );
+	if ( preg_match( '/^\d{1,5}$/', $valor ) ) {
+		return str_pad( $valor, 5, '0', STR_PAD_LEFT );
+	}
+	return $valor;
+}
+
+/**
+ * Valida teléfono/CP tras normalizar. Vacío = OK (opcional).
+ *
+ * @param array $fila Fila sanitizada.
+ * @return true|WP_Error
+ */
+function assistec_csv_validar_telefono_cp( array $fila ) {
+	foreach ( array( 'telefono', 'telefono2' ) as $campo ) {
+		$valor = (string) ( $fila[ $campo ] ?? '' );
+		if ( '' === $valor ) {
+			continue;
+		}
+		if ( ! preg_match( '/^\d{9}$/', $valor ) ) {
+			return new WP_Error(
+				'assistec_csv_' . $campo,
+				sprintf(
+					'%s no válido («%s»). Debe tener exactamente 9 dígitos (ej. 600123456). En Excel, formatea la columna como Texto antes de guardar el CSV.',
+					$campo,
+					$valor
+				)
+			);
+		}
+	}
+
+	$cp = (string) ( $fila['cp'] ?? '' );
+	if ( '' === $cp ) {
+		return true;
+	}
+	if ( ! preg_match( '/^\d{5}$/', $cp ) ) {
+		return new WP_Error(
+			'assistec_csv_cp',
+			sprintf(
+				'cp no válido («%s»). Debe tener 5 dígitos, con cero inicial si aplica (ej. 08001). En Excel, formatea la columna como Texto antes de guardar el CSV.',
+				$cp
+			)
+		);
+	}
+	$prov = (int) substr( $cp, 0, 2 );
+	if ( $prov < 1 || $prov > 52 ) {
+		return new WP_Error(
+			'assistec_csv_cp_prov',
+			sprintf( 'cp no válido («%s»): el prefijo de provincia debe estar entre 01 y 52.', $cp )
+		);
+	}
+
+	return true;
+}
+
+/**
  * Fila CSV vacía tipada.
  *
  * @return array
@@ -835,11 +987,18 @@ function assistec_parsear_csv_talleres( $path ) {
  * @return array
  */
 function assistec_sanitizar_campos_taller_csv( array $fila ) {
-	$fila['first_name']   = sanitize_text_field( $fila['first_name'] ?? '' );
-	$fila['last_name']    = sanitize_text_field( $fila['last_name'] ?? '' );
-	$fila['display_name'] = sanitize_text_field( $fila['display_name'] ?? '' );
+	$fila['first_name']   = sanitize_text_field( assistec_csv_limpiar_texto_excel( $fila['first_name'] ?? '' ) );
+	$fila['last_name']    = sanitize_text_field( assistec_csv_limpiar_texto_excel( $fila['last_name'] ?? '' ) );
+	$fila['display_name'] = sanitize_text_field( assistec_csv_limpiar_texto_excel( $fila['display_name'] ?? '' ) );
 	foreach ( array_keys( ASSISTEC_CSV_TALLER_CONTACT_METAS ) as $col ) {
-		$fila[ $col ] = sanitize_text_field( $fila[ $col ] ?? '' );
+		$crudo = $fila[ $col ] ?? '';
+		if ( in_array( $col, array( 'telefono', 'telefono2' ), true ) ) {
+			$fila[ $col ] = sanitize_text_field( assistec_csv_normalizar_telefono( $crudo ) );
+		} elseif ( 'cp' === $col ) {
+			$fila[ $col ] = sanitize_text_field( assistec_csv_normalizar_cp( $crudo ) );
+		} else {
+			$fila[ $col ] = sanitize_text_field( assistec_csv_limpiar_texto_excel( $crudo ) );
+		}
 	}
 	return $fila;
 }
@@ -944,6 +1103,20 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$fila['email']  = $email;
 		$fila['estado'] = $estado;
 
+		$contacto_ok = assistec_csv_validar_telefono_cp( $fila );
+		if ( is_wp_error( $contacto_ok ) ) {
+			$result['errores']++;
+			assistec_import_log_linea( $result, sprintf( 'Fila %d ERROR: %s (%s)', $fila['linea'], $contacto_ok->get_error_message(), $email ) );
+			$result['filas'][] = array(
+				'linea'   => $fila['linea'],
+				'email'   => $email,
+				'user_id' => $existing_id ? (int) $existing_id : 0,
+				'status'  => 'error',
+				'message' => $contacto_ok->get_error_message(),
+			);
+			continue;
+		}
+
 		if ( $existing_id ) {
 			$check = assistec_validar_taller_existente_para_csv( $red_id, (int) $existing_id );
 			if ( is_wp_error( $check ) ) {
@@ -962,7 +1135,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 			$fila['user_id'] = (int) $existing_id;
 			$fila['accion']  = 'update';
 			$cambios[]       = $fila;
-			assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente update %s → %s (user_id %d)', $fila['linea'], $email, $estado, $existing_id ) );
+			assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente update %s → %s (user_id %d)', $fila['linea'], $email, assistec_csv_estado_etiqueta( $estado ), $existing_id ) );
 			continue;
 		}
 
@@ -990,7 +1163,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		$fila['user_login'] = $login;
 		$fila['accion']     = 'create';
 		$altas[]            = $fila;
-		assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente alta %s login=%s estado=%s', $fila['linea'], $email, $login, $estado ) );
+		assistec_import_log_linea( $result, sprintf( 'Fila %d: pendiente alta %s login=%s estado=%s', $fila['linea'], $email, $login, assistec_csv_estado_etiqueta( $estado ) ) );
 	}
 
 	$limite = function_exists( 'assistec_limite_licencias_red' ) ? assistec_limite_licencias_red( $red_id ) : null;
@@ -1034,8 +1207,8 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		foreach ( $pendientes as $fila ) {
 			$result['ok']++;
 			$msg = ( 'create' === $fila['accion'] )
-				? sprintf( 'Simulación OK: se crearía con estado %s.', $fila['estado'] )
-				: sprintf( 'Simulación OK: se actualizaría a estado %s (user_id %d).', $fila['estado'], $fila['user_id'] );
+				? sprintf( 'Simulación OK: se crearía con estado %s.', assistec_csv_estado_etiqueta( $fila['estado'] ) )
+				: sprintf( 'Simulación OK: se actualizaría a estado %s (user_id %d).', assistec_csv_estado_etiqueta( $fila['estado'] ), $fila['user_id'] );
 			assistec_import_log_linea( $result, sprintf( 'Fila %d: %s', $fila['linea'], $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
@@ -1069,7 +1242,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 				continue;
 			}
 			$result['ok']++;
-			$msg = sprintf( 'Creado con estado %s.', $fila['estado'] );
+			$msg = sprintf( 'Creado con estado %s.', assistec_csv_estado_etiqueta( $fila['estado'] ) );
 			assistec_import_log_linea( $result, sprintf( 'Fila %d OK alta %s user_id=%d: %s', $fila['linea'], $fila['email'], (int) $creado, $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
@@ -1195,7 +1368,7 @@ function assistec_actualizar_taller_desde_csv( $red_id, array $fila ) {
 	}
 
 	if ( ! $cambios ) {
-		return sprintf( 'Sin cambios de ficha/estado (ya %s).', $estado );
+		return sprintf( 'Sin cambios de ficha/estado (ya %s).', assistec_csv_estado_etiqueta( $estado ) );
 	}
 
 	if ( function_exists( 'assistec_sincronizar_usuario_corporativo' ) ) {
@@ -1203,10 +1376,10 @@ function assistec_actualizar_taller_desde_csv( $red_id, array $fila ) {
 	}
 
 	if ( $estado_cambio && 'inactiva' === $estado ) {
-		return 'Baja aplicada: acceso cortado (estado inactiva), ficha actualizada y sync corporativo.';
+		return 'Baja aplicada: acceso cortado (estado=0), ficha actualizada y sync corporativo.';
 	}
 	if ( $estado_cambio && 'activa' === $estado ) {
-		return 'Reactivado / ficha actualizada: estado activa y sync corporativo.';
+		return 'Reactivado / ficha actualizada: estado=1 y sync corporativo.';
 	}
 	return 'Ficha actualizada (' . implode( ', ', $cambios ) . ') y sync corporativo.';
 }
