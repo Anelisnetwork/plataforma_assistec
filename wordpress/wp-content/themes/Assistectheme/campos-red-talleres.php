@@ -437,3 +437,96 @@ function assistec_etiqueta_estado_suscripcion( $value ) {
 	);
 	return isset( $etiquetas[ $value ] ) ? $etiquetas[ $value ] : $value;
 }
+
+/* -------------------------------------------------------------------------
+ * Listado de usuarios: Red/matriz y estado
+ * ---------------------------------------------------------------------- */
+
+add_action( 'admin_head', 'assistec_estilo_columnas_usuarios_red' );
+
+function assistec_estilo_columnas_usuarios_red() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'users' !== $screen->id ) {
+		return;
+	}
+	echo '<style id="assistec-columnas-usuarios">
+		.column-assistec_red { width: 16%; }
+		.column-assistec_estado { width: 8%; }
+		.assistec-user-pill {
+			display: inline-block;
+			padding: 1px 8px;
+			border-radius: 999px;
+			font-size: 12px;
+			font-weight: 600;
+			line-height: 1.6;
+			white-space: nowrap;
+		}
+		.assistec-user-pill--matriz { background: #f0f6fc; color: #135e96; }
+		.assistec-user-pill--activa { background: #edfaef; color: #007017; }
+		.assistec-user-pill--inactiva { background: #fcf0f1; color: #b32d2e; }
+		.assistec-user-vacio { color: #a7aaad; }
+	</style>';
+}
+
+add_filter( 'manage_users_columns', 'assistec_columnas_usuarios_red' );
+
+function assistec_columnas_usuarios_red( $columns ) {
+	$nuevas = array();
+	foreach ( $columns as $clave => $etiqueta ) {
+		$nuevas[ $clave ] = $etiqueta;
+		if ( 'role' === $clave ) {
+			$nuevas['assistec_red']    = 'Red de talleres';
+			$nuevas['assistec_estado'] = 'Estado';
+		}
+	}
+	if ( ! isset( $nuevas['assistec_red'] ) ) {
+		$nuevas['assistec_red']    = 'Red de talleres';
+		$nuevas['assistec_estado'] = 'Estado';
+	}
+	return $nuevas;
+}
+
+add_filter( 'manage_users_custom_column', 'assistec_columna_usuarios_red', 10, 3 );
+
+function assistec_columna_usuarios_red( $output, $column_name, $user_id ) {
+	if ( ! in_array( $column_name, array( 'assistec_red', 'assistec_estado' ), true ) ) {
+		return $output;
+	}
+
+	$user_id   = absint( $user_id );
+	$es_red    = function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_red-de-talleres' );
+	$es_taller = function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_taller' );
+
+	if ( 'assistec_red' === $column_name ) {
+		if ( $es_taller && function_exists( 'assistec_id_padre_taller' ) ) {
+			$padre_id = assistec_id_padre_taller( $user_id );
+			$padre    = $padre_id ? get_userdata( $padre_id ) : false;
+			if ( ! $padre ) {
+				return '<span class="assistec-user-vacio">Sin red</span>';
+			}
+			$enlace = get_edit_user_link( $padre_id );
+			$nombre = esc_html( $padre->display_name );
+			return $enlace ? '<a href="' . esc_url( $enlace ) . '">' . $nombre . '</a>' : $nombre;
+		}
+		if ( $es_red ) {
+			return '<span class="assistec-user-pill assistec-user-pill--matriz">Matriz</span>';
+		}
+		return '<span class="assistec-user-vacio">—</span>';
+	}
+
+	if ( ! $es_red && ! $es_taller ) {
+		return '<span class="assistec-user-vacio">—</span>';
+	}
+
+	$estado = $es_red && function_exists( 'assistec_estado_red' )
+		? assistec_estado_red( $user_id )
+		: ( function_exists( 'assistec_estado_taller' ) ? assistec_estado_taller( $user_id ) : '' );
+
+	if ( 'activa' === $estado ) {
+		return '<span class="assistec-user-pill assistec-user-pill--activa">Activa</span>';
+	}
+	if ( 'inactiva' === $estado ) {
+		return '<span class="assistec-user-pill assistec-user-pill--inactiva">Inactiva</span>';
+	}
+	return '<span class="assistec-user-vacio">—</span>';
+}
