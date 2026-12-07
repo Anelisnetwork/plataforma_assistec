@@ -271,6 +271,56 @@ function assistec_enqueue_importacion_talleres_assets( $hook ) {
 	$uri  = get_stylesheet_directory_uri() . '/css/assistec-importacion-talleres.css';
 	$ver  = file_exists( $path ) ? (string) filemtime( $path ) : '1';
 	wp_enqueue_style( 'assistec-importacion-talleres', $uri, array(), $ver );
+
+	$select_handle = assistec_importacion_talleres_enqueue_select2();
+	if ( ! $select_handle ) {
+		return;
+	}
+
+	$js_path = get_stylesheet_directory() . '/js/assistec-importacion-talleres.js';
+	$js_uri  = get_stylesheet_directory_uri() . '/js/assistec-importacion-talleres.js';
+	$js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1';
+	wp_enqueue_script(
+		'assistec-importacion-talleres',
+		$js_uri,
+		array( 'jquery', $select_handle ),
+		$js_ver,
+		true
+	);
+}
+
+/**
+ * Encola Select2/selectWoo (WooCommerce) para el selector de Red.
+ *
+ * @return string|false Handle JS encolado.
+ */
+function assistec_importacion_talleres_enqueue_select2() {
+	if ( ! function_exists( 'WC' ) ) {
+		return false;
+	}
+
+	$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+	$base   = WC()->plugin_url();
+
+	if ( ! wp_style_is( 'select2', 'registered' ) && ! wp_style_is( 'select2', 'enqueued' ) ) {
+		wp_register_style( 'select2', $base . '/assets/css/select2.css', array(), '4.0.3' );
+	}
+	wp_enqueue_style( 'select2' );
+
+	if ( wp_script_is( 'selectWoo', 'registered' ) ) {
+		wp_enqueue_script( 'selectWoo' );
+		return 'selectWoo';
+	}
+
+	wp_register_script(
+		'selectWoo',
+		$base . '/assets/js/selectWoo/selectWoo.full' . $suffix . '.js',
+		array( 'jquery' ),
+		'1.0.6',
+		true
+	);
+	wp_enqueue_script( 'selectWoo' );
+	return 'selectWoo';
 }
 
 add_action( 'admin_init', 'assistec_manejar_acciones_importacion_talleres' );
@@ -454,7 +504,7 @@ function assistec_render_pagina_importacion_talleres() {
 							<tr>
 								<th scope="row"><label for="assistec_red_id">Red de talleres</label></th>
 								<td>
-									<select name="assistec_red_id" id="assistec_red_id" required>
+									<select name="assistec_red_id" id="assistec_red_id" class="assistec-select2" data-placeholder="— Selecciona —" style="width:100%;">
 										<option value="">— Selecciona —</option>
 										<?php foreach ( $redes as $red ) : ?>
 											<?php

@@ -145,6 +145,25 @@
 	width: 100%;
 }
 
+.assistec-form-table .select2-container {
+	width: 100% !important;
+	max-width: 100%;
+}
+
+.assistec-form-table .select2-container .select2-selection--single {
+	height: 32px;
+	border-color: #8c8f94;
+}
+
+.assistec-form-table .select2-container .select2-selection--single .select2-selection__rendered {
+	line-height: 30px;
+	padding-left: 8px;
+}
+
+.assistec-form-table .select2-container .select2-selection--single .select2-selection__arrow {
+	height: 30px;
+}
+
 .assistec-form-actions {
 	margin-top: 8px;
 	padding-top: 12px;
