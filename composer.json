@@ -1,6 +1,7 @@
 {
     "require": {
         "spipu/html2pdf": "^5.3",
-        "twbs/bootstrap": "5.3.8"
+        "twbs/bootstrap": "5.3.8",
+        "phpoffice/phpspreadsheet": "^5.13"
     }
 }

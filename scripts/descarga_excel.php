@@ -1,5 +1,11 @@
 <?php
 require_once('../core/core.php');
+require_once _PATH_ . 'vendor/autoload.php';
+require_once _ZEND_ . 'excel/fn_spreadsheet.php';
+
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 open_bd();
 
 if (!isset($_SESSION['datos_'._ID_PAG_]['idusuario'])) {
@@ -17,19 +23,14 @@ else{
 	fuera_de_aqui();
 	exit();
 }
-//echo $_POST['tipo_archivo'];exit;
-require_once _ZEND_.'excel/Classes/PHPExcel.php';
-require_once _ZEND_.'excel/fn_PHPExcel.php';
 
-$objPHPExcel = new PHPExcel();
-$objWriter = new PHPExcel_Writer_Excel5($objPHPExcel); 
-
-$objPHPExcel->getProperties()->setCreator("Assitec")->setLastModifiedBy("Assistec");
+$assistec_spreadsheet = new Spreadsheet();
+$assistec_spreadsheet->getProperties()->setCreator("Assitec")->setLastModifiedBy("Assistec");
 
 $titulo='Archivo_Assistec';
 
 set_hoja(0);
-	
+
 $cell=1;
 
 $col='A';
@@ -37,10 +38,13 @@ $col='A';
 include(_ZEND_.'includes/'.$archivo.'.php');
 
 close_bd();
-header('Content-Type: application/vnd.ms-excel');
-header('Content-Disposition: attachment;filename="'.$titulo.'.xls"');
+
+$nombre = str_replace(array("\r", "\n", '"'), '', $titulo);
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Disposition: attachment;filename="'.$nombre.'.xlsx"');
 header('Cache-Control: max-age=0');
 
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
+$objWriter = new Xlsx($assistec_spreadsheet);
+$objWriter->setPreCalculateFormulas(false);
 $objWriter->save('php://output');
-?>
+$assistec_spreadsheet->disconnectWorksheets();
