@@ -6,20 +6,26 @@ $filtro_prov='';
 
 $filtro_taller='';
 
-$tipo=clean_post('f_tipo_taller');
+$tipo=(int)clean_post('f_tipo_taller');
 $idtaller=clean_post('f_id_taller');
+$prov_todas=clean_post('f_prov_todas');
 
-$tipo==2?$prov_todas=clean_post('f_prov_todas'):'';
+if($idtaller!=='' && ctype_digit($idtaller)){
+	$filtro_taller=$tipo===2?' and ta_idparent='.$idtaller:' and ta_idtaller='.$idtaller;
+}
 
-$filtro_taller=$idtaller==''?'':($tipo==1?' and ta_idtaller='.$idtaller.'':' and ta_idparent='.$idtaller.'');
-
-if($tipo==2&&$prov_todas!='ALL'&&isset($_POST['f_prov_sel'])){
-	$ind=0;
+if($prov_todas!=='ALL' && isset($_POST['f_prov_sel']) && is_array($_POST['f_prov_sel'])){
+	$conds=array();
 	foreach($_POST['f_prov_sel'] as $sel_prov){
-		$filtro_prov.=($ind==0?' and (':' OR ').'ta_cp like "'.$sel_prov.'%"';
-		$ind++;
+		$sel_prov=preg_replace('/\D/', '', (string)$sel_prov);
+		if($sel_prov===''){
+			continue;
+		}
+		$conds[]='ta_cp like "'.$sel_prov.'%"';
 	}
-	$filtro_prov.=')';
+	if(count($conds)>0){
+		$filtro_prov=' and ('.implode(' OR ', $conds).')';
+	}
 }
 
 $nombre_taller=$filtro_taller==''?'TODOS':quitar_acentos(strtoupper(u8d_(fetch_array('SELECT ta_nombre from talleres where ta_idtaller='.$idtaller.'','ta_nombre'))));
@@ -72,7 +78,7 @@ foreach ($talleres as $key => $taller) {
 			$productividad=porcentaje_($dato_mes[0]->da_horasfichadasor,$hpresencia);
 			$obj_prod=$dato_mes[0]->da_objproductividad;
 
-			$hfacturadas=$dato_mes[0]->da_facturadomo/$dato_mes[0]->da_impmo;
+			$hfacturadas=$dato_mes[0]->da_impmo>0?$dato_mes[0]->da_facturadomo/$dato_mes[0]->da_impmo:0;
 			$eficacia=porcentaje_($hfacturadas,$hpresencia);
 			$obj_efic=$dato_mes[0]->da_objeficacia;
 
@@ -85,12 +91,18 @@ foreach ($talleres as $key => $taller) {
 			$obj_ventapr=$dato_mes[0]->da_objmargenrec;
 
 			$total_facturado=$dato_mes[0]->da_facturadomo+$dato_mes[0]->da_facturadorec+$dato_mes[0]->da_facturadootros;
-			$mediaor=$dato_mes[0]->da_entradastaller==0?'':$total_facturado/$dato_mes[0]->da_entradastaller;
+			$mediaor = 0;
+			if( !empty($dato_mes[0]->da_entradastaller) )
+				$mediaor=$total_facturado/$dato_mes[0]->da_entradastaller;
 
 			$ventamo=$dato_mes[0]->da_facturadomo;
-			$mediamo=$dato_mes[0]->da_entradastaller==0?'':$ventamo/$dato_mes[0]->da_entradastaller;
+			$mediamo = 0;
+			if( !empty($dato_mes[0]->da_entradastaller) )
+				$mediamo=$dato_mes[0]->da_entradastaller==0?'':$ventamo/$dato_mes[0]->da_entradastaller;
 
-			$mediapr=$dato_mes[0]->da_entradastaller==0?'':$ventapr/$dato_mes[0]->da_entradastaller;
+			$mediapr = 0;
+			if( !empty($dato_mes[0]->da_entradastaller) )
+				$mediapr=$dato_mes[0]->da_entradastaller==0?'':$ventapr/$dato_mes[0]->da_entradastaller;
 
 			$infotaller=dame_info($_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']);
 			$totalbbdd=$infotaller[0]->it_totalclientes;
@@ -100,8 +112,8 @@ foreach ($talleres as $key => $taller) {
 
 			$horas_productivas=horas_presencia_pot($taller->ta_idtaller)*($obj_prod/100);//Un 10% de tiempo no productivo
             $tiempo_medio_cliente=$dato_mes[0]->da_entradastaller==0?0:$horas_productivas/$dato_mes[0]->da_entradastaller;//21.6
-			$capacidad_teorica=$dato_mes[0]->da_entradastaller==0?'':$horas_productivas/$tiempo_medio_cliente;
-			$entradas_dia=$dato_mes[0]->da_entradastaller/$dato_mes[0]->da_diaslaborables;
+			$capacidad_teorica=$tiempo_medio_cliente==0?'':$horas_productivas/$tiempo_medio_cliente;
+			$entradas_dia=$dato_mes[0]->da_diaslaborables==0?'':$dato_mes[0]->da_entradastaller/$dato_mes[0]->da_diaslaborables;
 
 			$dato_0=round($productividad,2).'%';
 			$res_0=$productividad<$obj_prod?'r':'v';

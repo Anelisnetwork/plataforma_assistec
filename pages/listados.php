@@ -66,7 +66,7 @@
     	<div class="line">
             <span class="label deinput">Seleccione provincias:</span>
 
-            <input type="checkbox" name="f_prov_todas" id="f_prov_todas" checked="checked" disabled="disabled" value="ALL" style="float: right; margin: 7px;" form="excel_listados">
+            <input type="checkbox" name="f_prov_todas" id="f_prov_todas" checked="checked" value="ALL" style="float: right; margin: 7px;" form="excel_listados">
             <span class="label deinput" style="float: right; font-weight: normal;">Seleccionar todas</span>
         </div>
             
@@ -74,7 +74,7 @@
         <?php foreach($provincias as $key=>$provincia){?>
             <div class="subline">
                 <span class="label deinput" style="margin-left: 50px; font-weight: normal;"><?=u8_($provincia->prov_nombre)?></span>
-                <input type="checkbox" class="porprov" name="f_prov_sel[]" id="f_prov_sel<?=$provincia->prov_idcp?>" checked="checked" disabled="disabled" value="<?=$provincia->prov_idcp?>" style="float: left; margin: 7px;" form="excel_listados">
+                <input type="checkbox" class="porprov" name="f_prov_sel[]" id="f_prov_sel<?=$provincia->prov_idcp?>" checked="checked" value="<?=$provincia->prov_idcp?>" style="float: left; margin: 7px;" form="excel_listados">
             </div>
         <?php }?>
         </div>

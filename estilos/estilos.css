@@ -942,7 +942,7 @@ input[type="submit"]{
 	display:none;
 }
 .listado_cont_filtros .line{
-	width:848px;
+	width:100%;
 	overflow:hidden;
 	float:left;
 }
@@ -956,7 +956,7 @@ input[type="submit"]{
 
 .listado_cont_filtros .line .subline{
 	float:left;
-	width: 200px;
+	width: 25%;
 	margin: 5px 0px;
 }
 .listado_cont_filtros .line .subline .label{

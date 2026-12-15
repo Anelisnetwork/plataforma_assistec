@@ -91,8 +91,61 @@ function drawChart_columnas_legend(contenido, dato, titulo, contenedor){
 }
 
 
+function hacer_autobusq(campo){
+	$( '#'+campo ).autocomplete({
+		source: function (request, response) {
+			contenido='ajax_busca_talleres';
+			$.ajax({
+				dataType: 'json',
+				type: "POST",
+				url: "base_ajax/",
+				data: {contenido:contenido, term: request.term},
+				success: function (data) {
+					response($.map(data, function (item) {
+						return {
+							label: item.ta_nombre,
+							value: item.ta_nombre,
+							idtaller: item.ta_idtaller,
+							idtipo: item.ta_idtipo
+						}
+					}));
+				},
+				error: function (data) {
+					console.log(data);
+				}
+			});
+		},
+		minLength: 3,
+		autoFocus: true,
+		change: function( event, ui ) {
+			if(ui['item']==null){
+				$( '#'+campo ).val('');
+				$("#f_id_taller").val('');
+				$("#f_tipo_taller").val(1);
+				actualiza_busqueda_taller('');
+			}
+		},
+		select: function( event, ui ) {
+			if(ui['item']==null){
+				$( '#'+campo ).val('');
+				$("#f_id_taller").val('');
+				$("#f_tipo_taller").val(1);
+				actualiza_busqueda_taller('');
+			}
+			else{
+				$("#f_id_taller").val(ui['item']['idtaller']);
+				$("#f_tipo_taller").val(ui['item']['idtipo']);
+				actualiza_busqueda_taller(ui['item']['value']);
+			}
+		}
+	});
+}
+
 $(document).ready(function() {
 	// SECCIÓN DE LISTADOS
+	if($('#f_nombre_taller').length){
+		hacer_autobusq('f_nombre_taller');
+	}
 	$( "#f_nombre_taller" ).keyup(function() {
 		if($(this).val().length<3){
 			$("#f_id_taller").val('');
@@ -288,22 +341,6 @@ function actualiza_busqueda_provincia(){
 function actualiza_busqueda_taller(valor){
 	$('#f_taller_nombre').empty();
 	$('#f_taller_nombre').html(valor==''?'':'<strong>Seleccionado:</strong> '+valor);
-	tipo=$("#f_tipo_taller").val();
-	if(tipo==1){//Taller independiente
-		$("#f_prov_todas").prop('checked', true);
-		$("#f_prov_todas").prop('disabled', true);
-		$('.porprov').each(function(){
-			$(this).prop('checked',true);
-			$(this).prop('disabled',true);
-		});
-		actualiza_busqueda_provincia();
-	}
-	else{//Red de talleres
-		$("#f_prov_todas").prop('disabled', false);
-		$('.porprov').each(function(){
-			$(this).prop('disabled',false);
-		});
-	}
 }
 function nuevapass(){
 	correo=$('#astc_email').val();
