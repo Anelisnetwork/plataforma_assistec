@@ -5,7 +5,7 @@ $filtro_datos=$_SESSION['tall_nodatos']==''?'':($_SESSION['tall_bsqdat']==0?' an
 	
 $filtro_busq=$_SESSION['tall_busq']==''?'':' and (ta_nombre like "%'.$_SESSION['tall_busq'].'%" or ta_contacto like "%'.$_SESSION['tall_busq'].'%" or ta_socio like "%'.$_SESSION['tall_busq'].'%" or ta_email like "%'.$_SESSION['tall_busq'].'%" or ta_localidad like "%'.$_SESSION['tall_busq'].'%" or ta_provincia like "%'.$_SESSION['tall_busq'].'%" or uf_denomsoc like "%'.$_SESSION['tall_busq'].'%" or uf_cifnif like "%'.$_SESSION['tall_busq'].'%" or uf_nomcom like "%'.$_SESSION['tall_busq'].'%" or uf_contacto like "%'.$_SESSION['tall_busq'].'%" or uf_email like "%'.$_SESSION['tall_busq'].'%" or uf_localidad like "%'.$_SESSION['tall_busq'].'%" or uf_provincia like "%'.$_SESSION['tall_busq'].'%")';
 	
-$lista_ids=array_comas('select distinct ta_idtaller from talleres, usuarios_facturacion where 1 and ta_idtaller=uf_idtaller'.$filtro_busq.''.$filtro_tipo.''.$filtro_datos.' order by ta_nombre asc');
+$lista_ids=array_comas('select distinct ta_idtaller from talleres LEFT JOIN usuarios_facturacion ON ta_idtaller=uf_idtaller where 1 '.$filtro_busq.''.$filtro_tipo.''.$filtro_datos.' order by ta_nombre asc');
 	
 	//echo 'select distinct ta_idtaller from talleres, usuarios_facturacion where 1 and ta_idtaller=uf_idtaller'.$filtro_busq.''.$filtro_tipo.''.$filtro_datos.' order by ta_nombre asc';exit;
 	
