@@ -7,6 +7,12 @@ $url_dest=clean_post('url_dest');
 $id_dir=clean_post('iddir');
 $idtaller=clean_post('idtaller');
 
+if(taller_es_club($idtaller)){
+	$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['hayerrores']=1;
+	$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['mensaje']='La facturación del socio Club se edita en WordPress';
+	fuera_de_aqui($url_dest);
+}
+
 $nomcomf=$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['nomcomf_'.$id_dir]=clean_post('nomcomf_'.$id_dir);
 $razsoc=$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['razsoc_'.$id_dir]=clean_post('razsoc_'.$id_dir);
 $nifcif=$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['nifcif_'.$id_dir]=limpia_nifcif(clean_post('nifcif_'.$id_dir));

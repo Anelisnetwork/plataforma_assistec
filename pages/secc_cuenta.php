@@ -1,8 +1,11 @@
 <?php if(isset($_SESSION['datos_'._ID_PAG_]['datos_generales']['hayerrores'])||isset($_SESSION['datos_'._ID_PAG_]['datos_facturacion']['hayerrores'])||isset($_SESSION['datos_'._ID_PAG_]['datos_acceso']['hayerrores']) || isset($_SESSION['proceso']['guardar_logotipo']['resultado']) ){
 	$mensaje_error='Error al guardar';
 	if((isset($_SESSION['datos_'._ID_PAG_]['datos_generales']['hayerrores'])&&$_SESSION['datos_'._ID_PAG_]['datos_generales']['hayerrores']==1)||(isset($_SESSION['datos_'._ID_PAG_]['datos_facturacion']['hayerrores'])&&$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['hayerrores']==1)||(isset($_SESSION['datos_'._ID_PAG_]['datos_acceso']['hayerrores'])&&$_SESSION['datos_'._ID_PAG_]['datos_acceso']['hayerrores']==1) || (isset($_SESSION['proceso']['guardar_logotipo']['resultado']) && $_SESSION['proceso']['guardar_logotipo']['resultado']=='KO')){
-		if(isset($_SESSION['datos_'._ID_PAG_]['datos_acceso']['mensaje'])){
+        if(isset($_SESSION['datos_'._ID_PAG_]['datos_acceso']['mensaje'])){
 			$mensaje_error=$_SESSION['datos_'._ID_PAG_]['datos_acceso']['mensaje'];
+		}
+        if(isset($_SESSION['datos_'._ID_PAG_]['datos_facturacion']['mensaje'])){
+			$mensaje_error=$_SESSION['datos_'._ID_PAG_]['datos_facturacion']['mensaje'];
 		}
         if(isset($_SESSION['proceso']['guardar_logotipo']['mensaje'])){
             $mensaje_error=$_SESSION['proceso']['guardar_logotipo']['mensaje'];
@@ -143,7 +146,90 @@ $datos_taller=dame_datos_taller($datos_usuario['us_idtaller']);
         <div class="fa fa-plus fs_20 text-white  " ></div>
     </div>
     <div id="datosfac" class=" col-12 col-md-10" style="display:none">
-        <?php $datos_facturacion=dame_datos_facturacion($taller->ta_iddirfac);?>
+        <?php $datos_facturacion=dame_datos_facturacion($taller->ta_iddirfac);
+        $fac_club=isset($datos_facturacion[0])?$datos_facturacion[0]:(object)array(
+            'uf_nomcom'=>'',
+            'uf_denomsoc'=>'',
+            'uf_cifnif'=>'',
+            'uf_direccion'=>'',
+            'uf_cp'=>'',
+            'uf_localidad'=>'',
+            'uf_provincia'=>'',
+            'uf_telefono1'=>'',
+            'uf_telefono2'=>'',
+            'uf_email'=>'',
+            'uf_contacto'=>'',
+            'uf_observaciones'=>'',
+            'uf_tipoiva'=>1,
+            'uf_retiene'=>0
+        );
+        if(taller_es_club($taller->ta_idtaller)){
+            $iva_txt='';
+            foreach($tipos_iva as $tipo_iva){
+                if($fac_club->uf_tipoiva==$tipo_iva->ti_idtipo){
+                    $iva_txt=number_format($tipo_iva->ti_valor, 2).' %';
+                    break;
+                }
+            }
+        ?>
+        <p class="fs_12 text-muted mb-3">Estos datos se editan en WordPress. Aquí solo se muestran.</p>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Tipo IVA:</span>
+            <span><?=$iva_txt!==''?$iva_txt:'---'?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>R.E.:</span>
+            <span><?=$fac_club->uf_retiene==1?'Sí':'No'?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Nombre comercial:</span>
+            <span><?=u8d_($fac_club->uf_nomcom)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Raz&oacute;n social:</span>
+            <span><?=u8d_($fac_club->uf_denomsoc)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>NIF/CIF:</span>
+            <span><?=$fac_club->uf_cifnif?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Direcci&oacute;n:</span>
+            <span><?=u8d_($fac_club->uf_direccion)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>C&oacute;digo postal:</span>
+            <span><?=$fac_club->uf_cp?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Localidad:</span>
+            <span><?=u8d_($fac_club->uf_localidad)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Provincia:</span>
+            <span><?=u8d_($fac_club->uf_provincia)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Tel&eacute;fono:</span>
+            <span><?=$fac_club->uf_telefono1?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>M&oacute;vil:</span>
+            <span><?=$fac_club->uf_telefono2?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Correo-e:</span>
+            <span><?=$fac_club->uf_email?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Contacto:</span>
+            <span><?=u8d_($fac_club->uf_contacto)?></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between w-100 mb-3">
+            <span>Observaciones:</span>
+            <span><?=u8d_($fac_club->uf_observaciones)?></span>
+        </div>
+        <?php } else {?>
         <form action="<?=_RAIZ_?>procesando.php" method="post" name="datos_facturacion" id="datos_facturacion">
             <input type="hidden" id="idproceso" name="idproceso" value="datos_facturacion" />
             <input type="hidden" id="url_dest" name="url_dest" value="<?=_RAIZ_?>datos_del_taller/cuenta" />
@@ -213,6 +299,7 @@ $datos_taller=dame_datos_taller($datos_usuario['us_idtaller']);
                 <input type="submit" id="guardadatos_facturacion" name="guardadatos_facturacion" value="Guardar" class="btn btn-sm btn-secondary col-12 col-sm-auto" style="display:none" />
             </div>
         </form>
+        <?php }?>
     </div>
         <?php if($_SESSION['datos_'._ID_PAG_]['datos_user']['rango']==2){?>
     <div class="d-flex flex-column flex-sm-row align-items-start  align-items-sm-center justify-content-between w-100 mb-3" style="margin-top:15px">

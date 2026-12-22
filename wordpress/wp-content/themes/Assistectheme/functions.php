@@ -5,6 +5,8 @@ if ( !defined( 'ABSPATH' ) ) exit;
 require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
 // Incluir lógica de webhook de membresías + inyección de token al cuadro de mando
 require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
+// Facturación WooCommerce de socios Club hacia la plataforma
+require_once get_stylesheet_directory() . '/integracion-facturacion-club.php';
 // Super-Admin plataforma: rol, menú y SSO /wpsl/
 require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
 // Importación masiva de talleres CSV + correo de acceso Assistec (importación y alta manual)

@@ -42,6 +42,14 @@ else{
     $req=$hay_fac?' required="required"':'';
     $tipo_txt=$d_tall[0]->ta_idtipo==2?'Red':'Taller';
     $red_txt=$d_tall[0]->ta_idparent==0?'Ninguna':u8d_(dato_taller('ta_nombre', $d_tall[0]->ta_idparent));
+    $es_club=taller_es_club($id);
+    $iva_txt='';
+    foreach($tipos_iva as $tipo_iva){
+        if($fac->uf_tipoiva==$tipo_iva->ti_idtipo){
+            $iva_txt=number_format($tipo_iva->ti_valor, 2).' %';
+            break;
+        }
+    }
 ?>
     <p class="fs_12 text-muted mb-2">Identidad, tipo y red se gestionan en WordPress. Aquí solo campos exclusivos de la plataforma.</p>
     <form action="<?=_RAIZ_?>procesando.php" method="post" name="edita_taller" id="edita_taller" class="w-100 d-flex flex-column gap-3">
@@ -132,6 +140,38 @@ else{
                 <button type="button" class="btn btn-sm btn-outline-secondary mostrarocultar" id="mostrarocultar_datosfacturacion">Mostrar</button>
             </div>
             <div id="datosfacturacion" class="div_mostrarocultar card-body d-flex flex-column gap-2" style="display:none">
+                <?php if($es_club){?>
+                <p class="fs_12 text-muted mb-1">Estos datos se editan en WordPress. Aquí solo se muestran.</p>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">Tipo IVA</div>
+                    <div class="col-12 col-sm-8"><?=$iva_txt!==''?$iva_txt:'---'?></div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted">R.E.</div>
+                    <div class="col-12 col-sm-8"><?=$fac->uf_retiene==1?'Sí':'No'?></div>
+                </div>
+                <?php
+                $fac_lectura=array(
+                    array('Razón social', u8d_($fac->uf_denomsoc)),
+                    array('NIF / CIF', $fac->uf_cifnif),
+                    array('Nombre comercial', u8d_($fac->uf_nomcom)),
+                    array('Contacto', u8d_($fac->uf_contacto)),
+                    array('Teléfono', $fac->uf_telefono1),
+                    array('Móvil', $fac->uf_telefono2),
+                    array('E-mail', $fac->uf_email),
+                    array('Dirección', u8d_($fac->uf_direccion)),
+                    array('Código postal', $fac->uf_cp),
+                    array('Localidad', u8d_($fac->uf_localidad)),
+                    array('Provincia', u8d_($fac->uf_provincia)),
+                    array('Observaciones', u8d_($fac->uf_observaciones)),
+                );
+                foreach($fac_lectura as $campo){?>
+                <div class="row g-2">
+                    <div class="col-12 col-sm-4 text-muted"><?=$campo[0]?></div>
+                    <div class="col-12 col-sm-8"><?=$campo[1]!==''?$campo[1]:'---'?></div>
+                </div>
+                <?php }?>
+                <?php } else {?>
                 <div class="row align-items-center g-2">
                     <label for="tipoiva_<?=$id?>" class="col-12 col-sm-4 mb-0">Tipo IVA:</label>
                     <div class="col-12 col-sm-8">
@@ -179,6 +219,7 @@ else{
                     <textarea id="observ_<?=$id?>" name="observ_<?=$id?>" class="orig form-control" onkeyup="comprueba_cambios('edita_taller')"><?=u8d_($fac->uf_observaciones)?></textarea>
                     <input type="hidden" id="observ_<?=$id?>_def" name="observ_<?=$id?>_def" value="<?=html_(u8d_($fac->uf_observaciones))?>" />
                 </div>
+                <?php }?>
             </div>
         </div>
     </form>

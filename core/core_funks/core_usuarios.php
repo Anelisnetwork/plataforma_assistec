@@ -326,6 +326,22 @@ function dame_datos_taller($idtaller=''){
 	return list_object('select * from talleres where ta_idtaller='.$idtaller);
 }
 
+/**
+ * Socio Club: taller independiente creado por la membresía WooCommerce.
+ * Redes (ta_idtipo=2) y talleres corporativos (ta_idparent>0) quedan fuera.
+ */
+function taller_es_club($idtaller){
+	$idtaller=(int)$idtaller;
+	if($idtaller<=0){
+		return false;
+	}
+	$fila=fetch_assoc('select ta_idtipo, ta_idparent from talleres where ta_idtaller='.$idtaller.' limit 1');
+	if(!$fila){
+		return false;
+	}
+	return (int)$fila['ta_idtipo']===1 && (int)$fila['ta_idparent']===0;
+}
+
 function dame_datos_facturacion($iddir){
 	return list_object('select * from usuarios_facturacion where uf_iddir="'.$iddir.'"');
 }
