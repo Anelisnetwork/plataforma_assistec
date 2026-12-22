@@ -77,37 +77,37 @@ function assistec_club_landing_markup() {
 			<div class="acl-wrap acl-features-grid">
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="22" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M16 38h16M24 32v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 26v-6M24 26V16M32 26v-9" stroke="#f15a22" stroke-width="2.4" stroke-linecap="round"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="30" rx="3" stroke="currentColor" stroke-width="2.6"/><path d="M22 50h20M32 42v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 34v-8M32 34V20M44 34v-12" stroke="#f15a22" stroke-width="3.2" stroke-linecap="round"/></svg>
 					</span>
 					<h2>Cuadro de mando</h2>
 				</article>
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><rect x="14" y="16" width="20" height="16" rx="3" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="24" r="1.6" fill="#f15a22"/><circle cx="28" cy="24" r="1.6" fill="#f15a22"/><path d="M24 10v6M24 32v6M10 24h4M34 24h4M13 13l3 3M32 32l3 3M35 13l-3 3M16 32l-3 3" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><rect x="20" y="20" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2.6"/><text x="32" y="36.5" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" font-family="Montserrat, Arial, sans-serif">AI</text><path d="M32 12v8M32 44v8M12 32h8M44 32h8M17 17l6 6M41 41l6 6M47 17l-6 6M23 41l-6 6" stroke="#f15a22" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="10" r="2.4" fill="#f15a22"/><circle cx="32" cy="54" r="2.4" fill="#f15a22"/><circle cx="10" cy="32" r="2.4" fill="#f15a22"/><circle cx="54" cy="32" r="2.4" fill="#f15a22"/><circle cx="15" cy="15" r="2.4" fill="#f15a22"/><circle cx="49" cy="49" r="2.4" fill="#f15a22"/><circle cx="49" cy="15" r="2.4" fill="#f15a22"/><circle cx="15" cy="49" r="2.4" fill="#f15a22"/></svg>
 					</span>
 					<h2>Asesores IA especializados</h2>
 				</article>
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><rect x="12" y="8" width="24" height="32" rx="3" stroke="currentColor" stroke-width="2.2"/><rect x="17" y="13" width="14" height="8" rx="1.5" stroke="#f15a22" stroke-width="2"/><path d="M18 27h4M26 27h4M18 33h4M26 33h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="8" width="32" height="48" rx="4" stroke="currentColor" stroke-width="2.6"/><rect x="21" y="13" width="22" height="10" rx="2" fill="#f15a22"/><circle cx="25" cy="31" r="2.1" fill="#f15a22"/><circle cx="32" cy="31" r="2.1" fill="currentColor"/><circle cx="39" cy="31" r="2.1" fill="currentColor"/><circle cx="25" cy="39" r="2.1" fill="currentColor"/><circle cx="32" cy="39" r="2.1" fill="#f15a22"/><circle cx="39" cy="39" r="2.1" fill="currentColor"/><circle cx="25" cy="47" r="2.1" fill="currentColor"/><circle cx="32" cy="47" r="2.1" fill="currentColor"/><circle cx="39" cy="47" r="2.1" fill="#f15a22"/></svg>
 					</span>
 					<h2>Calculadora de coste hora</h2>
 				</article>
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M21 19.5v9l8-4.5-8-4.5z" fill="#f15a22"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="30" rx="3" stroke="currentColor" stroke-width="2.6"/><path d="M22 50h20M32 42v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M28 21.5v13l12-6.5-12-6.5z" fill="#f15a22"/></svg>
 					</span>
 					<h2>Formación práctica en vídeo</h2>
 				</article>
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><path d="M16 10h12l8 8v20a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.2"/><path d="M28 10v8h8" stroke="currentColor" stroke-width="2.2"/><path d="M19 24h12M19 29h12M19 34h8" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><path d="M20 10h18l12 12v30a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" stroke="currentColor" stroke-width="2.6"/><path d="M38 10v12h12" stroke="#f15a22" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 32h16M24 39h16M24 46h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
 					</span>
 					<h2>Procedimientos y documentación</h2>
 				</article>
 				<article class="acl-feature">
 					<span class="acl-feature-icon" aria-hidden="true">
-						<svg viewBox="0 0 48 48" fill="none"><path d="M10 34V22M18 34V16M26 34V20M34 34V12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 18l10-6 8 4 8-8" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8h6v6" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						<svg viewBox="0 0 64 64" fill="none"><path d="M14 48V34M26 48V26M38 48V30M50 48V18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M16 28l12-8 10 5 14-13" stroke="#f15a22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 12h10v10" stroke="#f15a22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 					</span>
 					<h2>Planificación financiera</h2>
 				</article>
@@ -120,21 +120,21 @@ function assistec_club_landing_markup() {
 				<div class="acl-incluye-grid">
 					<article class="acl-card">
 						<span class="acl-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="#f15a22" stroke-width="2.2"/><circle cx="24" cy="24" r="7" stroke="#f15a22" stroke-width="2.2"/><circle cx="24" cy="24" r="2.2" fill="#f15a22"/><path d="M24 10v4M35 16l-3 2" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round"/></svg>
+							<svg viewBox="0 0 48 48" fill="none"><circle cx="21" cy="27" r="13.5" stroke="#f15a22" stroke-width="2.6"/><circle cx="21" cy="27" r="7.6" stroke="#f15a22" stroke-width="2.6"/><circle cx="21" cy="27" r="3" fill="#f15a22"/><path d="M27.2 20.6L37.4 10.4" stroke="#f15a22" stroke-width="2.6" stroke-linecap="round"/><path d="M31.2 10.2h6.4v6.4" stroke="#f15a22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</span>
 						<h2>Control total de tu taller</h2>
 						<p>Un cuadro de mando claro y práctico para seguir de un vistazo la facturación, la productividad y los márgenes de tu negocio.</p>
 					</article>
 					<article class="acl-card">
 						<span class="acl-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 48 48" fill="none"><path d="M12 34V24M20 34V18M28 34V22M36 34V12" stroke="#f15a22" stroke-width="2.6" stroke-linecap="round"/></svg>
+							<svg viewBox="0 0 48 48" fill="none"><rect x="7" y="29" width="6.5" height="12" rx="1.2" fill="#f15a22"/><rect x="17.2" y="22" width="6.5" height="19" rx="1.2" fill="#f15a22"/><rect x="27.4" y="14" width="6.5" height="27" rx="1.2" fill="#f15a22"/><rect x="37.6" y="6" width="6.5" height="35" rx="1.2" fill="#f15a22"/></svg>
 						</span>
 						<h2>Más rentabilidad y eficiencia</h2>
 						<p>Herramientas como la calculadora de coste hora, la planificación financiera y asesores IA especializados para detectar oportunidades y mejorar resultados.</p>
 					</article>
 					<article class="acl-card">
 						<span class="acl-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 48 48" fill="none"><path d="M8 20l16-8 16 8-16 8-16-8z" stroke="#f15a22" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 23v8c0 2 4.5 5 10 5s10-3 10-5v-8" stroke="#f15a22" stroke-width="2.2"/><path d="M40 20v10" stroke="#f15a22" stroke-width="2.2" stroke-linecap="round"/></svg>
+							<svg viewBox="0 0 48 48" fill="none"><path d="M5.5 19.5L24 11.2l18.5 8.3L24 27.8 5.5 19.5z" stroke="#f15a22" stroke-width="2.5" stroke-linejoin="round"/><path d="M13.5 23.2v8.2c0 2.6 4.7 5.2 10.5 5.2s10.5-2.6 10.5-5.2v-8.2" stroke="#f15a22" stroke-width="2.5" stroke-linecap="round"/><path d="M40.2 19.8v12.2" stroke="#f15a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="40.2" cy="34.2" r="1.7" fill="#f15a22"/></svg>
 						</span>
 						<h2>Formación y soporte continuo</h2>
 						<p>Formación práctica en vídeo, procedimientos y documentación lista para aplicar en el día a día de tu taller, con el respaldo de un equipo experto en la gestión del taller.</p>
