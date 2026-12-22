@@ -1,7 +1,7 @@
 <?php
 /**
  * Importación masiva de talleres (CSV) desde el admin de WordPress.
- * Silencia correos de alta/bienvenida; el usuario recupera la contraseña al acceder.
+ * Silencia los correos estándar de alta; envía el correo de acceso Assistec.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -165,6 +165,122 @@ function assistec_silenciar_um_alta( $disabled, $email, $template, $args ) {
 	}
 
 	return $disabled;
+}
+
+/* -------------------------------------------------------------------------
+ * Correo de acceso Assistec (alta importada)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * URL de inicio de sesión del sitio.
+ *
+ * @return string
+ */
+function assistec_url_login_plataforma() {
+	if ( function_exists( 'um_get_core_page' ) ) {
+		$url = um_get_core_page( 'login' );
+		if ( is_string( $url ) && '' !== $url ) {
+			return $url;
+		}
+	}
+	return home_url( '/login/' );
+}
+
+/**
+ * Enlace para que el taller establezca su contraseña.
+ *
+ * @param int $user_id Usuario taller.
+ * @return string
+ */
+function assistec_url_establecer_password_taller( $user_id ) {
+	$user_id = absint( $user_id );
+	$user    = get_userdata( $user_id );
+	if ( ! $user ) {
+		return '';
+	}
+
+	if ( function_exists( 'UM' ) ) {
+		$um = UM();
+		if ( is_object( $um ) && method_exists( $um, 'password' ) ) {
+			$url = $um->password()->reset_url( $user_id );
+			if ( is_string( $url ) && '' !== $url ) {
+				return $url;
+			}
+		}
+	}
+
+	$key = get_password_reset_key( $user );
+	if ( is_wp_error( $key ) ) {
+		return '';
+	}
+
+	return network_site_url(
+		'wp-login.php?action=rp&key=' . rawurlencode( $key ) . '&login=' . rawurlencode( $user->user_login ),
+		'login'
+	);
+}
+
+/**
+ * Envía el correo de acceso Assistec a un taller.
+ *
+ * @param int $user_id Usuario taller.
+ * @return true|WP_Error
+ */
+function assistec_enviar_correo_acceso_taller( $user_id ) {
+	$user_id = absint( $user_id );
+	$user    = get_userdata( $user_id );
+	if ( ! $user || ! is_email( $user->user_email ) ) {
+		return new WP_Error( 'assistec_mail_user', 'Usuario o correo no válido.' );
+	}
+	if ( ! function_exists( 'assistec_usuario_tiene_rol' ) || ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		return new WP_Error( 'assistec_mail_rol', 'El usuario no tiene rol Taller.' );
+	}
+
+	$nombre_taller = (string) $user->display_name;
+	if ( '' === $nombre_taller ) {
+		$nombre_taller = (string) $user->user_login;
+	}
+
+	$padre_id   = function_exists( 'assistec_id_padre_taller' ) ? assistec_id_padre_taller( $user_id ) : 0;
+	$red        = $padre_id ? get_userdata( $padre_id ) : false;
+	$nombre_red = function_exists( 'assistec_nombre_red_plataforma' ) ? assistec_nombre_red_plataforma( $red ) : '';
+	if ( '' === $nombre_red && $red ) {
+		$nombre_red = (string) $red->user_login;
+	}
+
+	$reset_url = assistec_url_establecer_password_taller( $user_id );
+	if ( '' === $reset_url ) {
+		return new WP_Error( 'assistec_mail_reset', 'No se pudo generar el enlace para establecer la contraseña.' );
+	}
+
+	$login_url = assistec_url_login_plataforma();
+	$asunto    = sprintf( 'Acceso a Assistec de %s', $nombre_taller );
+
+	$cuerpo  = '<p>Hola,</p>';
+	$cuerpo .= '<p>Tu taller <strong>' . esc_html( $nombre_taller ) . '</strong> ya está dado de alta en Assistec';
+	if ( '' !== $nombre_red ) {
+		$cuerpo .= ' como parte de la red <strong>' . esc_html( $nombre_red ) . '</strong>';
+	}
+	$cuerpo .= '.</p>';
+	$cuerpo .= '<p>Para entrar, establece tu contraseña con este enlace:</p>';
+	$cuerpo .= '<p><a href="' . esc_url( $reset_url ) . '">' . esc_html( $reset_url ) . '</a></p>';
+	$cuerpo .= '<p>Tu usuario es: <strong>' . esc_html( $user->user_login ) . '</strong></p>';
+	$cuerpo .= '<p>Después podrás iniciar sesión en:<br /><a href="' . esc_url( $login_url ) . '">' . esc_html( $login_url ) . '</a></p>';
+	$cuerpo .= '<p>Si el enlace caduca, entra en la página de inicio de sesión y usa «Olvidé mi contraseña».</p>';
+	$cuerpo .= '<p>Un saludo,<br />Assistec</p>';
+
+	$enviado = wp_mail(
+		$user->user_email,
+		$asunto,
+		$cuerpo,
+		array( 'Content-Type: text/html; charset=UTF-8' )
+	);
+
+	if ( ! $enviado ) {
+		return new WP_Error( 'assistec_mail_send', 'No se pudo enviar el correo de acceso.' );
+	}
+
+	return true;
 }
 
 /* -------------------------------------------------------------------------
@@ -471,7 +587,7 @@ function assistec_render_pagina_importacion_talleres() {
 		<div class="assistec-page-header">
 			<div>
 				<h1>Importar / gestionar talleres CSV</h1>
-				<p class="assistec-subtitle">Alta, baja y actualización de talleres vinculados a una Red activa. Sin correo de bienvenida; el acceso se recupera con «Olvidé mi contraseña».</p>
+				<p class="assistec-subtitle">Alta, baja y actualización de talleres vinculados a una Red activa. En cada alta activa se envía el correo de acceso Assistec.</p>
 			</div>
 		</div>
 
@@ -484,7 +600,7 @@ function assistec_render_pagina_importacion_talleres() {
 		<?php endif; ?>
 
 		<div class="assistec-info" role="note">
-			<p><strong>Alta:</strong> si el email es nuevo, se crea un usuario <code>um_taller</code> vinculado a la Red seleccionada (sin correo de bienvenida).</p>
+			<p><strong>Alta:</strong> si el email es nuevo, se crea un usuario <code>um_taller</code> vinculado a la Red seleccionada. Si queda activo, se envía el correo de acceso con el enlace para establecer la contraseña.</p>
 			<p><strong>Baja:</strong> si el email ya existe en esa Red, <code>estado=0</code> corta el acceso; no se borra el usuario ni se libera la licencia.</p>
 			<p><strong>Reactivar:</strong> con <code>estado=1</code> en un taller existente se restaura el acceso y se sincroniza con el cuadro de mando.</p>
 		</div>
@@ -619,6 +735,12 @@ function assistec_render_resultado_importacion_talleres( array $resultado ) {
 				<?php endif; ?>
 				<span class="assistec-pill assistec-pill--ok">OK: <?php echo (int) $ok; ?></span>
 				<span class="assistec-pill assistec-pill--err">Errores: <?php echo (int) $errores; ?></span>
+				<?php if ( isset( $resultado['correos_ok'] ) || isset( $resultado['correos_error'] ) ) : ?>
+					<span class="assistec-pill assistec-pill--ok">Correos: <?php echo (int) ( $resultado['correos_ok'] ?? 0 ); ?></span>
+					<?php if ( ! empty( $resultado['correos_error'] ) ) : ?>
+						<span class="assistec-pill assistec-pill--err">Correos fallidos: <?php echo (int) $resultado['correos_error']; ?></span>
+					<?php endif; ?>
+				<?php endif; ?>
 			</div>
 		</div>
 		<div class="assistec-panel__body">
@@ -713,7 +835,10 @@ function assistec_procesar_importacion_talleres_post() {
 	$vacio = array(
 		'ok'             => 0,
 		'errores'        => 0,
+		'correos_ok'     => 0,
+		'correos_error'  => 0,
 		'dry_run'        => $dry_run,
+		'tipo'           => 'importacion',
 		'mensaje_global' => '',
 		'filas'          => array(),
 		'log_lines'      => array(),
@@ -1268,9 +1393,16 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 	if ( $dry_run ) {
 		foreach ( $pendientes as $fila ) {
 			$result['ok']++;
-			$msg = ( 'create' === $fila['accion'] )
-				? sprintf( 'Simulación OK: se crearía con estado %s.', assistec_csv_estado_etiqueta( $fila['estado'] ) )
-				: sprintf( 'Simulación OK: se actualizaría a estado %s (user_id %d).', assistec_csv_estado_etiqueta( $fila['estado'] ), $fila['user_id'] );
+			if ( 'create' === $fila['accion'] ) {
+				$msg = sprintf( 'Simulación OK: se crearía con estado %s.', assistec_csv_estado_etiqueta( $fila['estado'] ) );
+				if ( 'activa' === $fila['estado'] ) {
+					$msg .= ' Se enviaría el correo de acceso.';
+				} else {
+					$msg .= ' No se enviaría correo de acceso (taller inactivo).';
+				}
+			} else {
+				$msg = sprintf( 'Simulación OK: se actualizaría a estado %s (user_id %d).', assistec_csv_estado_etiqueta( $fila['estado'] ), $fila['user_id'] );
+			}
 			assistec_import_log_linea( $result, sprintf( 'Fila %d: %s', $fila['linea'], $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
@@ -1284,6 +1416,10 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 		assistec_import_log_linea( $result, sprintf( 'Fin simulación. ok=%d errores=%d', $result['ok'], $result['errores'] ) );
 		assistec_import_talleres_escribir_log_archivo( $result, $red_id );
 		return $result;
+	}
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 	}
 
 	assistec_importando_talleres( true );
@@ -1305,6 +1441,18 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 			}
 			$result['ok']++;
 			$msg = sprintf( 'Creado con estado %s.', assistec_csv_estado_etiqueta( $fila['estado'] ) );
+			if ( 'activa' === $fila['estado'] ) {
+				$envio = assistec_enviar_correo_acceso_taller( (int) $creado );
+				if ( is_wp_error( $envio ) ) {
+					$result['correos_error']++;
+					$msg .= ' Correo de acceso no enviado: ' . $envio->get_error_message();
+				} else {
+					$result['correos_ok']++;
+					$msg .= ' Correo de acceso enviado.';
+				}
+			} else {
+				$msg .= ' Sin correo de acceso (taller inactivo).';
+			}
 			assistec_import_log_linea( $result, sprintf( 'Fila %d OK alta %s user_id=%d: %s', $fila['linea'], $fila['email'], (int) $creado, $msg ) );
 			$result['filas'][] = array(
 				'linea'   => $fila['linea'],
@@ -1343,7 +1491,16 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 
 	assistec_importando_talleres( false );
 
-	assistec_import_log_linea( $result, sprintf( 'Fin importación. ok=%d errores=%d', $result['ok'], $result['errores'] ) );
+	assistec_import_log_linea(
+		$result,
+		sprintf(
+			'Fin importación. ok=%d errores=%d correos_ok=%d correos_error=%d',
+			$result['ok'],
+			$result['errores'],
+			(int) ( $result['correos_ok'] ?? 0 ),
+			(int) ( $result['correos_error'] ?? 0 )
+		)
+	);
 
 	if ( function_exists( 'assistec_log_corporativo' ) ) {
 		assistec_log_corporativo(
