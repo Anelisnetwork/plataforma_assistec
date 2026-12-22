@@ -51,6 +51,18 @@ function assistec_estado_red( $red_user_id ) {
 }
 
 /**
+ * Nombre de la red en la plataforma: el usuario de WordPress, no el nombre de la persona.
+ *
+ * @param WP_User|false|null $red Usuario Red.
+ */
+function assistec_nombre_red_plataforma( $red ) {
+	if ( ! $red || empty( $red->user_login ) ) {
+		return '';
+	}
+	return (string) $red->user_login;
+}
+
+/**
  * ID Padre (usuario Red) de un Taller.
  */
 function assistec_id_padre_taller( $taller_user_id ) {
@@ -330,10 +342,11 @@ function assistec_sync_taller_activo( $taller_user_id ) {
 			'cp'           => (string) get_user_meta( $taller_user_id, 'taller_cp', true ),
 			'localidad'    => (string) get_user_meta( $taller_user_id, 'taller_localidad', true ),
 			'provincia'    => (string) get_user_meta( $taller_user_id, 'taller_provincia', true ),
-			'parent_email' => $padre->user_email,
-			'status'       => 'active',
-			'scope'        => 'single',
-			'source'       => 'wordpress_red_corporativa',
+			'parent_email'  => $padre->user_email,
+			'parent_nombre' => assistec_nombre_red_plataforma( $padre ),
+			'status'        => 'active',
+			'scope'         => 'single',
+			'source'        => 'wordpress_red_corporativa',
 		)
 	);
 
@@ -366,10 +379,11 @@ function assistec_sync_taller_inactivo( $taller_user_id ) {
 			'email'        => $user->user_email,
 			'first_name'   => $user->first_name,
 			'last_name'    => $user->last_name,
-			'parent_email' => $padre->user_email,
-			'status'       => 'inactive',
-			'scope'        => 'single',
-			'source'       => 'wordpress_red_corporativa',
+			'parent_email'  => $padre->user_email,
+			'parent_nombre' => assistec_nombre_red_plataforma( $padre ),
+			'status'        => 'inactive',
+			'scope'         => 'single',
+			'source'        => 'wordpress_red_corporativa',
 		)
 	);
 
@@ -395,11 +409,15 @@ function assistec_sync_red( $red_user_id ) {
 	// Solo Activa abre acceso en plataforma; sin estado o Inactiva → Inactivo.
 	$activar = ( 'activa' === $estado );
 
+	$nombre_red = assistec_nombre_red_plataforma( $red );
+
 	$respuesta = assistec_llamar_api_corporativa(
 		array(
 			'email'        => $red->user_email,
 			'first_name'   => $red->first_name,
 			'last_name'    => $red->last_name,
+			'nombre'       => $nombre_red,
+			'display_name' => $nombre_red,
 			'parent_email' => $red->user_email,
 			'status'       => $activar ? 'active' : 'inactive',
 			'scope'        => 'red',

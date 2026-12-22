@@ -43,6 +43,7 @@ if (empty($datos) || empty($datos['status'])) {
 
 $email         = isset($datos['email']) ? filter_var(trim($datos['email']), FILTER_SANITIZE_EMAIL) : '';
 $parent_email  = isset($datos['parent_email']) ? filter_var(trim($datos['parent_email']), FILTER_SANITIZE_EMAIL) : '';
+$parent_nombre = isset($datos['parent_nombre']) ? htmlspecialchars(strip_tags(trim((string) $datos['parent_nombre'])), ENT_QUOTES, 'UTF-8') : '';
 $nombre        = htmlspecialchars(strip_tags(trim(($datos['first_name'] ?? '') . ' ' . ($datos['last_name'] ?? ''))), ENT_QUOTES, 'UTF-8');
 $display_name  = isset($datos['display_name']) ? htmlspecialchars(strip_tags(trim((string) $datos['display_name'])), ENT_QUOTES, 'UTF-8') : '';
 if ($display_name === '' && isset($datos['nombre'])) {
@@ -450,7 +451,8 @@ if ($parent_email === '') {
 $id_red = assistec_corporate_resolver_red($parent_email);
 if ($id_red <= 0) {
     // Crear la Red automáticamente a partir del email padre
-    $resultado_red = assistec_corporate_ensure_red($parent_email, $parent_email, true);
+    $nombre_red_alta = $parent_nombre !== '' ? $parent_nombre : $parent_email;
+    $resultado_red = assistec_corporate_ensure_red($parent_email, $nombre_red_alta, true);
     if (!empty($resultado_red['error']) || empty($resultado_red['id_red'])) {
         http_response_code(400);
         echo json_encode(array(
@@ -461,6 +463,9 @@ if ($id_red <= 0) {
         exit;
     }
     $id_red = (int) $resultado_red['id_red'];
+} elseif ($parent_nombre !== '') {
+    $parent_nombre_sql = addslashes($parent_nombre);
+    query("UPDATE talleres SET ta_nombre='$parent_nombre_sql' WHERE ta_idtaller='$id_red' AND ta_idtipo='2'");
 }
 
 if ($estado === 'active') {

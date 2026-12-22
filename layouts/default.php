@@ -19,6 +19,17 @@
 $img_logo=isset($_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']) && $_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']!='' && file_exists(_PATH_.'imagenes/talleres/logotipos/'.$_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo'])?_RAIZ_.'imagenes/talleres/logotipos/'.$_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']:_RAIZ_.'imagenes/assistec.png';
 $img_logo_w=isset($_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']) && $_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']!='' && file_exists(_PATH_.'imagenes/talleres/logotipos/'.$_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo'])?_RAIZ_.'imagenes/talleres/logotipos/'.$_SESSION['datos_'._ID_PAG_]['datos_user']['logotipo']:_RAIZ_.'imagenes/assistec_wh.png';
 $nick_usuario = dame_dato_usuario('us_nick');
+$nombre_red_taller = '';
+if (
+    isset($_SESSION['datos_'._ID_PAG_]['datos_user']['rango'])
+    && (int) $_SESSION['datos_'._ID_PAG_]['datos_user']['rango'] === 3
+    && !empty($_SESSION['datos_'._ID_PAG_]['datos_user']['idred'])
+) {
+    $idred_taller = (int) $_SESSION['datos_'._ID_PAG_]['datos_user']['idred'];
+    if ($idred_taller > 0) {
+        $nombre_red_taller = trim((string) dato_taller('ta_nombre', $idred_taller));
+    }
+}
 //var_dump($_SESSION['datos_'._ID_PAG_]['datos_user']);exit();
 $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
 ?>
@@ -62,6 +73,10 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
                                 <option value="<?=$red_taller->ta_idtaller?>"<?=$red_taller->ta_idtaller==$_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']?' selected="selected"':''?>><?=u8d_($red_taller->ta_nombre)?></option>
                             <?php }?>
                         </select>
+                    </div>
+                    <?php } elseif ($nombre_red_taller !== '') { ?>
+                    <div class="mb-3" style="min-width:0;max-width:100%">
+                        <p class="app-sidebar-activos">Red de talleres: <?=htmlspecialchars(u8d_($nombre_red_taller), ENT_QUOTES, 'UTF-8')?></p>
                     </div>
                     <?php }?>
                     <ul>
@@ -230,6 +245,9 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
                                             : dato_taller('ta_nombre', $_SESSION['datos_'._ID_PAG_]['datos_user']['idtaller']);
                                         ?>
                                         <h6 class="mb-0"><?=u8d_($etiqueta_usuario)?></h6>
+                                        <?php if ($nombre_red_taller !== '') { ?>
+                                        <p class="mb-0 mt-1 fz-13px">Red de talleres: <?=htmlspecialchars(u8d_($nombre_red_taller), ENT_QUOTES, 'UTF-8')?></p>
+                                        <?php } ?>
                                     </div>
                                 </div>
                                 <div class="dropdown-body py-1">
