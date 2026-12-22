@@ -547,7 +547,7 @@ function assistec_columna_usuarios_red( $output, $column_name, $user_id ) {
 				return assistec_columna_usuario_vacia( 'Sin red' );
 			}
 			$enlace = get_edit_user_link( $padre_id );
-			$nombre = esc_html( $padre->display_name );
+			$nombre = esc_html( $padre->user_login );
 			return $enlace ? '<a href="' . esc_url( $enlace ) . '">' . $nombre . '</a>' : $nombre;
 		}
 		if ( $ctx['es_red'] ) {
