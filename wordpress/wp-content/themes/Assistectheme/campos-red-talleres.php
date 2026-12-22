@@ -450,8 +450,9 @@ function assistec_estilo_columnas_usuarios_red() {
 		return;
 	}
 	echo '<style id="assistec-columnas-usuarios">
+		.users-php table.wp-list-table .column-name { width: auto; }
 		.column-assistec_red { width: 16%; }
-		.column-assistec_estado { width: 8%; }
+		.column-assistec_estado { width: 12%; }
 		.assistec-user-pill {
 			display: inline-block;
 			padding: 1px 8px;
@@ -476,12 +477,12 @@ function assistec_columnas_usuarios_red( $columns ) {
 		$nuevas[ $clave ] = $etiqueta;
 		if ( 'role' === $clave ) {
 			$nuevas['assistec_red']    = 'Red de talleres';
-			$nuevas['assistec_estado'] = 'Estado';
+			$nuevas['assistec_estado'] = 'Estado en la red';
 		}
 	}
 	if ( ! isset( $nuevas['assistec_red'] ) ) {
 		$nuevas['assistec_red']    = 'Red de talleres';
-		$nuevas['assistec_estado'] = 'Estado';
+		$nuevas['assistec_estado'] = 'Estado en la red';
 	}
 	return $nuevas;
 }
