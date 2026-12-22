@@ -1,6 +1,7 @@
 <?php
 /**
  * Recibe la facturación WooCommerce de un socio Club y la guarda en usuarios_facturacion.
+ * También copia CP, provincia, localidad y dirección a talleres, para el filtro de Listados.
  * WordPress es la fuente de verdad. Redes y talleres corporativos no se actualizan.
  */
 $clave_secreta = _SHARED_SECRET_;
@@ -186,6 +187,29 @@ if (!$fac) {
 		exit;
 	}
 	$mensaje = 'Facturación Club actualizada';
+}
+
+$set_ubicacion = array();
+if ($direccion !== '') {
+	$set_ubicacion[] = "ta_direccion='$direccion_sql'";
+}
+if ($cp !== '') {
+	$set_ubicacion[] = "ta_cp='$cp_sql'";
+}
+if ($localidad !== '') {
+	$set_ubicacion[] = "ta_localidad='$localidad_sql'";
+}
+if ($provincia !== '') {
+	$set_ubicacion[] = "ta_provincia='$provincia_sql'";
+}
+if (count($set_ubicacion) > 0) {
+	$ok_taller = query("UPDATE talleres SET " . implode(', ', $set_ubicacion) . " WHERE ta_idtaller='$id_taller' AND ta_idtipo='1' AND ta_idparent='0'");
+	if (!$ok_taller) {
+		http_response_code(500);
+		echo json_encode(array('error' => 'Facturación guardada, pero no se pudo actualizar la ubicación del taller Club'));
+		__log_error('Facturación Club: fallo UPDATE talleres para ' . $email . ' taller ' . $id_taller, 0, 'integracion-facturacion-club');
+		exit;
+	}
 }
 
 __log_error($mensaje . ': ' . $email . ' taller ' . $id_taller . ' dir ' . $id_dir, 0, 'integracion-facturacion-club');
