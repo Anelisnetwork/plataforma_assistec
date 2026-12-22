@@ -2,7 +2,7 @@
 /**
  * Importación masiva de talleres (CSV) desde el admin de WordPress.
  * Silencia los correos estándar de alta; envía el correo de acceso Assistec
- * en altas importadas y en altas manuales de talleres de red.
+ * en altas importadas y, tras guardar, en altas manuales de talleres de red.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -271,7 +271,7 @@ function assistec_enviar_correo_acceso_taller( $user_id ) {
 	$cuerpo .= '.</p>';
 	$cuerpo .= '<p>Para entrar, establece tu contraseña con este enlace:</p>';
 	$cuerpo .= '<p><a href="' . esc_url( $reset_url ) . '">' . esc_html( $reset_url ) . '</a></p>';
-	$cuerpo .= '<p>Tu usuario es: <strong>' . esc_html( $user->user_login ) . '</strong></p>';
+	$cuerpo .= '<p>Tu usuario es: <strong>' . esc_html( $user->user_email ) . '</strong></p>';
 	$cuerpo .= '<p>Después podrás iniciar sesión en:<br /><a href="' . esc_url( $login_url ) . '">' . esc_html( $login_url ) . '</a></p>';
 	$cuerpo .= '<p>Si el enlace caduca, entra en la página de inicio de sesión y usa «Olvidé mi contraseña».</p>';
 	$cuerpo .= '<p>Un saludo,<br />Assistec</p>';
@@ -343,7 +343,6 @@ add_action( 'user_register', 'assistec_marcar_correo_acceso_pendiente_alta_manua
  */
 function assistec_alta_manual_taller_creado( $user_id ) {
 	assistec_marcar_correo_acceso_pendiente_alta_manual( $user_id );
-	assistec_intentar_enviar_correo_acceso_alta_manual( $user_id );
 }
 add_action( 'edit_user_created_user', 'assistec_alta_manual_taller_creado', 20 );
 
@@ -395,27 +394,32 @@ function assistec_intentar_enviar_correo_acceso_alta_manual( $user_id ) {
 }
 
 /**
- * Tras guardar ACF del usuario (ID Padre y estado ya disponibles).
- *
- * @param mixed $post_id ID ACF, p. ej. user_123.
+ * Envía el correo pendiente después de redirigir el guardado.
+ * Así user-edit.php no espera a wp_mail ni a Ultimate Member.
  */
-function assistec_acf_enviar_correo_acceso_alta_manual( $post_id ) {
-	if ( ! is_string( $post_id ) || 0 !== strpos( $post_id, 'user_' ) ) {
+function assistec_enviar_correo_acceso_pendiente_tras_guardar() {
+	if ( ! is_admin() || ! current_user_can( 'edit_users' ) ) {
 		return;
 	}
-	assistec_intentar_enviar_correo_acceso_alta_manual( absint( substr( $post_id, 5 ) ) );
-}
-add_action( 'acf/save_post', 'assistec_acf_enviar_correo_acceso_alta_manual', 30 );
+	if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) ) {
+		return;
+	}
 
-/**
- * Si la red se asigna en un guardado posterior, envía el correo pendiente.
- *
- * @param int $user_id Usuario.
- */
-function assistec_profile_update_correo_acceso_alta_manual( $user_id ) {
+	global $pagenow;
+	$user_id = 0;
+	if ( 'user-edit.php' === $pagenow && ! empty( $_GET['user_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$user_id = absint( $_GET['user_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	} elseif ( 'users.php' === $pagenow && ! empty( $_GET['update'] ) && 'add' === $_GET['update'] && ! empty( $_GET['id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$user_id = absint( $_GET['id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	if ( ! $user_id ) {
+		return;
+	}
+
 	assistec_intentar_enviar_correo_acceso_alta_manual( $user_id );
 }
-add_action( 'profile_update', 'assistec_profile_update_correo_acceso_alta_manual', 40 );
+add_action( 'admin_init', 'assistec_enviar_correo_acceso_pendiente_tras_guardar', 20 );
 
 /* -------------------------------------------------------------------------
  * Log de archivo: switch persistente + rutas
@@ -1215,16 +1219,18 @@ function assistec_parsear_csv_talleres( $path ) {
 	}
 
 	$delimiter = ( substr_count( $raw, ';' ) >= substr_count( $raw, ',' ) ) ? ';' : ',';
-	$lines     = preg_split( '/\r\n|\n|\r/', $raw );
-	$lines     = array_values( array_filter( $lines, static function ( $l ) {
-		return trim( $l ) !== '';
-	} ) );
+	$handle    = fopen( 'php://temp', 'r+' );
+	if ( false === $handle ) {
+		return new WP_Error( 'assistec_csv_tmp', 'No se pudo leer el CSV.' );
+	}
+	fwrite( $handle, $raw );
+	rewind( $handle );
 
-	if ( count( $lines ) < 2 ) {
+	$header = fgetcsv( $handle, 0, $delimiter );
+	if ( ! is_array( $header ) ) {
+		fclose( $handle );
 		return new WP_Error( 'assistec_csv_cabecera', 'El CSV debe tener cabecera y al menos una fila de datos.' );
 	}
-
-	$header = str_getcsv( array_shift( $lines ), $delimiter );
 	$header = array_map( static function ( $h ) {
 		return strtolower( trim( (string) $h ) );
 	}, $header );
@@ -1241,6 +1247,7 @@ function assistec_parsear_csv_talleres( $path ) {
 		}
 	}
 	if ( $desconocidas ) {
+		fclose( $handle );
 		return new WP_Error(
 			'assistec_csv_columnas',
 			'Columnas no reconocidas en la cabecera: ' . implode( ', ', $desconocidas ) . '. Usa la plantilla (permitidas: ' . implode( ', ', $permitidas ) . ').'
@@ -1257,6 +1264,7 @@ function assistec_parsear_csv_talleres( $path ) {
 
 	foreach ( ASSISTEC_CSV_TALLER_REQUIRED as $col ) {
 		if ( ! isset( $map[ $col ] ) ) {
+			fclose( $handle );
 			return new WP_Error(
 				'assistec_csv_obligatoria',
 				sprintf( 'Falta la columna obligatoria «%s» en la cabecera (debe coincidir exactamente con la plantilla).', $col )
@@ -1266,16 +1274,32 @@ function assistec_parsear_csv_talleres( $path ) {
 
 	$filas = array();
 	$linea = 1; // cabecera
-	foreach ( $lines as $line ) {
+	while ( ( $cols = fgetcsv( $handle, 0, $delimiter ) ) !== false ) {
 		$linea++;
-		$cols = str_getcsv( $line, $delimiter );
-		$fila = assistec_csv_taller_fila_vacia();
+		if ( ! is_array( $cols ) ) {
+			continue;
+		}
+		$vacía = true;
+		foreach ( $cols as $col ) {
+			if ( '' !== trim( (string) $col ) ) {
+				$vacía = false;
+				break;
+			}
+		}
+		if ( $vacía ) {
+			continue;
+		}
+
+		$fila          = assistec_csv_taller_fila_vacia();
 		$fila['linea'] = $linea;
 		foreach ( ASSISTEC_CSV_TALLER_HEADER_MAP as $col_csv => $clave_interna ) {
 			if ( ! isset( $map[ $col_csv ] ) ) {
 				continue;
 			}
 			$valor = trim( (string) ( $cols[ $map[ $col_csv ] ] ?? '' ) );
+			if ( 'email' === $clave_interna ) {
+				$valor = assistec_csv_limpiar_email( $valor );
+			}
 			if ( 'estado' === $clave_interna ) {
 				$valor = assistec_csv_normalizar_estado_taller( $valor );
 			}
@@ -1283,8 +1307,26 @@ function assistec_parsear_csv_talleres( $path ) {
 		}
 		$filas[] = $fila;
 	}
+	fclose( $handle );
+
+	if ( ! $filas ) {
+		return new WP_Error( 'assistec_csv_cabecera', 'El CSV debe tener cabecera y al menos una fila de datos.' );
+	}
 
 	return $filas;
+}
+
+/**
+ * Limpia el email de comillas, BOM y saltos de línea de Excel.
+ *
+ * @param string $valor Valor crudo.
+ * @return string
+ */
+function assistec_csv_limpiar_email( $valor ) {
+	$valor = trim( (string) $valor );
+	$valor = trim( $valor, "\"'" );
+	$valor = preg_replace( '/\s+/', '', $valor );
+	return is_string( $valor ) ? $valor : '';
 }
 
 /**
