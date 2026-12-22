@@ -7,7 +7,7 @@ require_once get_stylesheet_directory() . '/integracion-red-corporativa.php';
 require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
 // Super-Admin plataforma: rol, menú y SSO /wpsl/
 require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
-// Importación masiva de talleres CSV + correo de acceso Assistec
+// Importación masiva de talleres CSV + correo de acceso Assistec (importación y alta manual)
 require_once get_stylesheet_directory() . '/importacion-talleres-csv.php';
 
 // BEGIN ENQUEUE PARENT ACTION

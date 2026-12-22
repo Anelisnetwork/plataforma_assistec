@@ -1,14 +1,17 @@
 <?php
 /**
  * Importación masiva de talleres (CSV) desde el admin de WordPress.
- * Silencia los correos estándar de alta; envía el correo de acceso Assistec.
+ * Silencia los correos estándar de alta; envía el correo de acceso Assistec
+ * en altas importadas y en altas manuales de talleres de red.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASSISTEC_META_TALLER_IMPORTADO = '_assistec_taller_importado';
+const ASSISTEC_META_TALLER_IMPORTADO           = '_assistec_taller_importado';
+const ASSISTEC_META_CORREO_ACCESO_PENDIENTE    = '_assistec_correo_acceso_pendiente';
+const ASSISTEC_META_CORREO_ACCESO_ENVIADO      = '_assistec_correo_acceso_enviado';
 /** Option WP: switch persistente de log en archivo (0/1). */
 const ASSISTEC_OPTION_LOG_ARCHIVO    = 'assistec_import_talleres_log_archivo';
 /** Cabecera CSV de estado (incluye leyenda 1/0). */
@@ -83,7 +86,10 @@ function assistec_debe_silenciar_alta_usuario( $user_id = 0 ) {
 	if ( assistec_importando_talleres() ) {
 		return true;
 	}
-	return assistec_usuario_es_taller_importado( $user_id );
+	if ( assistec_usuario_es_taller_importado( $user_id ) ) {
+		return true;
+	}
+	return $user_id && function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_taller' );
 }
 
 /* -------------------------------------------------------------------------
@@ -156,11 +162,12 @@ function assistec_silenciar_um_alta( $disabled, $email, $template, $args ) {
 		return true;
 	}
 
-	if ( $user_id && assistec_usuario_es_taller_importado( $user_id ) && in_array( (string) $template, $plantillas_alta, true ) ) {
+	$es_taller = $user_id && function_exists( 'assistec_usuario_tiene_rol' ) && assistec_usuario_tiene_rol( $user_id, 'um_taller' );
+	if ( ( assistec_usuario_es_taller_importado( $user_id ) || $es_taller ) && in_array( (string) $template, $plantillas_alta, true ) ) {
 		return true;
 	}
 
-	if ( $user_id && assistec_usuario_es_taller_importado( $user_id ) && '' === (string) $template ) {
+	if ( ( assistec_usuario_es_taller_importado( $user_id ) || $es_taller ) && '' === (string) $template ) {
 		return true;
 	}
 
@@ -168,7 +175,7 @@ function assistec_silenciar_um_alta( $disabled, $email, $template, $args ) {
 }
 
 /* -------------------------------------------------------------------------
- * Correo de acceso Assistec (alta importada)
+ * Correo de acceso Assistec (alta importada y alta manual)
  * ---------------------------------------------------------------------- */
 
 /**
@@ -280,8 +287,135 @@ function assistec_enviar_correo_acceso_taller( $user_id ) {
 		return new WP_Error( 'assistec_mail_send', 'No se pudo enviar el correo de acceso.' );
 	}
 
+	assistec_marcar_correo_acceso_enviado( $user_id );
+
 	return true;
 }
+
+/**
+ * Marca el correo de acceso como enviado y quita el pendiente.
+ *
+ * @param int $user_id Usuario taller.
+ */
+function assistec_marcar_correo_acceso_enviado( $user_id ) {
+	$user_id = absint( $user_id );
+	if ( ! $user_id ) {
+		return;
+	}
+	update_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_ENVIADO, '1' );
+	delete_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_PENDIENTE );
+}
+
+/**
+ * ¿Este taller ya recibió el correo de acceso?
+ *
+ * @param int $user_id Usuario taller.
+ * @return bool
+ */
+function assistec_correo_acceso_ya_enviado( $user_id ) {
+	return (string) get_user_meta( absint( $user_id ), ASSISTEC_META_CORREO_ACCESO_ENVIADO, true ) === '1';
+}
+
+/**
+ * Deja pendiente el correo de acceso de un taller creado a mano.
+ *
+ * @param int $user_id Usuario recién creado.
+ */
+function assistec_marcar_correo_acceso_pendiente_alta_manual( $user_id ) {
+	$user_id = absint( $user_id );
+	if ( ! $user_id || assistec_importando_talleres() ) {
+		return;
+	}
+	if ( assistec_usuario_es_taller_importado( $user_id ) || assistec_correo_acceso_ya_enviado( $user_id ) ) {
+		return;
+	}
+	if ( ! function_exists( 'assistec_usuario_tiene_rol' ) || ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		return;
+	}
+	update_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_PENDIENTE, '1' );
+}
+add_action( 'user_register', 'assistec_marcar_correo_acceso_pendiente_alta_manual', 5 );
+
+/**
+ * Tras crear el usuario en el admin, el rol Taller ya está asignado.
+ *
+ * @param int $user_id Usuario creado.
+ */
+function assistec_alta_manual_taller_creado( $user_id ) {
+	assistec_marcar_correo_acceso_pendiente_alta_manual( $user_id );
+	assistec_intentar_enviar_correo_acceso_alta_manual( $user_id );
+}
+add_action( 'edit_user_created_user', 'assistec_alta_manual_taller_creado', 20 );
+
+/**
+ * Envía el correo de acceso cuando el alta manual ya tiene red y estado.
+ *
+ * @param int $user_id Usuario taller.
+ */
+function assistec_intentar_enviar_correo_acceso_alta_manual( $user_id ) {
+	$user_id = absint( $user_id );
+	if ( ! $user_id || assistec_importando_talleres() ) {
+		return;
+	}
+	if ( (string) get_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_PENDIENTE, true ) !== '1' ) {
+		return;
+	}
+	if ( assistec_correo_acceso_ya_enviado( $user_id ) ) {
+		delete_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_PENDIENTE );
+		return;
+	}
+	if ( ! function_exists( 'assistec_usuario_tiene_rol' ) || ! assistec_usuario_tiene_rol( $user_id, 'um_taller' ) ) {
+		return;
+	}
+
+	$padre_id = function_exists( 'assistec_id_padre_taller' ) ? assistec_id_padre_taller( $user_id ) : 0;
+	if ( ! $padre_id || ! assistec_usuario_tiene_rol( $padre_id, 'um_red-de-talleres' ) ) {
+		return;
+	}
+
+	if ( function_exists( 'assistec_estado_taller' ) && 'activa' !== assistec_estado_taller( $user_id ) ) {
+		delete_user_meta( $user_id, ASSISTEC_META_CORREO_ACCESO_PENDIENTE );
+		return;
+	}
+
+	$envio = assistec_enviar_correo_acceso_taller( $user_id );
+	if ( is_wp_error( $envio ) ) {
+		if ( function_exists( 'assistec_log_corporativo' ) ) {
+			assistec_log_corporativo(
+				sprintf( 'Correo de acceso no enviado al taller manual %d: %s', $user_id, $envio->get_error_message() ),
+				'error'
+			);
+		}
+		return;
+	}
+
+	if ( function_exists( 'assistec_log_corporativo' ) ) {
+		assistec_log_corporativo( sprintf( 'Correo de acceso enviado al taller manual %d.', $user_id ) );
+	}
+}
+
+/**
+ * Tras guardar ACF del usuario (ID Padre y estado ya disponibles).
+ *
+ * @param mixed $post_id ID ACF, p. ej. user_123.
+ */
+function assistec_acf_enviar_correo_acceso_alta_manual( $post_id ) {
+	if ( ! is_string( $post_id ) || 0 !== strpos( $post_id, 'user_' ) ) {
+		return;
+	}
+	assistec_intentar_enviar_correo_acceso_alta_manual( absint( substr( $post_id, 5 ) ) );
+}
+add_action( 'acf/save_post', 'assistec_acf_enviar_correo_acceso_alta_manual', 30 );
+
+/**
+ * Si la red se asigna en un guardado posterior, envía el correo pendiente.
+ *
+ * @param int $user_id Usuario.
+ */
+function assistec_profile_update_correo_acceso_alta_manual( $user_id ) {
+	assistec_intentar_enviar_correo_acceso_alta_manual( $user_id );
+}
+add_action( 'profile_update', 'assistec_profile_update_correo_acceso_alta_manual', 40 );
 
 /* -------------------------------------------------------------------------
  * Log de archivo: switch persistente + rutas
@@ -1451,6 +1585,7 @@ function assistec_importar_talleres_desde_filas( $red_id, array $filas, $dry_run
 					$msg .= ' Correo de acceso enviado.';
 				}
 			} else {
+				delete_user_meta( (int) $creado, ASSISTEC_META_CORREO_ACCESO_PENDIENTE );
 				$msg .= ' Sin correo de acceso (taller inactivo).';
 			}
 			assistec_import_log_linea( $result, sprintf( 'Fila %d OK alta %s user_id=%d: %s', $fila['linea'], $fila['email'], (int) $creado, $msg ) );
