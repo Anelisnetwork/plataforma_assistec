@@ -10,7 +10,7 @@
  */
 
 /** ID de usuario WordPress de la Red de talleres. Confirmar en producción. */
-const ASSISTEC_CRON_CORREO_RED_ID = 2032;
+const ASSISTEC_CRON_CORREO_RED_ID = 2186;
 
 /** Clave de la URL de Plesk. No compartir. */
 const ASSISTEC_CRON_CORREO_CLAVE = 'assistec-correo-acceso-7f3c9e2a1b84d6f0';
