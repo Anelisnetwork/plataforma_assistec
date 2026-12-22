@@ -8,9 +8,9 @@
         <meta http-equiv="refresh" content="0;url=<?=_RAIZ_?>salir.php?error=noscript">
     </noscript>
     <!-- global style sheet for all pages -->
-    <link id="bootstrap-css" rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/css/bootstrap.css">
-    <link rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css">
-    <link rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/css/conca.css">
+    <link id="bootstrap-css" rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/css/bootstrap.css?v=<?=time()?>">
+    <link rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css?v=<?=time()?>">
+    <link rel="stylesheet" type="text/css" href="<?=_RAIZ_?>theme/assets/css/conca.css?v=<?=time()?>">
 
     <?php include 'includes/metas.php';?>
     <?php include 'includes/recursos.php';?>
@@ -343,14 +343,14 @@ $nombreModulo = nom_modulo($m) === 'Inicio' ? 'Dashboard' : nom_modulo($m)
 <script src="https://kit.fontawesome.com/32bd572711.js" crossorigin="anonymous"></script>
 
 <!-- global js scripts for all pages -->
-<script src="<?=_RAIZ_?>theme/assets/vendor/libs/jquery/jquery.js"></script>
-<script src="<?=_RAIZ_?>js/jquery-ui-1.11.4.custom/jquery-ui.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/alertify/alertify.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>theme/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
-<script src="<?=_RAIZ_?>theme/assets/js/bootstrap.js"></script>
+<script src="<?=_RAIZ_?>theme/assets/vendor/libs/jquery/jquery.js?v=<?=time()?>"></script>
+<script src="<?=_RAIZ_?>js/jquery-ui-1.11.4.custom/jquery-ui.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/alertify/alertify.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>theme/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js?v=<?=time()?>"></script>
+<script src="<?=_RAIZ_?>theme/assets/js/bootstrap.js?v=<?=time()?>"></script>
 
 <!-- app js -->
-<script src="<?=_RAIZ_?>theme/assets/js/conca-sidebar.js"></script>
+<script src="<?=_RAIZ_?>theme/assets/js/conca-sidebar.js?v=<?=time()?>"></script>
 <script src="<?=_RAIZ_?>theme/assets/js/conca.js?v=<?=time()?>"></script>
 
 <script src="<?=_RAIZ_?>js/funciones.js?v=<?=time()?>" type="text/javascript"></script>

@@ -1,11 +1,11 @@
-<script src="<?=_RAIZ_?>js/jquery-1.11.2.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/jquery-ui-1.11.4.custom/jquery-ui.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/fancybox/jquery.fancybox.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/alertify/alertify.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/perfect-scrollbar.jquery.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/waypoint.js" type="text/javascript"></script>
-<script src="<?=_RAIZ_?>js/jquery.countTo.js" type="text/javascript"></script>
-<script type="text/javascript" src="<?=_RAIZ_?>js/nicEdit/nicEdit.js"></script>
+<script src="<?=_RAIZ_?>js/jquery-1.11.2.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/jquery-ui-1.11.4.custom/jquery-ui.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/fancybox/jquery.fancybox.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/alertify/alertify.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/perfect-scrollbar.jquery.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/waypoint.js?v=<?=time()?>" type="text/javascript"></script>
+<script src="<?=_RAIZ_?>js/jquery.countTo.js?v=<?=time()?>" type="text/javascript"></script>
+<script type="text/javascript" src="<?=_RAIZ_?>js/nicEdit/nicEdit.js?v=<?=time()?>"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="<?=_RAIZ_?>js/funciones.js?v=<?=time()?>" type="text/javascript"></script>
 <script src="<?= _RAIZ_ ?>vendor/twbs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
