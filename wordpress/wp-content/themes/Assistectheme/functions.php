@@ -13,6 +13,8 @@ require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
 require_once get_stylesheet_directory() . '/importacion-talleres-csv.php';
 // Lote por URL de correo de acceso para una Red (tarea Plesk, sin WP-Cron)
 require_once get_stylesheet_directory() . '/correo-acceso-cron.php';
+// Landing comercial del Club Re-Evolution
+require_once get_stylesheet_directory() . '/includes/club-re-evolution-landing.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
