@@ -228,7 +228,20 @@ body:has(.acl-landing) .entry-content,
 	position: relative;
 }
 
+.acl-hero-arc {
+	position: absolute;
+	top: 2%;
+	right: -4%;
+	width: 84%;
+	aspect-ratio: 1;
+	border: 36px solid #f28a2e;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
 .acl-hero-media img {
+	position: relative;
+	z-index: 1;
 	display: block;
 	width: 100%;
 	height: auto;
@@ -380,6 +393,15 @@ body:has(.acl-landing) .entry-content,
 
 	.acl-hero-media {
 		order: -1;
+		margin-bottom: 18px;
+		padding: 8px 0 28px;
+	}
+
+	.acl-hero-arc {
+		top: 0;
+		right: 6%;
+		width: 72%;
+		border-width: 22px;
 	}
 
 	.acl-title-accent {

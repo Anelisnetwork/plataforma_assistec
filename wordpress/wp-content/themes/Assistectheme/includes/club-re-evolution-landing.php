@@ -67,7 +67,8 @@ function assistec_club_landing_markup() {
 					<a class="acl-btn" href="<?php echo esc_url( $url_cta ); ?>">Suscribirme ahora <span aria-hidden="true">›</span></a>
 				</div>
 				<div class="acl-hero-media">
-					<img src="<?php echo esc_url( $img_port ); ?>" alt="Cuadro de mando del taller en un portátil" width="536" height="508">
+					<span class="acl-hero-arc" aria-hidden="true"></span>
+					<img src="<?php echo esc_url( $img_port ); ?>" alt="Cuadro de mando del taller en un portátil" width="624" height="480">
 				</div>
 			</div>
 		</section>
