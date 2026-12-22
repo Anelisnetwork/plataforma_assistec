@@ -9,6 +9,8 @@ require_once get_stylesheet_directory() . '/integracion-cuadro-de-mando.php';
 require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
 // Importación masiva de talleres CSV + correo de acceso Assistec (importación y alta manual)
 require_once get_stylesheet_directory() . '/importacion-talleres-csv.php';
+// Lote por URL de correo de acceso para una Red (tarea Plesk, sin WP-Cron)
+require_once get_stylesheet_directory() . '/correo-acceso-cron.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
