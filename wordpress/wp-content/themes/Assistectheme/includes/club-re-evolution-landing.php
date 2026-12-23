@@ -7,26 +7,94 @@ function assistec_club_landing_producto_id() {
 	return 71378;
 }
 
-function assistec_club_landing_url_suscripcion() {
-	$producto_id = assistec_club_landing_producto_id();
-	if ( function_exists( 'wc_get_checkout_url' ) ) {
-		return add_query_arg( 'add-to-cart', $producto_id, wc_get_checkout_url() );
+function assistec_club_landing_es_ficha_producto() {
+	return function_exists( 'is_product' ) && is_product() && (int) get_queried_object_id() === assistec_club_landing_producto_id();
+}
+
+function assistec_club_landing_producto() {
+	static $producto = false;
+	if ( false !== $producto ) {
+		return $producto;
 	}
-	return home_url( '/producto/suscripcion-club-re-evolution/' );
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		$producto = null;
+		return $producto;
+	}
+	$cargado  = wc_get_product( assistec_club_landing_producto_id() );
+	$producto = $cargado ? $cargado : null;
+	return $producto;
 }
 
 function assistec_club_landing_precio() {
-	$producto_id = assistec_club_landing_producto_id();
-	if ( function_exists( 'wc_get_product' ) ) {
-		$producto = wc_get_product( $producto_id );
-		if ( $producto ) {
-			$precio = $producto->get_price();
-			if ( $precio !== '' && $precio !== null ) {
-				return wc_format_decimal( $precio, 0 );
+	$producto = assistec_club_landing_producto();
+	if ( $producto ) {
+		$precio = $producto->get_price();
+		if ( $precio !== '' && $precio !== null ) {
+			$decimales = function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2;
+			$decimal   = wc_format_decimal( $precio, $decimales );
+			if ( (float) $decimal === (float) (int) $decimal ) {
+				return (string) (int) $decimal;
 			}
+			return wc_format_localized_price( $decimal );
 		}
 	}
 	return '19';
+}
+
+function assistec_club_landing_periodo() {
+	$producto  = assistec_club_landing_producto();
+	$periodo   = 'month';
+	$intervalo = 1;
+	if ( $producto && class_exists( 'WC_Subscriptions_Product' ) && WC_Subscriptions_Product::is_subscription( $producto ) ) {
+		$periodo   = WC_Subscriptions_Product::get_period( $producto );
+		$intervalo = max( 1, (int) WC_Subscriptions_Product::get_interval( $producto ) );
+	}
+	$etiquetas = array(
+		'day'   => 'día',
+		'week'  => 'semana',
+		'month' => 'mes',
+		'year'  => 'año',
+	);
+	$etiqueta = isset( $etiquetas[ $periodo ] ) ? $etiquetas[ $periodo ] : 'mes';
+	if ( $intervalo > 1 ) {
+		return '€ / ' . $intervalo . ' ' . $etiqueta . 's';
+	}
+	return '€/' . $etiqueta;
+}
+
+function assistec_club_landing_usuario_ya_tiene_acceso() {
+	return is_user_logged_in() && function_exists( 'assistec_usuario_tiene_acceso_club' ) && assistec_usuario_tiene_acceso_club( get_current_user_id() );
+}
+
+function assistec_club_landing_se_puede_comprar() {
+	$producto = assistec_club_landing_producto();
+	if ( ! $producto ) {
+		return false;
+	}
+	return $producto->is_purchasable() && $producto->is_in_stock();
+}
+
+function assistec_club_landing_boton( $texto, $clase ) {
+	if ( assistec_club_landing_usuario_ya_tiene_acceso() ) {
+		echo '<a class="' . esc_attr( $clase ) . '" href="' . esc_url( home_url( '/club-re-evolution/' ) ) . '">Ir al Club <span aria-hidden="true">›</span></a>';
+		return;
+	}
+
+	if ( ! assistec_club_landing_se_puede_comprar() ) {
+		echo '<p class="acl-proximamente">Disponible próximamente</p>';
+		return;
+	}
+
+	$producto = assistec_club_landing_producto();
+	if ( ! $producto ) {
+		return;
+	}
+
+	$accion = apply_filters( 'woocommerce_add_to_cart_form_action', $producto->get_permalink() );
+	echo '<form class="cart" method="post" enctype="multipart/form-data" action="' . esc_url( $accion ) . '">';
+	echo '<input type="hidden" name="quantity" value="1">';
+	echo '<button type="submit" name="add-to-cart" value="' . esc_attr( (string) $producto->get_id() ) . '" class="' . esc_attr( $clase ) . ' single_add_to_cart_button">' . esc_html( $texto ) . ' <span aria-hidden="true">›</span></button>';
+	echo '</form>';
 }
 
 function assistec_club_landing_img( $archivo ) {
@@ -40,8 +108,8 @@ function assistec_club_landing_img( $archivo ) {
 }
 
 function assistec_club_landing_markup() {
-	$url_cta   = assistec_club_landing_url_suscripcion();
 	$precio    = assistec_club_landing_precio();
+	$periodo   = assistec_club_landing_periodo();
 	$img_port  = assistec_club_landing_img( 'laptop-cuadro-mando.jpg' );
 	$img_cta   = assistec_club_landing_img( 'cta-taller.jpg' );
 	?>
@@ -50,7 +118,7 @@ function assistec_club_landing_markup() {
 			<div class="acl-wrap acl-hero-grid">
 				<div class="acl-hero-copy">
 					<p class="acl-kicker">Expertos en el sector del taller</p>
-					<span class="acl-kicker-line" aria-hidden="true" style="display:block;width:42px;height:3px;margin:0 0 10px;background:#EB7F29;"></span>
+					<span class="acl-kicker-line" aria-hidden="true"></span>
 					<h1 class="acl-title">
 						<span>Club</span>
 						<span class="acl-title-accent">Re-Evolution</span>
@@ -61,7 +129,7 @@ function assistec_club_landing_markup() {
 						<p class="acl-price">
 							<strong><?php echo esc_html( $precio ); ?></strong>
 							<span class="acl-price-unit">
-								<span>€/mes</span>
+								<span><?php echo esc_html( $periodo ); ?></span>
 								<span>IVA incluido</span>
 							</span>
 						</p>
@@ -70,7 +138,7 @@ function assistec_club_landing_markup() {
 							<span>Acceso inmediato</span>
 						</p>
 					</div>
-					<a class="acl-btn" href="<?php echo esc_url( $url_cta ); ?>">Suscribirme ahora <span aria-hidden="true">›</span></a>
+					<?php assistec_club_landing_boton( 'Suscribirme ahora', 'acl-btn' ); ?>
 				</div>
 				<div class="acl-hero-media">
 					<img src="<?php echo esc_url( $img_port ); ?>" alt="Cuadro de mando del taller en un portátil" width="1024" height="682">
@@ -153,29 +221,15 @@ function assistec_club_landing_markup() {
 			<div class="acl-wrap acl-cierre-copy">
 				<h2>Únete al Club Re-Evolution</h2>
 				<p>Más control. Mejores decisiones. Mayor rentabilidad para tu taller.</p>
-				<a class="acl-btn acl-btn-light" href="<?php echo esc_url( $url_cta ); ?>">Quiero suscribirme <span aria-hidden="true">›</span></a>
+				<?php assistec_club_landing_boton( 'Quiero suscribirme', 'acl-btn acl-btn-light' ); ?>
 			</div>
 		</section>
 	</div>
 	<?php
 }
 
-function assistec_club_landing_shortcode() {
-	ob_start();
-	assistec_club_landing_markup();
-	return ob_get_clean();
-}
-add_shortcode( 'club_re_evolution_landing', 'assistec_club_landing_shortcode' );
-
 function assistec_club_landing_cargar_assets() {
-	$cargar = is_page_template( 'page-club-re-evolution.php' );
-	if ( ! $cargar && is_singular() ) {
-		$post = get_post();
-		if ( $post && has_shortcode( $post->post_content, 'club_re_evolution_landing' ) ) {
-			$cargar = true;
-		}
-	}
-	if ( ! $cargar ) {
+	if ( ! assistec_club_landing_es_ficha_producto() ) {
 		return;
 	}
 
@@ -195,3 +249,20 @@ function assistec_club_landing_cargar_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'assistec_club_landing_cargar_assets', 100 );
+
+function assistec_club_producto_template( $template ) {
+	if ( ! assistec_club_landing_es_ficha_producto() ) {
+		return $template;
+	}
+	$propia = get_stylesheet_directory() . '/single-product-club-re-evolution.php';
+	return file_exists( $propia ) ? $propia : $template;
+}
+add_filter( 'template_include', 'assistec_club_producto_template', 101 );
+
+function assistec_club_producto_body_class( $classes ) {
+	if ( assistec_club_landing_es_ficha_producto() ) {
+		$classes[] = 'acl-club-product';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'assistec_club_producto_body_class' );

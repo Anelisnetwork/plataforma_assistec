@@ -13,7 +13,7 @@ require_once get_stylesheet_directory() . '/integracion-admin-plataforma.php';
 require_once get_stylesheet_directory() . '/importacion-talleres-csv.php';
 // Lote por URL de correo de acceso para una Red (tarea Plesk, sin WP-Cron)
 require_once get_stylesheet_directory() . '/correo-acceso-cron.php';
-// Landing comercial del Club Re-Evolution
+// Ficha comercial del producto Club Re-Evolution
 require_once get_stylesheet_directory() . '/includes/club-re-evolution-landing.php';
 
 // BEGIN ENQUEUE PARENT ACTION
@@ -392,35 +392,6 @@ function assistec_forzar_completado_suscripciones( $order_id, $order ) {
     if ( $todas_virtuales ) {
         $order->update_status( 'completed', 'Autocompletado forzado por código para enviar a Holded.' );
     }
-}
-
-// 1. Mostrar la caja naranja si el producto específico está Agotado
-add_action( 'woocommerce_single_product_summary', 'assistec_caja_proximamente_agotado', 31 );
-function assistec_caja_proximamente_agotado() {
-    global $product;
-    
-    // ID de la suscripción
-    $productos_proximamente = array( 71378 ); 
-
-    // Verificamos si es el producto correcto Y si NO tiene stock ("Agotado")
-    if ( in_array( $product->get_id(), $productos_proximamente ) && ! $product->is_in_stock() ) {
-        echo '<div style="background-color: #ef7e1a; color: #ffffff; padding: 12px 20px; text-align: center; font-size: 1.1em; font-weight: bold; border-radius: 5px; margin: 20px 0;">
-                Disponible próximamente
-              </div>';
-    }
-}
-
-// 2. Ocultar el texto por defecto de "Agotado" para que no salgan los dos avisos
-add_filter( 'woocommerce_get_availability', 'assistec_ocultar_texto_agotado', 10, 2 );
-function assistec_ocultar_texto_agotado( $availability, $product ) {
-    // ID de la suscripción
-    $productos_proximamente = array( 71378 ); 
-
-    if ( in_array( $product->get_id(), $productos_proximamente ) && ! $product->is_in_stock() ) {
-        // Vaciamos el texto estándar de WooCommerce
-        $availability['availability'] = ''; 
-    }
-    return $availability;
 }
 
 add_filter( 'woocommerce_account_menu_items', 'assistec_personalizar_menu_mi_cuenta', 9999 );
