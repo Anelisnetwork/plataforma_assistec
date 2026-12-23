@@ -30,13 +30,19 @@ function assistec_club_landing_precio() {
 }
 
 function assistec_club_landing_img( $archivo ) {
-	return trailingslashit( get_stylesheet_directory_uri() ) . 'images/club-landing/' . ltrim( $archivo, '/' );
+	$archivo = ltrim( $archivo, '/' );
+	$ruta    = trailingslashit( get_stylesheet_directory() ) . 'images/club-landing/' . $archivo;
+	$url     = trailingslashit( get_stylesheet_directory_uri() ) . 'images/club-landing/' . $archivo;
+	if ( file_exists( $ruta ) ) {
+		$url = add_query_arg( 'v', (string) filemtime( $ruta ), $url );
+	}
+	return $url;
 }
 
 function assistec_club_landing_markup() {
 	$url_cta   = assistec_club_landing_url_suscripcion();
 	$precio    = assistec_club_landing_precio();
-	$img_port  = assistec_club_landing_img( 'laptop-cuadro-mando.png' );
+	$img_port  = assistec_club_landing_img( 'laptop-cuadro-mando.jpg' );
 	$img_cta   = assistec_club_landing_img( 'cta-taller.jpg' );
 	?>
 	<div class="acl-landing">
@@ -67,8 +73,7 @@ function assistec_club_landing_markup() {
 					<a class="acl-btn" href="<?php echo esc_url( $url_cta ); ?>">Suscribirme ahora <span aria-hidden="true">›</span></a>
 				</div>
 				<div class="acl-hero-media">
-					<span class="acl-hero-arc" aria-hidden="true"></span>
-					<img src="<?php echo esc_url( $img_port ); ?>" alt="Cuadro de mando del taller en un portátil" width="624" height="480">
+					<img src="<?php echo esc_url( $img_port ); ?>" alt="Cuadro de mando del taller en un portátil" width="1024" height="682">
 				</div>
 			</div>
 		</section>
