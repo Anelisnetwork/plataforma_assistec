@@ -9,8 +9,7 @@ body.acl-club-product .entry-content {
 
 body.acl-club-product .entry-title,
 body.acl-club-product #main-content .container:before,
-body.acl-club-product .woocommerce-breadcrumb,
-body.acl-club-product div.product {
+body.acl-club-product .woocommerce-breadcrumb {
 	display: none;
 }
 
